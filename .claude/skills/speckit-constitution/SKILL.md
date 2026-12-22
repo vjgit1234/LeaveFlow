@@ -20,6 +20,16 @@ $ARGUMENTS
 
 You **MUST** consider the user input before proceeding (if not empty).
 
+## LeaveFlow Constitution Overrides (take precedence over the rest of this file)
+
+This project is governed by `.specify/memory/constitution.md`. Where this file conflicts with it, the constitution wins (§1.2.3, §10.3).
+
+- Draft amendments only on explicit human instruction (§6.1, §11.3).
+- Never ratify. Keep Status `Proposed – Pending Ratification` and Ratification Date `Pending` unless the user provides a recorded Engineering Manager ratification decision (§11.2). Never mark the constitution as ratified on the basis of this command's output.
+- Preserve the existing §0–§13 structure (enforced by the template override); adding or removing a section requires updating `.specify/templates/overrides/constitution-template.md` in the same change.
+- Never create or edit approval records (§6.1).
+
+
 ## Scope Guard
 
 This command's own work is limited to updating the project constitution itself. Dependent templates
@@ -120,6 +130,9 @@ Follow this execution flow:
    - Added sections
    - Removed sections
    - Follow-up TODOs if any placeholders intentionally deferred.
+   - Reason for the change (§11.3)
+   - Impact on existing workflows and artifacts, including templates in `.specify/templates/overrides/`, skills in `.claude/skills/`, `AGENTS.md`, and `CLAUDE.md` (§11.3)
+   - Required approvals: Engineering Manager ratification; Technical Lead for technical standards, architecture, or engineering controls; Product Owner for business requirements or business acceptance responsibilities (§11.3)
 
 5. Validation before final output:
    - No remaining unexplained bracket tokens.
@@ -131,6 +144,7 @@ Follow this execution flow:
 
 7. Output a final summary to the user with:
    - New version and bump rationale.
+   - Reason, affected sections, impact, and required approvals (§11.3), for use in the commit message.
    - Any TODO placeholders or deferred items requiring manual follow-up.
    - Suggested commit message (e.g., `docs: amend constitution to vX.Y.Z (principle additions + governance update)`).
    - A `Next Actions` section for any deferred non-governance intents.

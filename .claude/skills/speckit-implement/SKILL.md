@@ -20,6 +20,18 @@ $ARGUMENTS
 
 You **MUST** consider the user input before proceeding (if not empty).
 
+## LeaveFlow Constitution Overrides (take precedence over the rest of this file)
+
+This project is governed by `.specify/memory/constitution.md`. Where this file conflicts with it, the constitution wins (§1.2.3, §10.3).
+
+- Do not implement without recorded approvals of the current spec, plan, and tasks revisions in `approvals.md`. Do not implement on `main` (§10.3.7, §12.1).
+- Implement only what tasks.md contains. Stop and escalate when the approved artifacts do not support the implementation (§4.5, §6.3).
+- No dependencies or patterns beyond the approved plan (§9.2.9).
+- Report only checks actually run, with actual results (§6.3.8).
+- Use synthetic data only; never put secrets or real employee data in code, fixtures, logs, or commits (Principle V).
+- Never create or edit approval records (§6.1).
+
+
 ## Pre-Execution Checks
 
 **Check for extension hooks (before implementation)**:
@@ -59,6 +71,13 @@ You **MUST** consider the user input before proceeding (if not empty).
 ## Outline
 
 1. Run `.specify/scripts/bash/check-prerequisites.sh --json --require-tasks --include-tasks` from repo root and parse FEATURE_DIR and AVAILABLE_DOCS list. All paths must be absolute. For single quotes in args like "I'm Groot", use escape syntax: e.g 'I'\''m Groot' (or double-quote if possible: "I'm Groot").
+
+1a. **Approval gate (LeaveFlow §10.3.7, §4.5, §12.1)** — complete before anything else:
+   - Run `git branch --show-current`. If it is `main`, STOP: implementation must happen on a feature or change branch.
+   - Read `FEATURE_DIR/approvals.md`. For each of `spec.md` (Product Owner), `plan.md` (Technical Lead, including the Constitution Check), and `tasks.md` (Developer acceptance), find the latest non-superseded entry with Decision `Approved` or `Conditionally Approved`.
+   - For each, run `git diff --quiet <recorded SHA> -- <artifact path>`. Changes to `tasks.md` that only tick checkboxes are progress tracking and do not suspend acceptance (§4.5); any other change does.
+   - If any approval is missing or suspended, or `approvals.md` does not exist, STOP and report which approval is needed. Do not proceed on the user's say-so alone; the decision must be recorded. Never write `approvals.md`.
+   - If an approval is `Conditionally Approved`, list its conditions and confirm they permit this implementation before continuing (§4.6).
 
 2. **Check checklists status** (if FEATURE_DIR/checklists/ exists):
    - Treat checklist markers as a read-only gate: scan checkbox state, report status, and ask before proceeding when needed; do NOT modify checklist files or markers
@@ -156,16 +175,16 @@ You **MUST** consider the user input before proceeding (if not empty).
 6. Execute implementation following the task plan:
    - **Phase-by-phase execution**: Complete each phase before moving to the next
    - **Respect dependencies**: Run sequential tasks in order, parallel tasks [P] can run together
-   - **Follow TDD approach**: Execute test tasks before their corresponding implementation tasks
+   - **Test-first recommended**: Prefer executing test tasks before their corresponding implementation tasks (recommended, not mandated by the constitution). Test tasks are never optional
    - **File-based coordination**: Tasks affecting the same files must run sequentially
    - **Validation checkpoints**: Verify each phase completion before proceeding
 
 7. Implementation execution rules:
-   - **Setup first**: Initialize project structure, dependencies, configuration
-   - **Tests before code**: If you need to write tests for contracts, entities, and integration scenarios
+   - **Setup first**: Initialize project structure, dependencies, configuration — only dependencies named in the approved plan. Installing anything else requires Technical Lead approval first (Principle III, §9.2.9)
+   - **Tests**: Implement every test task in tasks.md. Never remove, weaken, or skip a test to make an implementation pass (Principle VI, §6.5)
    - **Core development**: Implement models, services, CLI commands, endpoints
    - **Integration work**: Database connections, middleware, logging, external services
-   - **Polish and validation**: Unit tests, performance optimization, documentation
+   - **Validation**: Execute the Validation & Delivery Evidence phase in tasks.md
 
 8. Progress tracking and error handling:
    - Report progress after each completed task
@@ -173,13 +192,15 @@ You **MUST** consider the user input before proceeding (if not empty).
    - For parallel tasks [P], continue with successful tasks, report failed ones
    - Provide clear error messages with context for debugging
    - Suggest next steps if implementation cannot proceed
+   - **STOP and escalate** (do not work around it) when: the approved spec or plan does not support what a task requires; a task appears to need behavior absent from the spec; a new dependency or pattern seems necessary; or requirements are ambiguous (§4.5, §6.3). Report the conflict and the human role that must decide
+   - **Scope**: Implement only the tasks in tasks.md. Do not add features, refactors, or "improvements" beyond them (§6.3.2, §6.3.11)
    - **IMPORTANT** For completed tasks, make sure to mark the task off as [X] in the tasks file.
 
 9. Completion validation:
    - Verify all required tasks are completed
-   - Check that implemented features match the original specification
-   - Validate that tests pass and coverage meets requirements
-   - Confirm the implementation follows the technical plan
+   - Run the repository's checks (type check, lint, unit, integration, Playwright, build, Prisma migration validation — whichever exist) and record each exact command and its actual result. Never report a check as passed if it was not run or did not pass (§6.3.8)
+   - Map each acceptance scenario (AS-x.y) to the test(s) that verify it and their actual outcome; list any scenario without passing verification
+   - Assess conformance to the spec and plan with evidence (§6.3.12). This is AI self-assessment for the Developer's review, not validation, code review, or QA (§5.3–§5.5)
 
 Note: This command assumes a complete task breakdown exists in tasks.md. If tasks are incomplete or missing, suggest running `/speckit-tasks` first to regenerate the task list.
 
@@ -220,11 +241,17 @@ Check if `.specify/extensions.yml` exists in the project root.
 
 ## Completion Report
 
-Report final status with summary of completed work.
+Report final status with:
+- Summary of completed work and any tasks not completed
+- Each check run: exact command and actual result
+- Acceptance-scenario verification table
+- Assumptions, deviations, limitations, and unresolved issues (§6.3.9)
+- Next steps for humans: Developer self-review (`Self-review – Developer`), code review, QA, Product Owner business acceptance, and merge authorization — none of which this command performs
 
 ## Done When
 
 - [ ] All tasks in tasks.md completed and marked `[X]`
-- [ ] Implementation validated against specification, plan, and test coverage
+- [ ] Approval gate passed (branch, PO spec approval, TL plan approval, Developer task acceptance — all for current revisions)
+- [ ] Checks run and actual results reported; acceptance-scenario verification mapped
 - [ ] Extension hooks dispatched or skipped according to the rules in Mandatory Post-Execution Hooks above
 - [ ] Completion reported to user with summary of completed work
