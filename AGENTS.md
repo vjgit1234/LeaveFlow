@@ -44,7 +44,7 @@ These instructions apply to every AI coding agent working in this repository. Th
 
 Class C (defect fix) and Class D (engineering chore) follow their own workflows in §3.1. A change that alters business behavior cannot stay Class C or D (§3.2).
 
-Each feature must reference its Jira story where one exists (§1.2.6). Record pilot observations in `specs/[feature]/pilot-log.md` (§11.4).
+Each feature must reference its Jira story where one exists (§1.2.6). Record pilot observations in `specs/[feature]/pilot-log.md`, created from `.specify/templates/overrides/pilot-log-template.md` (§11.4).
 
 ## Technology profile (§9.1 — changes need Technical Lead approval)
 
