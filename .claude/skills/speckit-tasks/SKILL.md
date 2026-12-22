@@ -20,6 +20,16 @@ $ARGUMENTS
 
 You **MUST** consider the user input before proceeding (if not empty).
 
+## LeaveFlow Constitution Overrides (take precedence over the rest of this file)
+
+This project is governed by `.specify/memory/constitution.md`. Where this file conflicts with it, the constitution wins (§1.2.3, §10.3).
+
+- Tests are mandatory. Ignore any instruction below that treats them as optional (§10.3.1).
+- Do not generate tasks without recorded Product Owner spec approval and Technical Lead plan approval for the current revisions.
+- Generating tasks does not authorize implementation; the Developer must record acceptance first (§10.3.7).
+- Never create or edit approval records (§6.1).
+
+
 ## Pre-Execution Checks
 
 **Check for extension hooks (before tasks generation)**:
@@ -65,6 +75,9 @@ You **MUST** consider the user input before proceeding (if not empty).
    - **Optional**: data-model.md (entities), contracts/ (interface contracts), research.md (decisions), quickstart.md (test scenarios)
    - **IF EXISTS**: Load `.specify/memory/constitution.md` for project principles and governance constraints
    - Note: Not all projects have all documents. Generate tasks based on what's available.
+   - **Approval gate (LeaveFlow §4.1 steps 3–5, §10.2)**: Confirm a Product Owner approval of spec.md and a Technical Lead plan approval (including the Constitution Check) of plan.md are recorded.
+     To verify a recorded approval: read `FEATURE_DIR/approvals.md`, find the latest non-superseded entry for the artifact with the required role and a Decision of `Approved` or `Conditionally Approved`, then run `git diff --quiet <recorded SHA> -- <artifact path>`. If there is no such entry, the file is missing, or the artifact has changed since the recorded SHA (approval suspended — §4.5), STOP and report which approval is missing. Do not proceed on the user's say-so alone; the decision must be recorded (§4.3). Reading approvals.md is permitted; writing it is not.
+     Record both approved SHAs in the tasks.md header.
 
 3. **Execute task generation workflow**:
    - Load plan.md and extract tech stack, libraries, project structure
@@ -83,13 +96,12 @@ You **MUST** consider the user input before proceeding (if not empty).
    - Phase 1: Setup tasks (project initialization)
    - Phase 2: Foundational tasks (blocking prerequisites for all user stories)
    - Phase 3+: One phase per user story (in priority order from spec.md)
-   - Each phase includes: story goal, independent test criteria, tests (if requested), implementation tasks
-   - Final Phase: Polish & cross-cutting concerns
+   - Each phase includes: story goal, independent test criteria, tests (mandatory), implementation tasks
+   - Final Phase: Validation & Delivery Evidence (as in the template)
    - All tasks must follow the strict checklist format (see Task Generation Rules below)
    - Clear file paths for each task
    - Dependencies section showing story completion order
-   - Parallel execution examples per story
-   - Implementation strategy section (MVP first, incremental delivery)
+   - Every acceptance scenario (AS-x.y) referenced by at least one test task; every critical journey has a Playwright task
 
 ## Mandatory Post-Execution Hooks
 
@@ -133,7 +145,10 @@ Output path to generated tasks.md and summary:
 - Task count per user story
 - Parallel opportunities identified
 - Independent test criteria for each story
-- Suggested MVP scope (typically just User Story 1)
+- Acceptance-scenario coverage: each AS-x.y and the test task(s) that verify it; flag any gap
+- Playwright coverage for each critical journey
+- Any work the plan seems to need but the approved spec/plan does not cover (raised, not added — §4.5)
+- State plainly that implementation must not begin until the Developer records task acceptance for the committed tasks.md revision in `approvals.md` (§10.3.7)
 - Format validation: Confirm ALL tasks follow the checklist format (checkbox, ID, labels, file paths)
 
 Context for task generation: $ARGUMENTS
@@ -144,7 +159,9 @@ The tasks.md should be immediately executable - each task must be specific enoug
 
 **CRITICAL**: Tasks MUST be organized by user story to enable independent implementation and testing.
 
-**Tests are OPTIONAL**: Only generate test tasks if explicitly requested in the feature specification or if user requests TDD approach.
+**Tests are MANDATORY (LeaveFlow Principle VI, §10.3.1)**: The upstream "tests are optional" default does not apply. Generate test tasks for every user story: unit tests for domain rules, integration tests where layers interact or the plan requires them, and Playwright tests for every critical user journey. Every acceptance scenario must be covered. Tests must verify approved behavior, not implementation details (§6.5). Test-first is recommended, not mandated.
+
+**Scope (LeaveFlow §6.3)**: Generate tasks only for behavior in the approved spec and design in the approved plan. If additional work appears necessary, report it instead of adding it.
 
 ### Checklist Format (REQUIRED)
 
@@ -186,12 +203,12 @@ Every task MUST strictly follow this format:
      - Models needed for that story
      - Services needed for that story
      - Interfaces/UI needed for that story
-     - If tests requested: Tests specific to that story
+     - Tests specific to that story (mandatory)
    - Mark story dependencies (most stories should be independent)
 
 2. **From Contracts**:
    - Map each interface contract → to the user story it serves
-   - If tests requested: Each interface contract → contract test task [P] before implementation in that story's phase
+   - Each interface contract → contract or integration test task [P] in that story's phase
 
 3. **From Data Model**:
    - Map each entity to the user story(ies) that need it
@@ -212,12 +229,14 @@ Every task MUST strictly follow this format:
 - **Phase 1**: Setup (project initialization)
 - **Phase 2**: Foundational (blocking prerequisites - MUST complete before user stories)
 - **Phase 3+**: User Stories in priority order (P1, P2, P3...)
-  - Within each story: Tests (if requested) → Models → Services → Endpoints → Integration
+  - Within each story: Tests (mandatory) → Domain → Data access → Application → UI
   - Each phase should be a complete, independently testable increment
-- **Final Phase**: Polish & Cross-Cutting Concerns
+- **Final Phase**: Validation & Delivery Evidence (type check, lint, Vitest, Playwright, build, Prisma migration validation, self-review, pilot-log update)
 
 ## Done When
 
 - [ ] tasks.md generated with all phases, task IDs, and file paths
 - [ ] Extension hooks dispatched or skipped according to the rules in Mandatory Post-Execution Hooks above
-- [ ] Completion reported to user with task count, story breakdown, and MVP scope
+- [ ] Recorded PO spec approval and TL plan approval verified before generation
+- [ ] Every acceptance scenario covered by a test task; every critical journey has a Playwright task
+- [ ] Completion reported to user with task count, story breakdown, test coverage, and the statement that Developer acceptance is required before implementation
