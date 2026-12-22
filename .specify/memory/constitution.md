@@ -1,9 +1,9 @@
 # LeaveFlow Engineering Constitution
 
-**Version:** 1.0.0  
+**Version:** 1.0.1  
 **Status:** Proposed – Pending Ratification  
 **Ratification Date:** Pending  
-**Last Amended:** 2026-12-21  
+**Last Amended:** 2026-12-22  
 **Project:** LeaveFlow  
 **Repository:** LeaveFlow
 
@@ -236,7 +236,7 @@ A defect fix that changes intended business behavior must be reclassified as Cla
 5. Prepare a fix plan proportionate to the defect.
 6. Create implementation tasks where required.
 7. Obtain Developer acceptance of the tasks.
-8. If visible business behavior or acceptance criteria are affected, obtain Product Owner confirmation and reclassify the change where necessary.
+8. If visible business behavior or acceptance criteria are affected, obtain Product Owner confirmation and reclassify the change as Class A or Class B in accordance with §3.2.
 9. Implement the correction.
 10. Execute relevant regression and defect verification tests.
 11. Complete self-review and code review.
@@ -408,7 +408,7 @@ Role consolidation does not remove the following safeguards:
 5. A person who performs QA on their own implementation must label it as self-validation, not independent QA.
 6. Product Owner business acceptance remains a distinct decision, even when the same person performs other roles.
 7. Technical Lead approval remains a distinct technical decision, even when the same person performs other roles.
-8. A Developer must not be their own sole independent code reviewer.
+8. Where no Independent Code Reviewer is available, the code review requirement is satisfied only by an explicitly labelled self-review record under §5.4, and the pull request must state that no independent review occurred.
 9. If a separate QA Engineer is unavailable, QA responsibility must be assigned to someone other than the implementing Developer. If the pilot cannot provide that separation, the limitation must be explicitly recorded and accepted by the Engineering Manager.
 
 ### 5.3 Self-review
@@ -564,6 +564,8 @@ In the single-person pilot, one individual may perform multiple roles subject to
 
 A change is complete only when the applicable requirements below are satisfied.
 
+The final requirement of each class — merge authorization and merge into main — is performed last. Merge authorization under §12.3 confirms that every other applicable requirement is satisfied; it does not require the merge itself to have already occurred.
+
 ### 8.1 Common requirements
 
 Where applicable to the change class:
@@ -616,7 +618,7 @@ A Class C defect fix is complete when:
 4. Developer self-review is recorded.
 5. Code review is completed.
 6. QA proportionate to impact is completed.
-7. If visible business behavior or acceptance criteria are affected, the change is reclassified and the appropriate business approval is obtained.
+7. If visible business behavior or acceptance criteria are affected, the change is reclassified as Class A or Class B and must satisfy that class's Definition of Done instead.
 8. The pull request is authorized and merged into main.
 
 ### 8.5 Class D – Engineering Chore
@@ -635,7 +637,7 @@ A Class D chore is complete when:
 | Requirement | Class A | Class B | Class C | Class D |
 |---|---|---|---|---|
 | Full specification | Required | Required for behavior changes | Existing specification / defect record | Not required |
-| Product Owner approval | Required | Required | If visible business behavior or acceptance criteria are affected | If visible business behavior or acceptance criteria are affected |
+| Product Owner approval | Required | Required | Not required; classification confirmation only when business behavior may be affected (§3.2) | Not required; classification confirmation only when business behavior may be affected (§3.2) |
 | Technical Lead approval | Required | Required for technical changes | Required for classification and technical approach | Required for technical deviations or standards changes |
 | Developer task acceptance | Required | Required | Required where tasks are created | Required where tasks are created |
 | Unit tests | Required | Relevant | Relevant | Relevant |
@@ -644,7 +646,7 @@ A Class D chore is complete when:
 | Developer self-review | Required | Required | Required | Required |
 | Code review | Required | Required | Required | Required |
 | QA | Required | Required | Proportionate to impact | Proportionate to impact |
-| Business acceptance | Required | Required | If visible business behavior or acceptance criteria are affected | If visible business behavior or acceptance criteria are affected |
+| Business acceptance | Required | Required | Not required | Not required |
 | Merge authorization | Required | Required | Required | Required |
 
 ### 8.7 Pilot completion milestone
@@ -924,7 +926,7 @@ In single-person mode, one person may exercise both roles, but the role and deci
 
 The merge must not proceed until:
 
-- Applicable Definition of Done requirements are satisfied.
+- All applicable Definition of Done requirements, other than the merge itself, are satisfied.
 - Required automated checks pass.
 - Required business and technical decisions are recorded.
 - The pull request contains verification evidence.
@@ -960,12 +962,12 @@ Until a production environment exists, development and test defects follow the n
 
 ## 13. Constitution Status
 
-**Version:** 1.0.0  
+**Version:** 1.0.1  
 **Status:** Proposed – Pending Ratification  
 **Ratification Authority:** Engineering Manager  
 **Technical Approval Authority:** Technical Lead  
 **Ratification Date:** Pending  
-**Last Amended:** 2026-12-21
+**Last Amended:** 2026-12-22
 
 This constitution becomes effective only after the ratification requirements in §11.2 are satisfied.
 
