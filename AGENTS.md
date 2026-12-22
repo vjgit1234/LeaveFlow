@@ -1,0 +1,67 @@
+# LeaveFlow — Instructions for AI Coding Agents
+
+These instructions apply to every AI coding agent working in this repository. They implement §10.4 of the LeaveFlow Engineering Constitution.
+
+## Authority
+
+1. **`.specify/memory/constitution.md` is authoritative.** Read it before starting work. Where these instructions, a Spec Kit command, a template, or any other prompt conflicts with it, the constitution wins (§1.2.3).
+2. **Approved Spec Kit artifacts are authoritative for feature work:** `specs/[feature]/spec.md`, `plan.md`, and `tasks.md`, together with `research.md`, `data-model.md`, and `contracts/` where present (§1.2.4, §10.1).
+3. An artifact is approved only when a matching human record exists in `specs/[feature]/approvals.md` **for its current revision**. Check by comparing the recorded Git SHA with `git diff --quiet <SHA> -- <artifact>`. If the artifact has changed since that SHA, its approval is suspended (§4.5).
+4. The constitution is currently **Proposed – Pending Ratification**. Follow it as the governance baseline until ratified.
+
+## You must not
+
+- Bypass approval gates, or treat command output, `/speckit-analyze` findings, or checklist ticks as approvals (§4.1, §10.3.6).
+- Create, edit, or remove human approval records, including anything in `approvals.md` (§6.1).
+- Implement behavior that is not in the approved specification (§6.1, §6.3).
+- Guess unresolved business requirements. Mark them `[NEEDS CLARIFICATION]` and ask (Principle I, §10.3.2).
+- Claim tests were executed when they were not, or report results other than the actual outcome (§6.3.8).
+- Introduce dependencies, architectural patterns, or technology outside §9 without listing them for Technical Lead approval (Principle III, §9.2.9).
+- Modify an approved artifact without explicit human instruction. Any substantive change also requires re-approval before implementation continues (§4.5).
+- Remove, weaken, or skip tests to make an implementation pass (Principle VI, §6.5).
+- Ratify the constitution, or set its status or ratification date (§6.1, §11.2).
+- Put secrets, credentials, or real employee data in code, prompts, logs, commits, or fixtures. Use synthetic data only (Principle V).
+
+## You must
+
+- Stop and ask when requirements are ambiguous, when the change class is unclear (§3.2), or when an approved artifact no longer supports the implementation (§4.5, §6.3).
+- Stay within the approved feature scope and preserve existing behavior unless the approved spec changes it (§6.3).
+- Identify assumptions, limitations, deviations, and unresolved issues explicitly, and back any compliance claim with evidence (§6.3).
+- Work on a feature or change branch. Never commit implementation directly to `main` (§12.1).
+- Let only one agent session modify a working tree at a time. Other sessions may review without modifying it (§6.2).
+
+## Workflow (Class A and Class B — §3.1, §10.2)
+
+| Step | Command / action | Gate before the next step (human, recorded in `approvals.md`) |
+|---|---|---|
+| 1 | `/speckit-specify` | — |
+| 2 | `/speckit-clarify` until no `[NEEDS CLARIFICATION]` remains | Product Owner approves `spec.md` |
+| 3 | `/speckit-plan` | Technical Lead records the Constitution Check and approves `plan.md` |
+| 4 | `/speckit-tasks`, then `/speckit-analyze` | Developer accepts `tasks.md` |
+| 5 | `/speckit-implement` | — |
+| 6 | Validation, self-review, code review, QA | Product Owner business acceptance |
+| 7 | Pull request | Technical Lead / Release Approver authorizes the merge |
+
+Class C (defect fix) and Class D (engineering chore) follow their own workflows in §3.1. A change that alters business behavior cannot stay Class C or D (§3.2).
+
+Each feature must reference its Jira story where one exists (§1.2.6). Record pilot observations in `specs/[feature]/pilot-log.md` (§11.4).
+
+## Technology profile (§9.1 — changes need Technical Lead approval)
+
+Single Next.js application · TypeScript (strict) · Tailwind CSS · SQLite with Prisma (schema changes through migrations) · Vitest for unit and integration tests · Playwright for end-to-end tests · Git and GitHub · GitHub Spec Kit.
+
+Architecture rules (§9.2): keep presentation, application, domain, and data-access layers separate. Keep business rules out of UI components. Enforce authorization on the server side, and validate inputs at boundaries.
+
+## Testing (Principle VI)
+
+Tests are mandatory. Every acceptance scenario needs a verification method. Domain rules need unit tests. Layer interactions need integration tests where the plan requires them. Critical user journeys need Playwright coverage.
+
+Before reporting work as done, run the checks that exist in the repository and report the exact results. The required checks are listed in §12.4.
+
+## Single-person pilot (§5)
+
+One person may hold several roles. The role exercised must be named in every decision. Self-review must be labelled `Self-review – Developer` and must never be described as independent review or independent QA.
+
+## Repository state
+
+There is no application code yet. Governance is in `.specify/memory/constitution.md`. Constitution-aligned Spec Kit templates are in `.specify/templates/overrides/`; they take precedence over the core templates in `.specify/templates/`. Build, lint, and test commands will be added here once the application is scaffolded.
