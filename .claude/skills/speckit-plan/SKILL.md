@@ -20,6 +20,17 @@ $ARGUMENTS
 
 You **MUST** consider the user input before proceeding (if not empty).
 
+## LeaveFlow Constitution Overrides (take precedence over the rest of this file)
+
+This project is governed by `.specify/memory/constitution.md`. Where this file conflicts with it, the constitution wins (§1.2.3, §10.3).
+
+- Do not plan without a recorded Product Owner approval of the current spec revision (Principle I).
+- The Constitution Check is a human Technical Lead decision. This command only pre-assesses gates as advisory evidence (§10.3.5).
+- research.md decisions and Complexity Tracking entries are proposals until the Technical Lead accepts them (§9.3).
+- Do not introduce dependencies or architecture outside §9 without listing them for Technical Lead approval.
+- Never create or edit approval records (§6.1).
+
+
 ## Pre-Execution Checks
 
 **Check for extension hooks (before planning)**:
@@ -62,13 +73,18 @@ You **MUST** consider the user input before proceeding (if not empty).
 
 2. **Load context**: Read FEATURE_SPEC and `.specify/memory/constitution.md`. Load IMPL_PLAN template (already copied).
 
+   **Approval gate (LeaveFlow Principle I, §4.1 step 3)**: Before planning, confirm a Product Owner approval of spec.md is recorded.
+   To verify a recorded approval: read `FEATURE_DIR/approvals.md`, find the latest non-superseded entry for the artifact with the required role and a Decision of `Approved` or `Conditionally Approved`, then run `git diff --quiet <recorded SHA> -- <artifact path>`. If there is no such entry, the file is missing, or the artifact has changed since the recorded SHA (approval suspended — §4.5), STOP and report which approval is missing. Do not proceed on the user's say-so alone; the decision must be recorded (§4.3). Reading approvals.md is permitted; writing it is not.
+   Record the approved spec SHA in the plan header.
+
 3. **Execute plan workflow**: Follow the structure in IMPL_PLAN template to:
    - Fill Technical Context (mark unknowns as "NEEDS CLARIFICATION")
-   - Fill Constitution Check section from constitution
-   - Evaluate gates (ERROR if violations unjustified)
-   - Phase 0: Generate research.md (resolve all NEEDS CLARIFICATION)
+   - Fill Constitution Check section from constitution (gates G1–G12 in the template)
+   - Pre-assess each gate as Meets / Gap / N/A with evidence. This is advisory only; never record a Pass decision (§10.3.5). A Gap with no justification listed under Dependencies & Deviations or Complexity Tracking is an ERROR
+   - Phase 0: Generate research.md (propose answers to technical NEEDS CLARIFICATION items; business ambiguities stop the command — see Phase 0)
    - Phase 1: Generate data-model.md, contracts/, quickstart.md
-   - Re-evaluate Constitution Check post-design
+   - Re-assess Constitution Check post-design
+   - Fill the mandatory Test Strategy section: map every acceptance scenario (AS-x.y) to a verification method; Playwright for every critical journey
 
 ## Mandatory Post-Execution Hooks
 
@@ -107,15 +123,19 @@ Check if `.specify/extensions.yml` exists in the project root.
 
 ## Completion Report
 
-Command ends after Phase 1 design. Report branch, IMPL_PLAN path, and generated artifacts.
+Command ends after Phase 1 design. Report branch, IMPL_PLAN path, and generated artifacts, plus:
+- Gate pre-assessment summary (any Gap and its justification)
+- Proposed dependencies, patterns, data-model decisions, and research.md decisions awaiting Technical Lead acceptance (§9.3)
+- State plainly that the plan is NOT approved and `/speckit-tasks` must not run until the Technical Lead records the Constitution Check and plan approval for the committed plan revision in `approvals.md`
 
 ## Phases
 
 ### Phase 0: Outline & Research
 
 1. **Extract unknowns from Technical Context** above:
-   - For each NEEDS CLARIFICATION → research task
-   - For each dependency → best practices task
+   - For each technical NEEDS CLARIFICATION → research task
+   - For any NEEDS CLARIFICATION about business behavior → STOP. Do not resolve it in research.md; it requires a spec change via `/speckit-clarify` and Product Owner re-approval (§4.5)
+   - For each dependency → best practices task. Prefer the approved §9.1 stack; any new dependency or pattern must be listed under Dependencies & Deviations for Technical Lead approval (Principle III, §9.2.9)
    - For each integration → patterns task
 
 2. **Generate and dispatch research agents**:
@@ -127,12 +147,12 @@ Command ends after Phase 1 design. Report branch, IMPL_PLAN path, and generated 
      Task: "Find best practices for {tech} in {domain}"
    ```
 
-3. **Consolidate findings** in `research.md` using format:
-   - Decision: [what was chosen]
+3. **Consolidate findings** in `research.md` using format (every entry is a proposal until accepted by the Technical Lead — §9.3):
+   - Proposed decision: [what is proposed] (Status: Proposed — pending Technical Lead acceptance)
    - Rationale: [why chosen]
    - Alternatives considered: [what else evaluated]
 
-**Output**: research.md with all NEEDS CLARIFICATION resolved
+**Output**: research.md with a proposed answer for every technical NEEDS CLARIFICATION
 
 ### Phase 1: Design & Contracts
 
@@ -161,10 +181,14 @@ Command ends after Phase 1 design. Report branch, IMPL_PLAN path, and generated 
 ## Key rules
 
 - Use absolute paths for filesystem operations; use project-relative paths for references in documentation
-- ERROR on gate failures or unresolved clarifications
+- ERROR on unjustified gate Gaps or unresolved clarifications
+- Never record Technical Lead decisions or edit approvals.md (§6.1)
+- Stay within the approved spec; do not add behavior the spec does not contain (§6.3)
 
 ## Done When
 
 - [ ] Plan workflow executed and design artifacts generated
 - [ ] Extension hooks dispatched or skipped according to the rules in Mandatory Post-Execution Hooks above
-- [ ] Completion reported to user with branch, plan path, and generated artifacts
+- [ ] Recorded Product Owner approval of the current spec revision verified before planning
+- [ ] Constitution Check pre-assessed (advisory) and Test Strategy filled
+- [ ] Completion reported to user with branch, plan path, generated artifacts, items awaiting Technical Lead decision, and the statement that the plan is not yet approved
