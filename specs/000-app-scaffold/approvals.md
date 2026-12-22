@@ -22,27 +22,27 @@
 | Field | Value |
 |---|---|
 | Artifact path | `specs/000-app-scaffold/chore.md` |
-| Artifact revision (Git SHA) | <FILL IN: SHA of the commit containing chore.md> |
+| Artifact revision (Git SHA) | 3069fca58d7c4f2ceb66395249ef14bede491d3d |
 | Role exercised | Technical Lead |
 | Scope | Class D classification; technical decisions D1–D12 and source layout (§2–§3) |
-| Decision | <FILL IN: Approved / Rejected / Conditionally Approved> |
-| Date (YYYY-MM-DD) | <FILL IN: date> |
-| Recorded by | <FILL IN: your full name> |
-| Self-approval | <FILL IN: Yes — reason / No> |
+| Decision | Approved|
+| Date (YYYY-MM-DD) | 2026-12-22 |
+| Recorded by | Vijay Guddati|
+| Self-approval | Yes |
 | Supersedes | — |
-| Conditions / comments | <FILL IN: conditions, comments, or None> |
+| Conditions / comments | None |
 
 ### APR-002 — Developer task acceptance
 
 | Field | Value |
 |---|---|
 | Artifact path | `specs/000-app-scaffold/chore.md` |
-| Artifact revision (Git SHA) | <FILL IN: same SHA as APR-001> |
+| Artifact revision (Git SHA) | 3069fca58d7c4f2ceb66395249ef14bede491d3d |
 | Role exercised | Developer |
 | Scope | Tasks T001–T013 (§4) |
-| Decision | <FILL IN: Approved / Rejected / Conditionally Approved> |
-| Date (YYYY-MM-DD) | <FILL IN: date> |
-| Recorded by | <FILL IN: your full name> |
-| Self-approval | <FILL IN: Yes — reason / No> |
+| Decision | Approved|
+| Date (YYYY-MM-DD) | 2026-12-22 |
+| Recorded by | Vijay Guddati|
+| Self-approval | Yes |
 | Supersedes | — |
-| Conditions / comments | <FILL IN: conditions, comments, or None> |
+| Conditions / comments | None |
