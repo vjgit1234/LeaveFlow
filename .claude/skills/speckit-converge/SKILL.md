@@ -19,6 +19,16 @@ $ARGUMENTS
 
 You **MUST** consider the user input before proceeding (if not empty).
 
+## LeaveFlow Constitution Overrides (take precedence over the rest of this file)
+
+This project is governed by `.specify/memory/constitution.md`. Where this file conflicts with it, the constitution wins (§1.2.3, §10.3).
+
+- Appending tasks changes `tasks.md`. Appended tasks within approved scope require renewed Developer acceptance in `approvals.md` before implementation; do not recommend running `/speckit-implement` until it is recorded (§4.5).
+- If a finding can only be resolved by changing `spec.md` or `plan.md` (new scope, new behavior, or a design change), do not append a task for it. Report it as requiring Product Owner and/or Technical Lead decision (§4.5, §6.3.4).
+- A "converged" result is an AI assessment, not validation, review, QA, or approval (§10.3.6).
+- Never create or edit approval records (§6.1).
+
+
 ## Pre-Execution Checks
 
 **Check for extension hooks (before convergence)**:
@@ -141,7 +151,7 @@ Load only the minimal necessary context from each artifact:
 Create an internal model (do not echo raw artifacts):
 
 - **Requirements inventory**: one stable key per FR-### / SC-### / user-story acceptance
-  scenario (e.g. `US1/AC2`), plus the plan decisions and constitution principles that
+  scenario (e.g. `AS-1.1`, as numbered in LeaveFlow specs), plus the plan decisions and constitution principles that
   impose buildable obligations.
 - **Code-scope map**: from the file paths named in `plan.md` and `tasks.md`, plus a keyword
   search for the concepts each requirement describes, derive the set of source files and
@@ -222,7 +232,7 @@ Append to the **end** of `tasks.md`, per the append contract:
    ```
 
    `<source-ref>` traces the task to its origin: e.g. `FR-003`, `SC-002`,
-   `US1/AC2`, `plan: storage decision`, `Constitution II`.
+   `AS-1.1`, `plan: storage decision`, `Constitution II`.
 
    `<gap-type>` is one of `missing`, `partial`, `contradicts`, `unrequested`.
 
@@ -234,16 +244,18 @@ Append to the **end** of `tasks.md`, per the append contract:
 **If there are no actionable findings** (`converged` outcome):
 
 - Do **not** modify `tasks.md` at all — no empty phase header.
-- Report: **"✅ Converged — the implementation satisfies the spec, plan, and tasks."**
+- Report: **"✅ Converged (advisory AI assessment) — no remaining gaps found against the spec, plan, and tasks. This is not validation, code review, or QA."**
 - Include the summary counts of what was checked.
 
 ### 8. Provide Next Actions (Handoff)
 
-- On `tasks_appended`: state how many tasks were appended under which phase, and recommend
-  running `/speckit-implement` to complete them; note that a follow-up converge
+- On `tasks_appended`: state how many tasks were appended under which phase, and state that
+  the Developer must re-accept tasks.md (record in `approvals.md`) before `/speckit-implement`
+  runs them (§4.5); note that a follow-up converge
   run will find fewer or no remaining items.
-- On `converged`: recommend proceeding to review / opening a PR. No further implement pass
-  is needed for this feature's specified scope.
+- On `converged`: recommend proceeding to the human steps — Developer self-review, code review,
+  QA, Product Owner business acceptance — and opening a PR. The converge result is advisory evidence
+  only (§10.3.6).
 
 ### 9. Check for extension hooks
 

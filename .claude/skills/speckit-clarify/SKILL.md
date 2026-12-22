@@ -20,6 +20,16 @@ $ARGUMENTS
 
 You **MUST** consider the user input before proceeding (if not empty).
 
+## LeaveFlow Constitution Overrides (take precedence over the rest of this file)
+
+This project is governed by `.specify/memory/constitution.md`. Where this file conflicts with it, the constitution wins (§1.2.3, §10.3).
+
+- **Approved spec warning (§4.5, §10.2):** Before editing, check `FEATURE_DIR/approvals.md` for a Product Owner approval of spec.md. If one exists, tell the user that any substantive clarification will suspend that approval and require re-approval (and re-approval of the plan and tasks if affected), and get explicit confirmation before continuing.
+- **Role:** Before the first question, ask which role the user is acting in. Answers about business behavior must come from the Product Owner role (Principle I, §5.6).
+- **No question limit:** Continue until every material ambiguity is resolved or the user stops. Unresolved items stay open and block spec approval (§10.3.2, §10.3.3).
+- Never create or edit approval records (§6.1).
+
+
 ## Pre-Execution Checks
 
 **Check for extension hooks (before clarification)**:
@@ -60,7 +70,7 @@ You **MUST** consider the user input before proceeding (if not empty).
 
 Goal: Detect and reduce ambiguity or missing decision points in the active feature specification and record the clarifications directly in the spec file.
 
-Note: This clarification workflow is expected to run (and be completed) BEFORE invoking `/speckit-plan`. If the user explicitly states they are skipping clarification (e.g., exploratory spike), you may proceed, but must warn that downstream rework risk increases.
+Note: This clarification workflow must be completed BEFORE Product Owner approval and `/speckit-plan` (LeaveFlow Principle I, §10.3.3). Skipping clarification is not permitted for LeaveFlow: open business ambiguities block spec approval.
 
 Execution steps:
 
@@ -129,8 +139,8 @@ Execution steps:
    - Clarification would not materially change implementation or validation strategy
    - The item is specifically about implementation method, tech-stack comparison, or task breakdown (note internally)
 
-4. Generate (internally) a prioritized queue of candidate clarification questions (maximum 5). Do NOT output them all at once. Apply these constraints:
-    - Maximum of 5 total questions across the whole session.
+4. Generate (internally) a prioritized queue of candidate clarification questions (no maximum in LeaveFlow — §10.3.2). Do NOT output them all at once. Apply these constraints:
+    - No limit on total questions. Every `[NEEDS CLARIFICATION]` marker and every material ambiguity must be queued.
     - Each question must be answerable with EITHER:
        - A short multiple‑choice selection (2–5 distinct, mutually exclusive options), OR
        - A one-word / short‑phrase answer (explicitly constrain: "Answer in <=5 words").
@@ -138,7 +148,7 @@ Execution steps:
     - Ensure category coverage balance: attempt to cover the highest impact unresolved categories first; avoid asking two low-impact questions when a single high-impact area (e.g., security posture) is unresolved.
     - Exclude questions already answered, trivial stylistic preferences, or plan-level execution details (unless blocking correctness).
     - Favor clarifications that reduce downstream rework risk or prevent misaligned acceptance tests.
-    - If more than 5 categories remain unresolved, select the top 5 by (Impact * Uncertainty) heuristic.
+    - Order the queue by (Impact * Uncertainty), highest first.
 
 5. Sequential questioning loop (interactive):
     - Present EXACTLY ONE question at a time.
@@ -171,14 +181,14 @@ Execution steps:
        - Format as: `**Suggested:** <your proposed answer> - <brief reasoning>`
        - Then output: `Format: Short answer (<=5 words). You can accept the suggestion by saying "yes" or "suggested", or provide your own answer.`
     - After the user answers:
-       - If the user replies with "yes", "recommended", or "suggested", use your previously stated recommendation/suggestion as the answer.
+       - If the user replies with "yes", "recommended", or "suggested", use your previously stated recommendation/suggestion as the answer. The user, not you, is making the decision; record it as theirs with the role they act in.
        - Otherwise, validate the answer maps to one option or fits the <=5 word constraint.
        - If ambiguous, ask for a quick disambiguation (count still belongs to same question; do not advance).
        - Once satisfactory, record it in working memory (do not yet write to disk) and move to the next queued question.
     - Stop asking further questions when:
        - All critical ambiguities resolved early (remaining queued items become unnecessary), OR
        - User signals completion ("done", "good", "no more"), OR
-       - You reach 5 asked questions.
+       - The queue is empty.
     - Never reveal future queued questions in advance.
     - If no valid questions exist at start, immediately report no critical ambiguities.
 
@@ -187,7 +197,7 @@ Execution steps:
     - For the first integrated answer in this session:
        - Ensure a `## Clarifications` section exists (create it just after the highest-level contextual/overview section per the spec template if missing).
        - Under it, create (if not present) a `### Session YYYY-MM-DD` subheading for today.
-    - Append a bullet line immediately after acceptance: `- Q: <question> → A: <final answer>`.
+    - Append a bullet line immediately after acceptance: `- YYYY-MM-DD — Q: <question> → A: <final answer> — decided by: <role>` (§5.6). Business-behavior answers require the Product Owner role; if the user is not acting as Product Owner, do not record an answer — leave the item open.
     - Then immediately apply the clarification to the most appropriate section(s):
        - Functional ambiguity → Update or add a bullet in Functional Requirements.
        - User interaction / actor distinction → Update User Stories or Actors subsection (if present) with clarified role, constraint, or scenario.
@@ -202,7 +212,7 @@ Execution steps:
 
 7. Validation (performed after EACH write plus final pass):
    - Clarifications session contains exactly one bullet per accepted answer (no duplicates).
-   - Total asked (accepted) questions ≤ 5.
+   - Every accepted answer records its date and deciding role.
    - Updated sections contain no lingering vague placeholders the new answer was meant to resolve.
    - No contradictory earlier statement remains (scan for now-invalid alternative choices removed).
    - Markdown structure valid; only allowed new headings: `## Clarifications`, `### Session YYYY-MM-DD`.
@@ -231,13 +241,13 @@ Execution steps:
 
 Behavior rules:
 
-- If no meaningful ambiguities found (or all potential questions would be low-impact), respond: "No critical ambiguities detected worth formal clarification." and suggest proceeding.
+- If no meaningful ambiguities found (or all potential questions would be low-impact), respond: "No critical ambiguities detected worth formal clarification." and suggest Product Owner review of the spec (not `/speckit-plan` directly).
 - If spec file missing, instruct user to run `/speckit-specify` first (do not create a new spec here).
-- Never exceed 5 total asked questions (clarification retries for a single question do not count as new questions).
+- There is no question limit. The user may stop the session early; unanswered items remain open and block spec approval.
 - Avoid speculative tech stack questions unless the absence blocks functional clarity.
 - Respect user early termination signals ("stop", "done", "proceed").
 - If no questions asked due to full coverage, output a compact coverage summary (all categories Clear) then suggest advancing.
-- If quota reached with unresolved high-impact categories remaining, explicitly flag them under Deferred with rationale.
+- If the user stops early with unresolved items, list them as Open (not Deferred) and leave their `[NEEDS CLARIFICATION]` markers in the spec.
 
 Context for prioritization: $ARGUMENTS
 
@@ -283,8 +293,8 @@ Report completion (after questioning loop ends or early termination):
 - Path to updated spec.
 - Sections touched (list names).
 - Spec quality checklist status (if `FEATURE_DIR/checklists/requirements.md` was re-validated): show before/after pass counts (e.g., "Spec Quality Checklist: 12/16 → 15/16 items passing") and list any items that changed state — both newly checked (unchecked → checked) and any regressions (checked → unchecked). If any items remain unchecked, list them as areas needing attention.
-- Coverage summary table listing each taxonomy category with Status: Resolved (was Partial/Missing and addressed), Deferred (exceeds question quota, or remaining item is specifically implementation method, tech-stack comparison, or task breakdown), Clear (already sufficient), Outstanding (still Partial/Missing but low impact).
-- If any Outstanding or Deferred remain, recommend whether to proceed to `/speckit-plan` or run `/speckit-clarify` again later post-plan.
+- Coverage summary table listing each taxonomy category with Status: Resolved (was Partial/Missing and addressed), Deferred (item is specifically implementation method, tech-stack comparison, or task breakdown — for the plan), Open (unanswered because the user stopped early; blocks spec approval), Clear (already sufficient), Outstanding (still Partial/Missing but low impact).
+- If anything remains Open or Outstanding that affects business behavior, state that the spec cannot be approved yet and recommend running `/speckit-clarify` again. Otherwise recommend Product Owner review and approval, recorded in `approvals.md`, before `/speckit-plan`.
 - Suggested next command.
 
 ## Done When
