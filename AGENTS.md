@@ -7,7 +7,7 @@ These instructions apply to every AI coding agent working in this repository. Th
 1. **`.specify/memory/constitution.md` is authoritative.** Read it before starting work. Where these instructions, a Spec Kit command, a template, or any other prompt conflicts with it, the constitution wins (§1.2.3).
 2. **Approved Spec Kit artifacts are authoritative for feature work:** `specs/[feature]/spec.md`, `plan.md`, and `tasks.md`, together with `research.md`, `data-model.md`, and `contracts/` where present (§1.2.4, §10.1).
 3. An artifact is approved only when a matching human record exists in `specs/[feature]/approvals.md` **for its current revision**. Check by comparing the recorded Git SHA with `git diff --quiet <SHA> -- <artifact>`. If the artifact has changed since that SHA, its approval is suspended (§4.5).
-4. The constitution is currently **Proposed – Pending Ratification**. Follow it as the governance baseline until ratified.
+4. The constitution is **Ratified** (v1.1.1, 2026-12-22). Ratification records are in `.specify/memory/constitution-approvals.md`. Amendments are drafted only on explicit human instruction and are not in effect until approved and ratified (§11.3).
 
 ## You must not
 
