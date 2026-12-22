@@ -129,7 +129,7 @@ description: "Task list template for feature implementation"
 - [ ] TXXX Validate Prisma migrations (where applicable) and record the result
 - [ ] TXXX Confirm every acceptance scenario has passing verification (AS → test mapping)
 - [ ] TXXX Record Developer self-review (§5.3) in the PR
-- [ ] TXXX Update `specs/[###-feature-name]/pilot-log.md` (effort, rework, defects, observations)
+- [ ] TXXX Update `specs/[###-feature-name]/pilot-log.md` (effort, rework, defects, observations; create from `.specify/templates/overrides/pilot-log-template.md` if missing)
 
 > Report only tests actually executed and their actual outcomes (§6.3.8).
 
