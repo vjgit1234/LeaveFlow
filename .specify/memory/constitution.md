@@ -1,9 +1,10 @@
 # LeaveFlow Engineering Constitution
 
 **Version:** 1.1.1  
-**Status:** Proposed – Pending Ratification  
-**Ratification Date:** Pending  
+**Status:** Ratified  
+**Ratification Date:** 2026-12-22  
 **Last Amended:** 2026-12-22  
+**Ratification Record:** `.specify/memory/constitution-approvals.md` — CON-001 (Technical Lead approval), CON-002 (Engineering Manager ratification); ratified revision `71a23900742d4c562506a3f8ef4dbe89d89e7a44`  
 **Project:** LeaveFlow  
 **Repository:** LeaveFlow
 
@@ -963,12 +964,13 @@ Until a production environment exists, development and test defects follow the n
 ## 13. Constitution Status
 
 **Version:** 1.1.1  
-**Status:** Proposed – Pending Ratification  
+**Status:** Ratified  
 **Ratification Authority:** Engineering Manager  
 **Technical Approval Authority:** Technical Lead  
-**Ratification Date:** Pending  
-**Last Amended:** 2026-12-22
+**Ratification Date:** 2026-12-22  
+**Last Amended:** 2026-12-22  
+**Ratification Record:** `.specify/memory/constitution-approvals.md` — CON-001 (Technical Lead approval), CON-002 (Engineering Manager ratification); ratified revision `71a23900742d4c562506a3f8ef4dbe89d89e7a44`
 
-This constitution becomes effective only after the ratification requirements in §11.2 are satisfied.
+This constitution is effective from 2026-12-22, the ratification requirements in §11.2 having been satisfied.
 
-Until then, it is the proposed governance baseline for the LeaveFlow SDD pilot.
+The ratification applies to the text at the ratified revision above. Subsequent edits limited to these status lines do not change the ratified text; any other change is an amendment under §11.3 and requires its own approval and ratification.
