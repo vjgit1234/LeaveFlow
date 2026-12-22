@@ -1,6 +1,6 @@
 # LeaveFlow Engineering Constitution
 
-**Version:** 1.1.0  
+**Version:** 1.1.1  
 **Status:** Proposed – Pending Ratification  
 **Ratification Date:** Pending  
 **Last Amended:** 2026-12-22  
@@ -716,6 +716,7 @@ Documentation must be maintained in the artifact that owns the relevant informat
 - Data schema belongs in Prisma migrations and relevant data-model documentation.
 - API shape belongs in the relevant contracts.
 - Verification evidence belongs in the pull request.
+- Approval, acceptance, and authorization records for a feature (§4.3) belong in `specs/[feature]/approvals.md`, kept separate from the artifacts they refer to so that each record cites an immutable revision. Pull-request records such as `Self-review – Developer` (§4.3, §12.2) remain in the pull request.
 - Pilot observations belong in the per-feature pilot log.
 
 Avoid creating duplicate documentation that can diverge from the implementation.
@@ -961,7 +962,7 @@ Until a production environment exists, development and test defects follow the n
 
 ## 13. Constitution Status
 
-**Version:** 1.1.0  
+**Version:** 1.1.1  
 **Status:** Proposed – Pending Ratification  
 **Ratification Authority:** Engineering Manager  
 **Technical Approval Authority:** Technical Lead  
