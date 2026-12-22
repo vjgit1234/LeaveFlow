@@ -1,6 +1,6 @@
 # LeaveFlow Engineering Constitution
 
-**Version:** 1.0.1  
+**Version:** 1.1.0  
 **Status:** Proposed – Pending Ratification  
 **Ratification Date:** Pending  
 **Last Amended:** 2026-12-22  
@@ -47,7 +47,7 @@ This constitution governs LeaveFlow only. It does not automatically establish en
 ### 1.2 Scope and precedence
 
 1. This constitution applies to all human contributors and AI coding agents working on LeaveFlow.
-2. Cursor and Claude Code must follow the same constitution.
+2. Claude Code is the approved AI coding agent for LeaveFlow. Use of any other AI coding agent requires Technical Lead approval and an amendment to §9.1.
 3. This constitution takes precedence over generic AI instructions, agent prompts, and repository-specific agent instructions when they conflict with its requirements.
 4. Spec Kit is the source of truth for approved specifications, technical plans, and implementation tasks.
 5. Jira is used for backlog management, prioritization, ownership, and sprint tracking.
@@ -464,9 +464,9 @@ This constitution does not impose LeaveFlow-specific rules on other products.
 
 ### 6.1 General rules
 
-Cursor and Claude Code may assist with specification, planning, implementation, testing, debugging, and review.
+Claude Code may assist with specification, planning, implementation, testing, debugging, and review.
 
-Both agents must follow this constitution and the approved Spec Kit artifacts.
+Claude Code must follow this constitution and the approved Spec Kit artifacts.
 
 AI agents may draft constitution amendments only when explicitly instructed by a human. The `/speckit-constitution` command may be used as a drafting tool.
 
@@ -480,15 +480,15 @@ AI agents must not:
 - Bypass approval gates.
 - Conceal unresolved assumptions or deviations.
 
-### 6.2 Multiple AI agents
+### 6.2 Multiple AI agent sessions
 
-Both Cursor and Claude Code are permitted to implement features under human supervision.
+Claude Code is permitted to implement features under human supervision.
 
-The same constitution, approved specification, and technical plan apply to both.
+The same constitution, approved specification, and technical plan apply to every Claude Code session and subagent.
 
-Only one AI agent may actively modify a given working tree at a time.
+Only one AI agent session may actively modify a given working tree at a time.
 
-A second agent may perform secondary AI review without modifying the working tree.
+Another session or subagent may perform secondary AI review without modifying the working tree.
 
 Secondary AI review is advisory evidence. It does not replace human review or approval.
 
@@ -676,7 +676,7 @@ The following is the approved initial LeaveFlow technology profile.
 | End-to-end testing | Playwright |
 | Version control | Git and GitHub |
 | SDD framework | GitHub Spec Kit |
-| AI development tools | Cursor and Claude Code |
+| AI development tool | Claude Code |
 
 Integration testing is initially expected to use Vitest against an isolated SQLite test database.
 
@@ -782,7 +782,6 @@ Before the first feature begins, the repository must contain:
 
 - `CLAUDE.md`
 - `AGENTS.md`
-- `.cursor/rules/`
 
 These files must require agents to treat this constitution and approved Spec Kit artifacts as authoritative.
 
@@ -962,7 +961,7 @@ Until a production environment exists, development and test defects follow the n
 
 ## 13. Constitution Status
 
-**Version:** 1.0.1  
+**Version:** 1.1.0  
 **Status:** Proposed – Pending Ratification  
 **Ratification Authority:** Engineering Manager  
 **Technical Approval Authority:** Technical Lead  
