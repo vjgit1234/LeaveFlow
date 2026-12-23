@@ -15,9 +15,11 @@ function getDatabaseUrl(): string {
   return url;
 }
 
-export const prisma: PrismaClient =
-  globalForPrisma.prisma ?? createPrismaClient(getDatabaseUrl());
-
-if (process.env.NODE_ENV !== "production") {
-  globalForPrisma.prisma = prisma;
+/**
+ * Returns the application's client, creating it on first use. Importing this
+ * module must not need DATABASE_URL, because `next build` imports it.
+ */
+export function getPrisma(): PrismaClient {
+  globalForPrisma.prisma ??= createPrismaClient(getDatabaseUrl());
+  return globalForPrisma.prisma;
 }

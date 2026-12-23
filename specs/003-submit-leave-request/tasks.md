@@ -32,9 +32,9 @@ description: "Tasks for submitting a leave request"
 
 **Purpose**: Prepare the existing scaffold for a feature that uses the database
 
-- [ ] T001 [P] Change src/data/prisma.ts to create the client on first use through an exported function, and update src/data/README.md to match. Confirm that `npm run build` passes with no `DATABASE_URL` once a page uses the database (final confirmation in T060) (→ R13)
-- [ ] T002 [P] Add tests/e2e/start-server.mjs, which creates a temporary SQLite database, applies the migrations, starts the application on the given port with `DATABASE_URL` set, and removes the database when stopped. Change playwright.config.ts to use it, never reuse a running server, and run one test at a time (→ R14)
-- [ ] T003 [P] Create specs/003-submit-leave-request/pilot-log.md from .specify/templates/overrides/pilot-log-template.md with factual entries only, leaving effort, ratings and judgments for the Developer (→ §11.4)
+- [X] T001 [P] Change src/data/prisma.ts to create the client on first use through an exported function, and update src/data/README.md to match. Confirm that `npm run build` passes with no `DATABASE_URL` once a page uses the database (final confirmation in T060) (→ R13)
+- [X] T002 [P] Add tests/e2e/start-server.mjs, which creates a temporary SQLite database, applies the migrations, starts the application on the given port with `DATABASE_URL` set, and removes the database when stopped. Change playwright.config.ts to use it, never reuse a running server, and run one test at a time (→ R14)
+- [X] T003 [P] Create specs/003-submit-leave-request/pilot-log.md from .specify/templates/overrides/pilot-log-template.md with factual entries only, leaving effort, ratings and judgments for the Developer (→ §11.4)
 
 ---
 
@@ -44,19 +44,19 @@ description: "Tasks for submitting a leave request"
 
 ### Tests
 
-- [ ] T004 [P] Unit tests for calendar dates in tests/unit/calendar-date.test.ts: rejecting dates that do not exist, day arithmetic across month and year ends and 29 February, the same date next year (28 February from 29 February), and "today" in US Eastern time on both sides of midnight and of daylight saving changes (→ FR-005, R4)
-- [ ] T005 [P] Unit tests for holidays in tests/unit/federal-holidays.test.ts: all 11 holidays in at least two years, Saturday and Sunday observance, and New Year's Day observed on 31 December (→ FR-006, R5)
-- [ ] T006 [P] Unit tests for days used in tests/unit/leave-days.test.ts: Friday to Tuesday = 3 days; a week with a holiday = 4; a morning or afternoon = 0.5; 5–9 July 2027 = 4; weekend or holiday only = 0; a range ending in the year 9999 finishes quickly (→ AS-1.4, AS-1.5, AS-1.6, AS-1.7, FR-006, R6)
-- [ ] T007 [P] Integration tests for the current stand-in user in tests/integration/stand-in-users.test.ts: a known ID gives the user with the role from the list; a missing or unknown ID gives no user; there are three employees and one manager (→ FR-001, R1)
+- [X] T004 [P] Unit tests for calendar dates in tests/unit/calendar-date.test.ts: rejecting dates that do not exist, day arithmetic across month and year ends and 29 February, the same date next year (28 February from 29 February), and "today" in US Eastern time on both sides of midnight and of daylight saving changes (→ FR-005, R4)
+- [X] T005 [P] Unit tests for holidays in tests/unit/federal-holidays.test.ts: all 11 holidays in at least two years, Saturday and Sunday observance, and New Year's Day observed on 31 December (→ FR-006, R5)
+- [X] T006 [P] Unit tests for days used in tests/unit/leave-days.test.ts: Friday to Tuesday = 3 days; a week with a holiday = 4; a morning or afternoon = 0.5; 5–9 July 2027 = 4; weekend or holiday only = 0; a range ending in the year 9999 finishes quickly (→ AS-1.4, AS-1.5, AS-1.6, AS-1.7, FR-006, R6)
+- [X] T007 [P] Integration tests for the current stand-in user in tests/integration/stand-in-users.test.ts: a known ID gives the user with the role from the list; a missing or unknown ID gives no user; there are three employees and one manager (→ FR-001, R1)
 
 ### Implementation
 
-- [ ] T008 Add the `LeaveRequest` model and its enums to prisma/schema.prisma and create the first migration in prisma/migrations/ with `prisma migrate dev`. Follow data-model.md for `LeaveRequest.id`, `LeaveRequest.employeeId`, `LeaveRequest.leaveType`, `LeaveRequest.startDate`, `LeaveRequest.endDate`, `LeaveRequest.dayPart`, `LeaveRequest.halfDaysUsed`, `LeaveRequest.reason`, `LeaveRequest.status`, `LeaveRequest.version`, `LeaveRequest.submittedAt` and `LeaveRequest.updatedAt` (→ R3, R4, R6, R15)
-- [ ] T009 [P] Implement calendar dates and US Eastern "today" in src/domain/leave/calendar-date.ts (→ FR-005, R4)
-- [ ] T010 Implement the 11 federal holidays and observed days in src/domain/leave/federal-holidays.ts (→ FR-006, R5)
-- [ ] T011 Implement half days used, calculated arithmetically, in src/domain/leave/leave-days.ts (→ FR-003, FR-006, R6)
-- [ ] T012 [P] Implement the four fictional users, the lookup of the current user, and the "choose stand-in user" server action with its cookie in src/application/stand-in-users.ts, splitting the action into src/application/stand-in-user-actions.ts (→ FR-001, R1)
-- [ ] T013 Add the stand-in user menu and navigation to src/app/layout.tsx with components in src/app/_components/, reading the cookie inside `<Suspense>`. Show the employees' requests link only to the manager. Replace the scaffold text in src/app/page.tsx with links, keeping the "LeaveFlow" heading and title checked by tests/e2e/smoke.spec.ts (→ FR-001, R12)
+- [X] T008 Add the `LeaveRequest` model and its enums to prisma/schema.prisma and create the first migration in prisma/migrations/ with `prisma migrate dev`. Follow data-model.md for `LeaveRequest.id`, `LeaveRequest.employeeId`, `LeaveRequest.leaveType`, `LeaveRequest.startDate`, `LeaveRequest.endDate`, `LeaveRequest.dayPart`, `LeaveRequest.halfDaysUsed`, `LeaveRequest.reason`, `LeaveRequest.status`, `LeaveRequest.version`, `LeaveRequest.submittedAt` and `LeaveRequest.updatedAt` (→ R3, R4, R6, R15)
+- [X] T009 [P] Implement calendar dates and US Eastern "today" in src/domain/leave/calendar-date.ts (→ FR-005, R4)
+- [X] T010 Implement the 11 federal holidays and observed days in src/domain/leave/federal-holidays.ts (→ FR-006, R5)
+- [X] T011 Implement half days used, calculated arithmetically, in src/domain/leave/leave-days.ts (→ FR-003, FR-006, R6)
+- [X] T012 [P] Implement the four fictional users, the lookup of the current user, and the "choose stand-in user" server action with its cookie in src/application/stand-in-users.ts, splitting the action into src/application/stand-in-user-actions.ts (→ FR-001, R1)
+- [X] T013 Add the stand-in user menu and navigation to src/app/layout.tsx with components in src/app/_components/, reading the cookie inside `<Suspense>`. Show the employees' requests link only to the manager. Replace the scaffold text in src/app/page.tsx with links, keeping the "LeaveFlow" heading and title checked by tests/e2e/smoke.spec.ts (→ FR-001, R12)
 
 **Checkpoint**: A stand-in user can be chosen; date and holiday tests pass
 

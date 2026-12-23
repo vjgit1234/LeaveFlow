@@ -9,3 +9,41 @@ generator client {
 datasource db {
   provider = "sqlite"
 }
+
+enum LeaveType {
+  ANNUAL
+  SICK
+  UNPAID
+}
+
+enum DayPart {
+  FULL
+  MORNING
+  AFTERNOON
+}
+
+enum LeaveRequestStatus {
+  PENDING
+  WITHDRAWN
+}
+
+// See specs/003-submit-leave-request/data-model.md for the rules.
+model LeaveRequest {
+  id           String             @id @default(uuid())
+  // ID of a stand-in user in src/application/stand-in-users.ts.
+  employeeId   String
+  leaveType    LeaveType
+  // Calendar dates as YYYY-MM-DD, without a time or time zone.
+  startDate    String
+  endDate      String
+  dayPart      DayPart
+  // 2 = one day.
+  halfDaysUsed Int
+  reason       String?
+  status       LeaveRequestStatus @default(PENDING)
+  version      Int                @default(1)
+  submittedAt  DateTime           @default(now())
+  updatedAt    DateTime           @updatedAt
+
+  @@index([employeeId, status])
+}
