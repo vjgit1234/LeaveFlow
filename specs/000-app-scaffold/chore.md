@@ -58,33 +58,45 @@ Rules: `src/app` must not import `src/data` directly; business rules live only i
 
 ## 4. Tasks *(require Developer acceptance before implementation)*
 
-- [ ] T001 Run `create-next-app@16.5.3` in a temporary directory with TypeScript, Tailwind, ESLint, App Router, `src/` directory, npm, import alias `@/*`, then copy the generated project into the repository root. Never overwrite existing repository files (`AGENTS.md`, `CLAUDE.md`, `.specify/`, `.claude/`, `specs/`); merge `.gitignore` instead of replacing it. Report any generated agent-instruction files rather than adding them. Remove sample assets not needed by the default page.
-- [ ] T002 Confirm `tsconfig.json` has `"strict": true`; add `"engines": { "node": ">=20.9.0" }` to `package.json`.
-- [ ] T003 Add Prettier and `eslint-config-prettier`; add `.prettierrc` and `.prettierignore`; wire Prettier into the ESLint config so they don't conflict.
-- [ ] T004 Add Prisma 7.10.1 and the SQLite driver adapter (D3); create `prisma/schema.prisma` with SQLite datasource and client generator, no models; add `src/data/prisma.ts` exporting a single client instance.
-- [ ] T005 Create `src/application/`, `src/domain/`, `src/data/` with README files describing each layer's responsibility (§3).
-- [ ] T006 Add `.env.example` with `DATABASE_URL="file:./dev.db"`; ensure `.env*` (except `.env.example`), `*.db`, `node_modules/`, `.next/`, `coverage/`, `playwright-report/`, `test-results/` are in `.gitignore`.
-- [ ] T007 Add Vitest with two projects or configs: `unit` (tests/unit) and `integration` (tests/integration).
-- [ ] T008 Add a unit test in `tests/unit/` that verifies the test setup runs (no business logic exists to test).
-- [ ] T009 Add an integration test helper and test in `tests/integration/` implementing D12: create a temp SQLite file, run migrations against it, connect through Prisma, run `SELECT 1`, delete the file.
-- [ ] T010 Add Playwright (Chromium) with config that starts the app; add `tests/e2e/smoke.spec.ts` checking the home page loads.
-- [ ] T011 Add npm scripts: `typecheck` (`tsc --noEmit`), `lint`, `format`, `format:check`, `test:unit`, `test:integration`, `test:e2e`, `build`, `db:validate` (`prisma validate`).
-- [ ] T012 Update `AGENTS.md` "Repository state" with the real commands.
-- [ ] T013 Run every script in T011 and record each command and its actual result in §5.
+- [x] T001 Run `create-next-app@16.5.3` in a temporary directory with TypeScript, Tailwind, ESLint, App Router, `src/` directory, npm, import alias `@/*`, then copy the generated project into the repository root. Never overwrite existing repository files (`AGENTS.md`, `CLAUDE.md`, `.specify/`, `.claude/`, `specs/`); merge `.gitignore` instead of replacing it. Report any generated agent-instruction files rather than adding them. Remove sample assets not needed by the default page.
+- [x] T002 Confirm `tsconfig.json` has `"strict": true`; add `"engines": { "node": ">=20.9.0" }` to `package.json`.
+- [x] T003 Add Prettier and `eslint-config-prettier`; add `.prettierrc` and `.prettierignore`; wire Prettier into the ESLint config so they don't conflict.
+- [x] T004 Add Prisma 7.10.1 and the SQLite driver adapter (D3); create `prisma/schema.prisma` with SQLite datasource and client generator, no models; add `src/data/prisma.ts` exporting a single client instance.
+- [x] T005 Create `src/application/`, `src/domain/`, `src/data/` with README files describing each layer's responsibility (§3).
+- [x] T006 Add `.env.example` with `DATABASE_URL="file:./dev.db"`; ensure `.env*` (except `.env.example`), `*.db`, `node_modules/`, `.next/`, `coverage/`, `playwright-report/`, `test-results/` are in `.gitignore`.
+- [x] T007 Add Vitest with two projects or configs: `unit` (tests/unit) and `integration` (tests/integration).
+- [x] T008 Add a unit test in `tests/unit/` that verifies the test setup runs (no business logic exists to test).
+- [x] T009 Add an integration test helper and test in `tests/integration/` implementing D12: create a temp SQLite file, run migrations against it, connect through Prisma, run `SELECT 1`, delete the file.
+- [x] T010 Add Playwright (Chromium) with config that starts the app; add `tests/e2e/smoke.spec.ts` checking the home page loads.
+- [x] T011 Add npm scripts: `typecheck` (`tsc --noEmit`), `lint`, `format`, `format:check`, `test:unit`, `test:integration`, `test:e2e`, `build`, `db:validate` (`prisma validate`).
+- [x] T012 Update `AGENTS.md` "Repository state" with the real commands.
+- [x] T013 Run every script in T011 and record each command and its actual result in §5.
 
-## 5. Validation Results *(filled in during T013)*
+## 5. Validation Results *(filled in during T013, 2026-12-22)*
+
+Run on macOS 13.7.8, Node 22.23.4, npm 10.9.10. Each command was executed; results are as reported by the tool.
 
 | Check | Command | Result |
 |---|---|---|
-| Type check | `npm run typecheck` | |
-| Lint | `npm run lint` | |
-| Format | `npm run format:check` | |
-| Unit tests | `npm run test:unit` | |
-| Integration tests | `npm run test:integration` | |
-| End-to-end tests | `npm run test:e2e` | |
-| Build | `npm run build` | |
-| Prisma schema | `npm run db:validate` | |
+| Type check | `npm run typecheck` | Pass (exit 0, no errors) |
+| Lint | `npm run lint` | Pass (exit 0, no findings) |
+| Format | `npm run format:check` | Pass ("All matched files use Prettier code style!") |
+| Unit tests | `npm run test:unit` | Pass (1 file, 1 test) |
+| Integration tests | `npm run test:integration` | Pass (1 file, 2 tests) |
+| End-to-end tests | `npm run test:e2e` | Pass (1 test, Chromium via installed Google Chrome — see DEV-3) |
+| Build | `npm run build` | Pass (routes `/` and `/_not-found`, static) |
+| Prisma schema | `npm run db:validate` | Pass ("The schema at prisma/schema.prisma is valid") |
 
-**Integration-test approach outcome (D12, for Technical Lead review)**: [to be filled]
+**Installed versions**: next 16.5.3, react / react-dom 19.3.1, typescript 5.9.3, tailwindcss 4.3.3 (+ @tailwindcss/turbopack 4.3.3), eslint 10.17.0, eslint-config-next 16.5.3, prettier 3.10.3, eslint-config-prettier 10.2.0, prisma / @prisma/client / @prisma/adapter-better-sqlite3 7.10.1, vitest 5.1.2, @playwright/test 1.66.1, @types/node 22.20.8. Exact tree pinned in `package-lock.json`.
 
-**Deviations from this chore record**: [None, or list — each requires Technical Lead decision]
+**Integration-test approach outcome (D12, for Technical Lead review)**: Works as designed. `tests/integration/test-database.ts` creates a SQLite file in a new OS temp directory, runs `prisma migrate deploy` against it, connects with `createPrismaClient()` from `src/data/client.ts`, and deletes the directory afterwards; no `leaveflow-test-*` directories remained after the run. A test asserts the URL is not the development database. The application singleton (`src/data/prisma.ts`) refuses to start without `DATABASE_URL`, so tests cannot fall back to the dev database by accident. **Limitation**: there are no migrations yet, so `migrate deploy` applied nothing; the migration step should be re-checked when the first feature adds a model.
+
+**Deviations from this chore record** *(each requires Technical Lead decision — record in approvals.md)*:
+
+| ID | Deviation | Reason | Status |
+|---|---|---|---|
+| DEV-1 | `next.config.ts` sets `agentRules: false` and `experimental.agentUpgrade: false`; Next.js-generated `AGENTS.md` not copied; Next.js docs pointer added to our `AGENTS.md` instead | Next.js 16.5 writes and re-adds instruction blocks in `AGENTS.md` on `next dev`; the upgrade block conflicts with §9.1. Verified `AGENTS.md` unchanged after `next dev` and `next build` | Chosen by Technical Lead in session 2026-12-22; record pending |
+| DEV-2 | `@types/node` changed from `^20` (create-next-app default) to `^22` (installed 22.20.8) | Vitest 5.1.2 requires `@types/node` `^22 \|\| >=24`; matches installed Node 22 (D10) | Pending TL decision |
+| DEV-3 | On macOS, Playwright uses the installed Google Chrome (`channel: "chrome"`) instead of Playwright's bundled Chromium; Linux/CI unchanged | Playwright 1.66.1 does not support its bundled Chromium on macOS 13 ("Playwright does not support chromium on mac13") | Pending TL decision |
+| DEV-4 | `npm audit` reports 4 high-severity advisories, all through the `prisma` CLI (devDependency): `mysql2` ≤3.24.6 (GHSA-f763-mv98-7rv9) and `effect` ≤3.22.0 via `@prisma/config` | npm's suggested fix downgrades to Prisma 6, reversing D2. LeaveFlow uses SQLite; `mysql2` is not used at runtime. Options: accept until a Prisma 7.x fix, or revisit D2 | Pending TL decision |
+| DEV-5 | Minor implementation details: `postinstall: prisma generate`; generated client in `src/generated/prisma` (gitignored); `src/data/` split into `client.ts` (factory) and `prisma.ts` (app singleton); `prisma init --no-skills` (Prisma otherwise installs agent skills into `.claude/`); `.env` loaded in `prisma.config.ts` via `process.loadEnvFile` instead of adding `dotenv`; `prisma7.config.ts` renamed to `prisma.config.ts`; create-next-app defaults kept (`cacheComponents`, `partialPrefetching`, Turbopack, `next/font/google` Geist fonts — the build downloads fonts, so CI needs network access) | Within D1–D12 intent; listed for visibility | Pending TL review |
