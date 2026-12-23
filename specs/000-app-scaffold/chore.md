@@ -72,6 +72,19 @@ Rules: `src/app` must not import `src/data` directly; business rules live only i
 - [x] T012 Update `AGENTS.md` "Repository state" with the real commands.
 - [x] T013 Run every script in T011 and record each command and its actual result in §5.
 
+### Proposed follow-up tasks *(added 2026-12-23; not accepted, do not implement)*
+
+Source: advisory AI review of the scaffold at `cd87eb8`. Implementation requires Developer acceptance of T014–T019 recorded in approvals.md (§4.5). T015 also requires Technical Lead approval because it changes D10.
+
+- [ ] T014 In `vitest.config.ts`, set `hookTimeout: 60_000` for the `integration` project. `prisma migrate deploy` runs inside `beforeAll`, where Vitest's default limit is 10 s; integration runs took 5.7 s and 8.6 s in total on 2026-12-23.
+- [ ] T015 **(changes D10 and T002; needs Technical Lead approval)** In `package.json`, change `engines.node` from `>=20.9.0` to `^22.13.0 || ^24.0.0`, and update `package-lock.json` to match. Vitest 5.1.2 requires `^22.12.0 || ^24.0.0 || >=26.0.0`; ESLint 10.17.0 requires `^20.19.0 || ^22.13.0 || >=24`.
+- [ ] T016 In `eslint.config.mjs`, add a `no-restricted-imports` rule for `src/app/**` that rejects imports from `src/data/`, by alias or relative path (§3). Confirm that lint fails on a sample violation and passes on the current code.
+- [ ] T017 In `tests/integration/test-database.ts`, delete the temporary directory if setup fails, and rethrow the original error. In `tests/integration/database.test.ts`, make `afterAll` safe when setup did not complete.
+- [ ] T018 In `tests/unit/setup.test.ts`, correct the comment that claims the test verifies the `@/` path alias, which it does not. Keep the existing test.
+- [ ] T019 In `src/app/globals.css`, use the configured Geist font (`--font-geist-sans`) for body text instead of Arial, keeping Arial, Helvetica and sans-serif as fallbacks.
+
+After implementation, re-run every check in §5 and record the actual results.
+
 ## 5. Validation Results *(filled in during T013, 2026-12-22)*
 
 Run on macOS 13.7.8, Node 22.23.4, npm 10.9.10. Each command was executed; results are as reported by the tool.
