@@ -22,6 +22,9 @@ export default defineConfig({
           environment: "node",
           // Each test file gets its own isolated SQLite database (D12).
           fileParallelism: false,
+          // beforeAll runs `prisma migrate deploy`, which can approach the
+          // default 10 s limit on slow machines.
+          hookTimeout: 60_000,
         },
       },
     ],

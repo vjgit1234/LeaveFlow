@@ -18,21 +18,29 @@ export interface TestDatabase {
  */
 export async function createTestDatabase(): Promise<TestDatabase> {
   const dir = mkdtempSync(path.join(tmpdir(), "leaveflow-test-"));
-  const url = `file:${path.join(dir, "test.db")}`;
+  const removeDir = () => rmSync(dir, { recursive: true, force: true });
 
-  execFileSync("npx", ["prisma", "migrate", "deploy"], {
-    env: { ...process.env, DATABASE_URL: url },
-    stdio: "pipe",
-  });
+  try {
+    const url = `file:${path.join(dir, "test.db")}`;
 
-  const prisma = createPrismaClient(url);
+    execFileSync("npx", ["prisma", "migrate", "deploy"], {
+      env: { ...process.env, DATABASE_URL: url },
+      stdio: "pipe",
+    });
 
-  return {
-    prisma,
-    url,
-    cleanup: async () => {
-      await prisma.$disconnect();
-      rmSync(dir, { recursive: true, force: true });
-    },
-  };
+    const prisma = createPrismaClient(url);
+
+    return {
+      prisma,
+      url,
+      cleanup: async () => {
+        await prisma.$disconnect();
+        removeDir();
+      },
+    };
+  } catch (error) {
+    // The caller never receives cleanup() if setup fails.
+    removeDir();
+    throw error;
+  }
 }

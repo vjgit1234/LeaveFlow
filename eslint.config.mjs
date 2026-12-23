@@ -8,6 +8,24 @@ const eslintConfig = defineConfig([
   ...nextTs,
   // Turn off stylistic rules that conflict with Prettier; keep last among rule sets.
   prettier,
+  // Layer separation (§9.2): presentation must not import data access directly.
+  {
+    files: ["src/app/**"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              regex: "^(@/|(\\.\\.?/)*\\.\\./)data(/|$)",
+              message:
+                "src/app must not import src/data directly. Go through src/application.",
+            },
+          ],
+        },
+      ],
+    },
+  },
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:
