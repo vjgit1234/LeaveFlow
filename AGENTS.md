@@ -99,6 +99,10 @@ Setup: `npm ci` (also generates the Prisma client), then `cp .env.example .env`.
 
 Renaming a job requires updating the branch protection settings. Keep third-party actions pinned to a full commit SHA.
 
+### Temporary dependency overrides
+
+`package.json` overrides `effect` and `mysql2`, which only the Prisma 7 CLI uses, to clear high-severity advisories (`specs/002-prisma-advisories/`). At each Prisma update, check whether Prisma depends on fixed versions (`effect` above 3.22.0, `mysql2` above 3.24.6). If it does, remove the overrides and confirm that `npm audit` stays clean. Do not upgrade to Prisma 8 while its SQLite support is Early Access.
+
 ### Next.js documentation
 
 Next.js 16.5 has breaking changes relative to older versions. Before writing Next.js code, read the relevant guide in `node_modules/next/dist/docs/`. Next.js's own automatic AGENTS.md instructions are disabled in `next.config.ts` (`agentRules`, `experimental.agentUpgrade`); Next.js upgrades require Technical Lead approval (§9.1).
