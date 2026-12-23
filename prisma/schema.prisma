@@ -1,0 +1,11 @@
+// LeaveFlow Prisma schema. Models are added by approved features only
+// (Constitution §9.2.4–5); schema changes go through Prisma migrations.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}

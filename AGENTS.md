@@ -64,4 +64,32 @@ One person may hold several roles. The role exercised must be named in every dec
 
 ## Repository state
 
-There is no application code yet. Governance is in `.specify/memory/constitution.md`. Constitution-aligned Spec Kit templates are in `.specify/templates/overrides/`; they take precedence over the core templates in `.specify/templates/`. Build, lint, and test commands will be added here once the application is scaffolded.
+The application scaffold exists (Class D chore `specs/000-app-scaffold/`). There is no business functionality yet. Governance is in `.specify/memory/constitution.md`. Constitution-aligned Spec Kit templates are in `.specify/templates/overrides/`; they take precedence over the core templates in `.specify/templates/`.
+
+### Layout
+
+- `src/app/` — presentation (Next.js App Router). Must not import `src/data/` directly.
+- `src/application/` — use cases and server actions; authorization and input validation.
+- `src/domain/` — business rules; framework-independent.
+- `src/data/` — Prisma client and data access. `src/generated/` is the generated Prisma client (not committed).
+- `prisma/` — schema and migrations. `tests/unit/`, `tests/integration/`, `tests/e2e/` — tests.
+
+### Commands
+
+Setup: `npm ci` (also generates the Prisma client), then `cp .env.example .env`.
+
+| Purpose | Command |
+|---|---|
+| Dev server | `npm run dev` |
+| Type check | `npm run typecheck` |
+| Lint | `npm run lint` |
+| Format / check formatting | `npm run format` / `npm run format:check` |
+| Unit tests | `npm run test:unit` |
+| Integration tests (isolated temp SQLite per run) | `npm run test:integration` |
+| End-to-end tests (Playwright) | `npm run test:e2e` |
+| Production build | `npm run build` |
+| Validate Prisma schema | `npm run db:validate` |
+
+### Next.js documentation
+
+Next.js 16.5 has breaking changes relative to older versions. Before writing Next.js code, read the relevant guide in `node_modules/next/dist/docs/`. Next.js's own automatic AGENTS.md instructions are disabled in `next.config.ts` (`agentRules`, `experimental.agentUpgrade`); Next.js upgrades require Technical Lead approval (§9.1).
