@@ -64,7 +64,7 @@ Sources: [supported databases](https://www.prisma.io/docs/orm/supported-database
 - [x] T001 In `package.json`, add the `overrides` in P2, and update `package-lock.json` with `npm install`. Confirm that the lockfile changes match §3.
 - [x] T002 In `AGENTS.md`, note that the overrides are temporary, why they exist, and when to remove them (P3).
 - [x] T003 Run `npm ci`, `npm audit` and all eight local checks, and record the actual results in §5.
-- [ ] T004 Push the branch and open the pull request, when the user asks. Confirm that `checks` and `e2e` pass, and record the run link in §5.
+- [x] T004 Push the branch and open the pull request, when the user asks. Confirm that `checks` and `e2e` pass, and record the run link in §5.
 
 ## 5. Validation Results *(filled in during T003–T004)*
 
@@ -73,6 +73,6 @@ Sources: [supported databases](https://www.prisma.io/docs/orm/supported-database
 | Clean install | `npm ci` | Pass, 2026-12-23 (macOS, Node 22.23.4). Lockfile identical to the trial in §3 |
 | Audit | `npm audit` | 0 vulnerabilities, 2026-12-23 |
 | Local checks | Eight npm scripts listed in `AGENTS.md` | All pass, 2026-12-23: `typecheck`, `lint`, `format:check`, `db:validate`, `test:unit` (1 test), `test:integration` (2 tests), `build`, `test:e2e` (1 test, installed Google Chrome) |
-| CI | GitHub Actions run link | |
+| CI | GitHub Actions, PR #4 at `ce60fe2` | `checks` and `e2e` pass, 2026-12-23: [run 51277821974](https://github.com/vjgit1234/LeaveFlow/actions/runs/51277821974) |
 
-**Deviations from this chore record**: [None, or list — each requires a Technical Lead decision]
+**Deviations from this chore record**: None
