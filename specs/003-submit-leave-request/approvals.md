@@ -57,3 +57,19 @@
 | Self-approval | Yes |
 | Supersedes | — |
 | Conditions / comments | R1: Fictional users and data only; must not be exposed to real employees before sign-in exists |
+
+### APR-004 — Task acceptance
+
+| Field | Value |
+|---|---|
+| Artifact path | `specs/003-submit-leave-request/tasks.md` |
+| Artifact revision (Git SHA) | 0d70bf15f886500be17c6278c20a60083e3fe25a |
+| Role exercised | Developer |
+| Scope | Tasks T001–T064 |
+| `/speckit-analyze` findings reviewed | "Yes; 0 critical, 0 high, 3 medium, 4 low. E1, C1, C2, C3 and A1 fixed; F1 and E2 accepted" |
+| Decision | Approved |
+| Date (YYYY-MM-DD) | 2026-12-23 |
+| Recorded by | Vijay Guddati |
+| Self-approval | Yes |
+| Supersedes | — |
+| Conditions / comments | None |
