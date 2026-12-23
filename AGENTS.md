@@ -81,7 +81,7 @@ Setup: `npm ci` (also generates the Prisma client), then `cp .env.example .env`.
 | Purpose | Command |
 |---|---|
 | Dev server | `npm run dev` |
-| Type check | `npm run typecheck` |
+| Type check (generates Next.js types first) | `npm run typecheck` |
 | Lint | `npm run lint` |
 | Format / check formatting | `npm run format` / `npm run format:check` |
 | Unit tests | `npm run test:unit` |
@@ -89,6 +89,15 @@ Setup: `npm ci` (also generates the Prisma client), then `cp .env.example .env`.
 | End-to-end tests (Playwright) | `npm run test:e2e` |
 | Production build | `npm run build` |
 | Validate Prisma schema | `npm run db:validate` |
+
+### Continuous integration
+
+`.github/workflows/ci.yml` runs on pull requests to `main` and on pushes to `main`. It has two jobs, intended as the required status checks for `main` (§12.4):
+
+- `checks`: type check, lint, format check, Prisma validation, unit tests, integration tests, build.
+- `e2e`: Playwright with bundled Chromium.
+
+Renaming a job requires updating the branch protection settings. Keep third-party actions pinned to a full commit SHA.
 
 ### Next.js documentation
 
