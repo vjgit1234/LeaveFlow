@@ -37,3 +37,33 @@
 | Self-approval | Yes|
 | Supersedes | — |
 | Conditions / comments | None |
+
+### APR-003 — QA limitation
+
+| Field | Value |
+|---|---|
+| Artifact path | `specs/001-ci/chore.md` |
+| Artifact revision (Git SHA) | 1e29893d77b959b4bde07d2d6bf7e6c182fccb95 |
+| Role exercised | Engineering Manager |
+| Scope | No separate QA Engineer available; QA performed as self-validation (§5.2) |
+| Decision | Approved|
+| Date (YYYY-MM-DD) | 2026-12-23 |
+| Recorded by | Vijay Guddati |
+| Self-approval | Yes|
+| Supersedes | — |
+| Conditions / comments | None |
+
+### APR-004 — Merge authorization
+
+| Field | Value |
+|---|---|
+| Artifact path | `specs/001-ci/chore.md` |
+| Artifact revision (Git SHA) | 1e29893d77b959b4bde07d2d6bf7e6c182fccb95 |
+| Role exercised | Technical Lead / Release Approver |
+| Scope | Merge of PR #2 to `main` |
+| Decision | Approved|
+| Date (YYYY-MM-DD) | 2026-12-23 |
+| Recorded by | Vijay Guddati |
+| Self-approval | Yes|
+| Supersedes | — |
+| Conditions / comments | Merge only when checks and e2e pass on the final PR commit |
