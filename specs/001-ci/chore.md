@@ -56,9 +56,9 @@ Run on macOS with Node 22.23.4, not on a Linux runner, in a temporary clone of `
 - [x] T002 Add `.github/workflows/ci.yml` implementing C1–C10, with a time limit on each job. Run the existing npm scripts rather than duplicating their commands.
 - [x] T003 Update `AGENTS.md` to describe the CI workflow and its two required checks.
 - [x] T004 Run all eight local checks and record the actual results in §5.
-- [ ] T005 Push the branch and open the pull request, when the user asks. Confirm that `checks` and `e2e` pass on GitHub, and record the run link in §5.
-- [ ] T006 **(human, repository settings)** Configure protection of `main` as described in C12. The check names can be selected after their first run.
-- [ ] T007 Verify that `main` is protected: the required checks are listed, and a pull request with a failing check cannot be merged. Use a temporary branch, never merged, and record the result in §5.
+- [x] T005 Push the branch and open the pull request, when the user asks. Confirm that `checks` and `e2e` pass on GitHub, and record the run link in §5.
+- [x] T006 **(human, repository settings)** Configure protection of `main` as described in C12. The check names can be selected after their first run.
+- [x] T007 Verify that `main` is protected: the required checks are listed, and a pull request with a failing check cannot be merged. Use a temporary branch, never merged, and record the result in §5.
 
 ## 5. Validation Results *(filled in during T004–T007)*
 
@@ -66,13 +66,13 @@ Run on macOS with Node 22.23.4, not on a Linux runner, in a temporary clone of `
 |---|---|---|
 | Local checks | Eight npm scripts listed in `AGENTS.md` | All pass, 2026-12-23 (macOS, Node 22.23.4): `typecheck`, `lint`, `format:check`, `db:validate`, `test:unit` (1 test), `test:integration` (2 tests), `build`, `test:e2e` (1 test, installed Google Chrome) |
 | Clean-clone type check | `npm run typecheck` with no `.next/` | Pass, 2026-12-23 (temporary clone of `de47874` with the updated `package.json`) |
-| CI `checks` job | GitHub Actions run link | |
-| CI `e2e` job | GitHub Actions run link | |
-| Protection of `main` | T007 | |
+| CI `checks` job | GitHub Actions, PR #2 at `9857907` | Pass, 2026-12-23: [run 51265219817](https://github.com/vjgit1234/LeaveFlow/actions/runs/51265219817) |
+| CI `e2e` job | GitHub Actions, PR #2 at `9857907` | Pass, 2026-12-23: same run; first run on Linux with bundled Chromium |
+| Protection of `main` | T007: PR #3 with a deliberately failing unit test | Ruleset `Protect main` is active with `checks` and `e2e` required (read from the GitHub API). `checks` failed as intended: [run 51266462610](https://github.com/vjgit1234/LeaveFlow/actions/runs/51266462610). Merge blocked, as reported by the repository owner from the PR page; the API still showed `unstable` when last read, before that report. PR #3 closed unmerged |
 
 **Deviations from this chore record**: [None, or list — each requires a Technical Lead decision]
 
 ## 6. Open Points for the Technical Lead
 
-1. **GitHub plan**: the repository appears to be private. Protection of a private repository's branches may need a paid GitHub plan. If it is unavailable, C12 cannot be met and §12.4 stays unsatisfied: the choices are to upgrade the plan, make the repository public, or decide how to handle the constitutional requirement before the first feature is delivered.
+1. **GitHub plan** *(resolved 2026-12-23: the repository owner made the repository public, and the ruleset is active)*: the repository appears to be private. Protection of a private repository's branches may need a paid GitHub plan. If it is unavailable, C12 cannot be met and §12.4 stays unsatisfied: the choices are to upgrade the plan, make the repository public, or decide how to handle the constitutional requirement before the first feature is delivered.
 2. **Usage**: GitHub Actions minutes for private repositories are limited by plan.
