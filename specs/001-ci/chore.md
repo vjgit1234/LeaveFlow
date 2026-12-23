@@ -52,10 +52,10 @@ Run on macOS with Node 22.23.4, not on a Linux runner, in a temporary clone of `
 
 ## 4. Tasks *(require Developer acceptance before implementation)*
 
-- [ ] T001 In `package.json`, change `typecheck` to `next typegen && tsc --noEmit` (C11). Confirm that it passes in a clean clone with no `.next/`.
-- [ ] T002 Add `.github/workflows/ci.yml` implementing C1–C10, with a time limit on each job. Run the existing npm scripts rather than duplicating their commands.
-- [ ] T003 Update `AGENTS.md` to describe the CI workflow and its two required checks.
-- [ ] T004 Run all eight local checks and record the actual results in §5.
+- [x] T001 In `package.json`, change `typecheck` to `next typegen && tsc --noEmit` (C11). Confirm that it passes in a clean clone with no `.next/`.
+- [x] T002 Add `.github/workflows/ci.yml` implementing C1–C10, with a time limit on each job. Run the existing npm scripts rather than duplicating their commands.
+- [x] T003 Update `AGENTS.md` to describe the CI workflow and its two required checks.
+- [x] T004 Run all eight local checks and record the actual results in §5.
 - [ ] T005 Push the branch and open the pull request, when the user asks. Confirm that `checks` and `e2e` pass on GitHub, and record the run link in §5.
 - [ ] T006 **(human, repository settings)** Configure protection of `main` as described in C12. The check names can be selected after their first run.
 - [ ] T007 Verify that `main` is protected: the required checks are listed, and a pull request with a failing check cannot be merged. Use a temporary branch, never merged, and record the result in §5.
@@ -64,8 +64,8 @@ Run on macOS with Node 22.23.4, not on a Linux runner, in a temporary clone of `
 
 | Check | Command / method | Result |
 |---|---|---|
-| Local checks | Eight npm scripts listed in `AGENTS.md` | |
-| Clean-clone type check | `npm run typecheck` with no `.next/` | |
+| Local checks | Eight npm scripts listed in `AGENTS.md` | All pass, 2026-12-23 (macOS, Node 22.23.4): `typecheck`, `lint`, `format:check`, `db:validate`, `test:unit` (1 test), `test:integration` (2 tests), `build`, `test:e2e` (1 test, installed Google Chrome) |
+| Clean-clone type check | `npm run typecheck` with no `.next/` | Pass, 2026-12-23 (temporary clone of `de47874` with the updated `package.json`) |
 | CI `checks` job | GitHub Actions run link | |
 | CI `e2e` job | GitHub Actions run link | |
 | Protection of `main` | T007 | |
