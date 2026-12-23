@@ -61,3 +61,33 @@
 | Self-approval | Yes |
 | Supersedes | — |
 | Conditions / comments | DEV-4: recheck for a Prisma fix before the first feature is delivered. D12: recheck the migration step when the first model is added. |
+
+### APR-004 — Developer acceptance of follow-up tasks
+
+| Field | Value |
+|---|---|
+| Artifact path | `specs/000-app-scaffold/chore.md` |
+| Artifact revision (Git SHA) | fee8afd1bd7fbe180e3f66a09fb14dbfbf6cd138 |
+| Role exercised | Developer |
+| Scope | Follow-up tasks T014–T019 (§4) |
+| Decision | Approved |
+| Date (YYYY-MM-DD) | 2026-12-23 |
+| Recorded by | Vijay Guddati |
+| Self-approval | Yes |
+| Supersedes | — |
+| Conditions / comments | T015 may be implemented only if APR-005 is approved. |
+
+### APR-005 — Technical Lead decision on Node version range
+
+| Field | Value |
+|---|---|
+| Artifact path | `specs/000-app-scaffold/chore.md` |
+| Artifact revision (Git SHA) | fee8afd1bd7fbe180e3f66a09fb14dbfbf6cd138 |
+| Role exercised | Technical Lead |
+| Scope | T015: change `engines.node` from `>=20.9.0` to `^22.13.0 \|\| ^24.0.0` (changes D10 and T002) |
+| Decision | Approved |
+| Date (YYYY-MM-DD) | 2026-12-23 |
+| Recorded by | Vijay Guddati |
+| Self-approval | Yes |
+| Supersedes | APR-001, D10 Node version range only |
+| Conditions / comments | None |
