@@ -91,3 +91,33 @@
 | Self-approval | Yes |
 | Supersedes | APR-001, D10 Node version range only |
 | Conditions / comments | None |
+
+### APR-006 — QA limitation
+
+| Field | Value |
+|---|---|
+| Artifact path | `specs/000-app-scaffold/chore.md` |
+| Artifact revision (Git SHA) | d1f5959eabfdaa62740dd2154412eb1fd541ddaa |
+| Role exercised | Engineering Manager |
+| Scope | No separate QA Engineer available; QA performed as self-validation (§5.2) |
+| Decision | Approved |
+| Date (YYYY-MM-DD) | 2026-12-23 |
+| Recorded by | Vijay Guddati|
+| Self-approval | Yes |
+| Supersedes | — |
+| Conditions / comments | None |
+
+### APR-007 — Merge authorization
+
+| Field | Value |
+|---|---|
+| Artifact path | `specs/000-app-scaffold/chore.md` |
+| Artifact revision (Git SHA) | d1f5959eabfdaa62740dd2154412eb1fd541ddaa |
+| Role exercised | Technical Lead / Release Approver |
+| Scope | Merge of PR #1 to `main` (merge commit de47874) |
+| Decision | Approved |
+| Date (YYYY-MM-DD) | 2026-12-23 |
+| Recorded by | Vijay Guddati|
+| Self-approval | Yes |
+| Supersedes | — |
+| Conditions / comments | None |
