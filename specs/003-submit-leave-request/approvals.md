@@ -38,3 +38,22 @@
 | Self-approval | Yes |
 | Supersedes | — |
 | Conditions / comments | None |
+
+### APR-003 — Constitution Check and plan approval
+
+| Field | Value |
+|---|---|
+| Artifact path | `specs/003-submit-leave-request/plan.md`, with `research.md`, `data-model.md`, `quickstart.md` and `contracts/leave-requests.md` |
+| Artifact revision (Git SHA) | c388853d8c656eb096c5e588d44ca303e0f37250 |
+| Role exercised | Technical Lead |
+| Scope | Constitution Check G1–G12; technical plan; research decisions R1–R15; data model; items under Dependencies & Deviations |
+| Constitution Check outcome (G1–G12) | "G1–G12: Pass" |
+| Security review of R1 (stand-in users) | Accepted |
+| Research decisions R1–R15 | Accepted |
+| Integration-test approach (§9.1, D12) | Confirmed |
+| Decision | Approved |
+| Date (YYYY-MM-DD) | 2026-12-23 |
+| Recorded by | Vijay Guddati |
+| Self-approval | Yes |
+| Supersedes | — |
+| Conditions / comments | R1: Fictional users and data only; must not be exposed to real employees before sign-in exists |
