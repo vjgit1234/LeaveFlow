@@ -46,3 +46,18 @@
 | Self-approval | Yes |
 | Supersedes | — |
 | Conditions / comments | None |
+
+### APR-003 — Technical Lead decisions on scaffold deviations and D12 review
+
+| Field | Value |
+|---|---|
+| Artifact path | `specs/000-app-scaffold/chore.md` |
+| Artifact revision (Git SHA) | 3407a2f5c1df97cb3bdfa8a69940d9b34f65f6f3 |
+| Role exercised | Technical Lead |
+| Scope | Deviations DEV-1 to DEV-5 (§5); D12 integration-test approach outcome (§5) |
+| Decision | DEV-1: Approved; DEV-2: Approved; DEV-3: Approved; DEV-4: Approved with conditions; DEV-5: Approved; D12: Approved with conditions |
+| Date (YYYY-MM-DD) | 2026-12-23 |
+| Recorded by | Vijay Guddati |
+| Self-approval | Yes |
+| Supersedes | — |
+| Conditions / comments | DEV-4: recheck for a Prisma fix before the first feature is delivered. D12: recheck the migration step when the first model is added. |
