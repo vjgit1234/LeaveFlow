@@ -184,7 +184,7 @@ description: "Tasks for submitting a leave request"
 
 **Purpose**: Produce the evidence required by the Definition of Done (§8) and the PR rules (§12.2)
 
-- [ ] T052 Update AGENTS.md: repository state, and development database setup with `npx prisma migrate deploy`
+- [X] T052 Update AGENTS.md: repository state, and development database setup with `npx prisma migrate deploy`
 - [ ] T053 Run `npm run typecheck` and record the result in the pull request
 - [ ] T054 Run `npm run lint` and `npm run format:check` and record the results in the pull request
 - [ ] T055 Run `npm run test:unit` and record the result in the pull request

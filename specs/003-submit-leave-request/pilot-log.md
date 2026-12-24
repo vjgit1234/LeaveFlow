@@ -36,8 +36,8 @@
 | Clarify | 2026-12-23 | 2026-12-23 | | | |
 | Plan | 2026-12-23 | 2026-12-23 | | | |
 | Tasks + Analyze | 2026-12-23 | 2026-12-23 | | | |
-| Implement | 2026-12-23 | | | | |
-| Validation + self-review | | | | | |
+| Implement | 2026-12-23 | 2026-12-24 | | | |
+| Validation + self-review | 2026-12-24 | | | | |
 | Code review | | | | | |
 | QA | | | | | |
 | Business acceptance + merge | | | | | |
@@ -74,6 +74,7 @@
 | ID | Date | Phase | What was reworked | Cause | Effort (hours) | Artifact or commit |
 |---|---|---|---|---|---|---|
 | RW-001 | 2026-12-23 | Implement | Holiday counting was too slow for a range ending in the year 9999; replaced the loop over years with arithmetic. Found by a unit test before commit | AI code error | | T011 |
+| RW-002 | 2026-12-24 | Implement | The "New request" link did nothing while the confirmation of a submitted request was showing. Found when a browser test failed intermittently; introduced in `0a582e6` | AI code error | | `35aa309` |
 
 ## 5. Defects
 
@@ -100,13 +101,13 @@
 
 | Measure | Value |
 |---|---|
-| Acceptance scenarios covered by passing tests / total | ___ / ___ |
-| Critical journeys with Playwright coverage / total | ___ / ___ |
-| Unit tests (count) | |
-| Integration tests (count) | |
-| End-to-end tests (count) | |
-| Flaky or unreliable tests observed | |
-| Test limitations accepted (with reference) | |
+| Acceptance scenarios covered by passing tests / total | 46 / 46 |
+| Critical journeys with Playwright coverage / total | 1 / 1 |
+| Unit tests (count) | 90 |
+| Integration tests (count) | 68 |
+| End-to-end tests (count) | 7 |
+| Flaky or unreliable tests observed | 1 intermittent failure, caused by RW-002 and by a test step that did not wait for a page. Both fixed; 2 full runs passed since |
+| Test limitations accepted (with reference) | SC-001 and the phone layout are checked by hand (plan.md, Test Strategy) |
 
 ## 8. Developer Understanding (§6.4)
 
