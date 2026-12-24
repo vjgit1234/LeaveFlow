@@ -70,18 +70,18 @@ description: "Tasks for submitting a leave request"
 
 ### Tests for User Story 1 *(mandatory)*
 
-- [ ] T014 [P] [US1] Integration tests for submitting in tests/integration/submit-request.test.ts: details recorded once with status Pending; two users keep separate requests; Sick leave from 7 days ago; empty reason stored as null; refused with no user, an unknown user, or a form opened for a different user; a failed save leaves no record and returns no internal details (→ AS-1.1, AS-1.3, AS-1.8, AS-1.9, FR-001, FR-010, FR-013, R2)
+- [X] T014 [P] [US1] Integration tests for submitting in tests/integration/submit-request.test.ts: details recorded once with status Pending; two users keep separate requests; Sick leave from 7 days ago; empty reason stored as null; refused with no user, an unknown user, or a form opened for a different user; a failed save leaves no record and returns no internal details (→ AS-1.1, AS-1.3, AS-1.8, AS-1.9, FR-001, FR-010, FR-013, R2)
 - [ ] T015 [P] [US1] Playwright test of the critical journey in tests/e2e/submit-request.spec.ts: choose a user; see 3 days for Friday to Tuesday, 4 for a holiday week, 4 for 5–9 July 2027 and 0.5 for a half day before submitting; no half-day choice for several dates; submit, including Sick leave from 7 days ago and an empty reason; see type, dates and Pending; each request appears only for its own user; the form asks people not to enter medical details; the result appears within 2 seconds of submitting, measured after one earlier submission so that development-server compilation is not timed. Use dates relative to today for every submitted request; 5–9 July 2027 is only entered to read the days shown, not submitted (→ AS-1.1 to AS-1.10, FR-004, SC-004)
 
 ### Implementation for User Story 1
 
-- [ ] T016 [P] [US1] Implement the parsing of form data into typed details or a list of problems in src/application/leave-requests/parse-details.ts, following data-model.md for `LeaveRequest.leaveType`, `LeaveRequest.startDate`, `LeaveRequest.endDate`, `LeaveRequest.dayPart` and `LeaveRequest.reason` (→ FR-002, FR-003, FR-004, FR-014, R11)
-- [ ] T017 [P] [US1] Implement data access in src/data/leave-requests.ts: read a user's Pending requests and create a request, both usable inside one transaction (→ R8)
-- [ ] T018 [P] [US1] Define the own request view and the typed problems in src/application/leave-requests/views.ts (→ contracts/leave-requests.md)
-- [ ] T019 [US1] Implement the submit use case in src/application/leave-requests/submit-request.ts: check the user and the form's user, calculate the days used, and save in a transaction, following data-model.md for `LeaveRequest.employeeId`, `LeaveRequest.halfDaysUsed` and `LeaveRequest.status`. Log unexpected errors without request details (→ FR-001, FR-010, FR-013, R2, R8)
-- [ ] T020 [US1] Add the submit server action in src/application/leave-requests/actions.ts: read the cookie and form, call the use case with the current US Eastern date, and refresh the lists (→ R12)
-- [ ] T021 [US1] Build the request form in src/app/requests/_components/request-form.tsx: day part offered only for a single date, days used shown through the domain function, the note asking people not to enter medical details, and a button disabled while submitting (→ FR-003, FR-004, FR-006, FR-012, R7)
-- [ ] T022 [US1] Build src/app/requests/new/page.tsx with the form, the confirmation, and a prompt when no user is chosen (→ AS-1.2, FR-001, FR-010)
+- [X] T016 [P] [US1] Implement the parsing of form data into typed details or a list of problems in src/application/leave-requests/parse-details.ts, following data-model.md for `LeaveRequest.leaveType`, `LeaveRequest.startDate`, `LeaveRequest.endDate`, `LeaveRequest.dayPart` and `LeaveRequest.reason` (→ FR-002, FR-003, FR-004, FR-014, R11)
+- [X] T017 [P] [US1] Implement data access in src/data/leave-requests.ts: read a user's Pending requests and create a request, both usable inside one transaction (→ R8)
+- [X] T018 [P] [US1] Define the own request view and the typed problems in src/application/leave-requests/views.ts (→ contracts/leave-requests.md)
+- [X] T019 [US1] Implement the submit use case in src/application/leave-requests/submit-request.ts: check the user and the form's user, calculate the days used, and save in a transaction, following data-model.md for `LeaveRequest.employeeId`, `LeaveRequest.halfDaysUsed` and `LeaveRequest.status`. Log unexpected errors without request details (→ FR-001, FR-010, FR-013, R2, R8)
+- [X] T020 [US1] Add the submit server action in src/application/leave-requests/actions.ts: read the cookie and form, call the use case with the current US Eastern date, and refresh the lists (→ R12)
+- [X] T021 [US1] Build the request form in src/app/requests/_components/request-form.tsx: day part offered only for a single date, days used shown through the domain function, the note asking people not to enter medical details, and a button disabled while submitting (→ FR-003, FR-004, FR-006, FR-012, R7)
+- [X] T022 [US1] Build src/app/requests/new/page.tsx with the form, the confirmation, and a prompt when no user is chosen (→ AS-1.2, FR-001, FR-010)
 
 **Checkpoint**: Valid requests can be submitted. Rules that refuse requests arrive in Phase 4, so Story 1 must not be delivered without Story 2
 
@@ -95,17 +95,17 @@ description: "Tasks for submitting a leave request"
 
 ### Tests for User Story 2 *(mandatory)*
 
-- [ ] T023 [P] [US2] Unit tests for all rules in tests/unit/request-rules.test.ts: end before start; half day over several dates; start date limits for each type, both just inside and just outside; 12-month limit; no countable days; overlaps, including morning and afternoon; balances at, above and below the limit, including 0.5 available; several problems reported together (→ AS-1.8, AS-1.10, AS-2.2, AS-2.5, AS-2.6, AS-2.9, AS-2.10, AS-2.11, AS-2.13, AS-2.14, AS-2.16, AS-2.17, AS-2.18, FR-005, FR-007, FR-008)
-- [ ] T024 [P] [US2] Integration tests in tests/integration/submit-request-rules.test.ts: each missing detail identified; end before start; 16 of 15 days refused and exactly 15 accepted; Pending requests reduce the balance; separate balance per type; overlap identified; withdrawn request ignored; morning and afternoon share a date; reason of 500 characters accepted and 501 refused; no record after any refusal (→ AS-2.1, AS-2.2, AS-2.5, AS-2.6, AS-2.7, AS-2.8, AS-2.11, AS-2.12, AS-2.15, AS-2.16, FR-013, FR-014)
-- [ ] T025 [P] [US2] Integration tests for simultaneous submissions in tests/integration/submit-request-concurrency.test.ts: identical requests are recorded once, and different requests never together exceed the balance (→ FR-008, FR-012, R8, R9)
-- [ ] T026 [P] [US2] Playwright test in tests/e2e/correct-request.spec.ts: a refused request shows its problem and keeps every entry; after correction it is recorded (→ AS-2.3, AS-2.4)
+- [X] T023 [P] [US2] Unit tests for all rules in tests/unit/request-rules.test.ts: end before start; half day over several dates; start date limits for each type, both just inside and just outside; 12-month limit; no countable days; overlaps, including morning and afternoon; balances at, above and below the limit, including 0.5 available; several problems reported together (→ AS-1.8, AS-1.10, AS-2.2, AS-2.5, AS-2.6, AS-2.9, AS-2.10, AS-2.11, AS-2.13, AS-2.14, AS-2.16, AS-2.17, AS-2.18, FR-005, FR-007, FR-008)
+- [X] T024 [P] [US2] Integration tests in tests/integration/submit-request-rules.test.ts: each missing detail identified; end before start; 16 of 15 days refused and exactly 15 accepted; Pending requests reduce the balance; separate balance per type; overlap identified; withdrawn request ignored; morning and afternoon share a date; reason of 500 characters accepted and 501 refused; no record after any refusal (→ AS-2.1, AS-2.2, AS-2.5, AS-2.6, AS-2.7, AS-2.8, AS-2.11, AS-2.12, AS-2.15, AS-2.16, FR-013, FR-014)
+- [X] T025 [P] [US2] Integration tests for simultaneous submissions in tests/integration/submit-request-concurrency.test.ts: identical requests are recorded once, and different requests never together exceed the balance (→ FR-008, FR-012, R8, R9)
+- [X] T026 [P] [US2] Playwright test in tests/e2e/correct-request.spec.ts: a refused request shows its problem and keeps every entry; after correction it is recorded (→ AS-2.3, AS-2.4)
 
 ### Implementation for User Story 2
 
-- [ ] T027 [P] [US2] Implement starting and available balances in src/domain/leave/balances.ts (→ FR-008, R3)
-- [ ] T028 [US2] Implement all rules in src/domain/leave/request-rules.ts, returning typed problems as listed in data-model.md under "Rules applied when submitting or changing" (→ FR-003, FR-005, FR-006, FR-007, FR-008, FR-009)
-- [ ] T029 [US2] Apply the rules inside the transaction in src/application/leave-requests/submit-request.ts (→ FR-014, R8)
-- [ ] T030 [US2] Word every problem in plain language in src/app/requests/_components/problem-messages.tsx, and show the messages and the kept entries in src/app/requests/_components/request-form.tsx (→ AS-2.3, FR-007, FR-008, FR-013)
+- [X] T027 [P] [US2] Implement starting and available balances in src/domain/leave/balances.ts (→ FR-008, R3)
+- [X] T028 [US2] Implement all rules in src/domain/leave/request-rules.ts, returning typed problems as listed in data-model.md under "Rules applied when submitting or changing" (→ FR-003, FR-005, FR-006, FR-007, FR-008, FR-009)
+- [X] T029 [US2] Apply the rules inside the transaction in src/application/leave-requests/submit-request.ts (→ FR-014, R8)
+- [X] T030 [US2] Word every problem in plain language in src/app/requests/_components/problem-messages.tsx, and show the messages and the kept entries in src/app/requests/_components/request-form.tsx (→ AS-2.3, FR-007, FR-008, FR-013)
 
 **Checkpoint**: Stories 1 and 2 work together; every submission rule is enforced on the server
 
