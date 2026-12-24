@@ -185,15 +185,15 @@ description: "Tasks for submitting a leave request"
 **Purpose**: Produce the evidence required by the Definition of Done (§8) and the PR rules (§12.2)
 
 - [X] T052 Update AGENTS.md: repository state, and development database setup with `npx prisma migrate deploy`
-- [ ] T053 Run `npm run typecheck` and record the result in the pull request
-- [ ] T054 Run `npm run lint` and `npm run format:check` and record the results in the pull request
-- [ ] T055 Run `npm run test:unit` and record the result in the pull request
-- [ ] T056 Run `npm run test:integration` and record the result in the pull request
-- [ ] T057 Run `npm run test:e2e` and record the result in the pull request (→ Story 1 critical journey)
-- [ ] T058 Run `npm run db:validate`, apply prisma/migrations/ to an empty database, and record the result, including the recheck of condition D12, in the pull request (→ R15)
-- [ ] T059 Run `npm audit` and record the result in the pull request
-- [ ] T060 Run `npm run build` in a clean clone with no `.env` file and record the result in the pull request (→ R13)
-- [ ] T061 Confirm that all 46 acceptance scenarios have a passing test and record the scenario-to-test mapping in the pull request
+- [X] T053 Run `npm run typecheck` and record the result in the pull request
+- [X] T054 Run `npm run lint` and `npm run format:check` and record the results in the pull request
+- [X] T055 Run `npm run test:unit` and record the result in the pull request
+- [X] T056 Run `npm run test:integration` and record the result in the pull request
+- [X] T057 Run `npm run test:e2e` and record the result in the pull request (→ Story 1 critical journey)
+- [X] T058 Run `npm run db:validate`, apply prisma/migrations/ to an empty database, and record the result, including the recheck of condition D12, in the pull request (→ R15)
+- [X] T059 Run `npm audit` and record the result in the pull request
+- [X] T060 Run `npm run build` in a clean clone with no `.env` file and record the result in the pull request (→ R13)
+- [X] T061 Confirm that all 46 acceptance scenarios have a passing test and record the scenario-to-test mapping in the pull request
 - [ ] T062 Prepare the manual walk-through in specs/003-submit-leave-request/quickstart.md for the Developer, who carries it out, including a phone-width check and the time to submit a request, and records the result (→ SC-001, A-3)
 - [ ] T063 **(human)** Record `Self-review – Developer` (§5.3) in the pull request
 - [ ] T064 Update the facts in specs/003-submit-leave-request/pilot-log.md; the Developer adds effort, ratings and judgments
