@@ -29,13 +29,28 @@ export function toOwnRequestView(request: OwnRequestView): OwnRequestView {
   };
 }
 
+/**
+ * A request as shown to the manager. It has no reason, and nothing that
+ * reveals whether one exists (FR-019).
+ */
+export interface TeamRequestView extends LeavePeriod {
+  employeeName: string;
+  leaveType: LeaveType;
+  halfDaysUsed: number;
+  status: RequestStatus;
+}
+
 /** Why a request was refused. The presentation layer words each problem. */
 export type RequestProblem =
   | DetailProblem
   | RuleProblem
   | { kind: "NO_USER" }
   | { kind: "USER_SWITCHED" }
-  | { kind: "NOT_SAVED" };
+  | { kind: "NOT_SAVED" }
+  /** Also used for another person's request, to not reveal that it exists. */
+  | { kind: "NOT_FOUND" }
+  | { kind: "NO_LONGER_PENDING" }
+  | { kind: "OUTDATED_VERSION" };
 
 export type RequestResult =
   | { ok: true; request: OwnRequestView }

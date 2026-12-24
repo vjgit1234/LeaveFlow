@@ -6,8 +6,10 @@ import {
   enterDates,
   fridayWithoutHolidays,
   holidayWeek,
+  ownRequest,
   shownDate,
   submitButton,
+  submitRequest,
   today,
 } from "./leave-request-helpers";
 
@@ -90,8 +92,35 @@ test("submits requests and confirms them", async ({ page }, testInfo) => {
 
   // A new visit starts with an empty form, not the old confirmation.
   await page.getByRole("link", { name: "LeaveFlow" }).click();
+  await expect(page.getByRole("heading", { name: "LeaveFlow" })).toBeVisible();
   await page.getByRole("link", { name: "New request" }).click();
   await expect(submitButton(page)).toBeVisible();
   await expect(confirmation(page)).toHaveCount(0);
   await expect(page.getByLabel("Start date")).toHaveValue("");
+
+  // The menu link also leaves a confirmation on the same page, but does not
+  // discard entries.
+  const managerDate = fridayWithoutHolidays(2 + testInfo.retry);
+  await actAs(page, "manager-1");
+  await submitRequest(page, {
+    type: "ANNUAL",
+    start: managerDate,
+    end: managerDate,
+  });
+  await page.getByRole("link", { name: "New request" }).click();
+  await expect(confirmation(page)).toHaveCount(0);
+  await expect(page.getByLabel("Start date")).toHaveValue("");
+  await page.getByLabel("Start date").fill(managerDate);
+  await page.getByRole("link", { name: "New request" }).click();
+  await expect(page.getByLabel("Start date")).toHaveValue(managerDate);
+
+  // AS-1.3: each request appears only for the person who submitted it.
+  await page.goto("/requests");
+  await expect(ownRequest(page, managerDate)).toHaveCount(1);
+  await expect(ownRequest(page, friday)).toHaveCount(0);
+  await actAs(page, user);
+  await expect(ownRequest(page, friday)).toHaveCount(1);
+  await expect(ownRequest(page, friday)).toContainText("Pending");
+  await expect(ownRequest(page, sickStart)).toHaveCount(1);
+  await expect(ownRequest(page, managerDate)).toHaveCount(0);
 });

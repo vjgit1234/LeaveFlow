@@ -87,3 +87,26 @@ export function shownDate(date: string): string {
     day: "numeric",
   });
 }
+
+/** Submits a valid full-day request and waits until it is confirmed. */
+export async function submitRequest(
+  page: Page,
+  details: { type: string; start: string; end: string; reason?: string },
+) {
+  await page.goto("/requests/new");
+  await page.getByLabel("Leave type").selectOption(details.type);
+  await enterDates(page, details.start, details.end);
+  if (details.start === details.end) {
+    await page.getByRole("radio", { name: "Full day" }).check();
+  }
+  await page.getByLabel("Reason (optional)").fill(details.reason ?? "");
+  await submitButton(page).click();
+  await expect(confirmation(page)).toBeVisible();
+}
+
+/** The person's own request that starts on this date. */
+export const ownRequest = (page: Page, start: string) =>
+  page
+    .getByRole("list", { name: "My requests" })
+    .getByRole("listitem")
+    .filter({ hasText: shownDate(start) });

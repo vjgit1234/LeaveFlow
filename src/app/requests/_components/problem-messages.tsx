@@ -9,6 +9,20 @@ import type { RequestProblem } from "@/application/leave-requests/views";
 /** NO_ANSWER: the browser got no reply, so the outcome is not known. */
 export type ShownProblem = RequestProblem | { kind: "NO_ANSWER" };
 
+export type AttemptedAction = "SUBMIT" | "CHANGE" | "WITHDRAW";
+
+const REFUSED: Record<AttemptedAction, string> = {
+  SUBMIT: "Your request was not submitted.",
+  CHANGE: "Your change was not saved. The request is as it was before.",
+  WITHDRAW: "Your request was not withdrawn.",
+};
+
+const UNKNOWN: Record<AttemptedAction, string> = {
+  SUBMIT: "Your request may not have been submitted.",
+  CHANGE: "Your change may not have been saved.",
+  WITHDRAW: "Your request may not have been withdrawn.",
+};
+
 const DETAIL_NAMES = {
   leaveType: "a leave type",
   startDate: "a start date",
@@ -46,28 +60,36 @@ function describe(problem: ShownProblem): string {
     case "NOT_ENOUGH_BALANCE":
       return `Not enough ${LEAVE_TYPE_LABELS[problem.leaveType]} leave: ${formatDays(problem.requestedHalfDays)} requested, ${formatDays(problem.availableHalfDays)} available.`;
     case "NO_USER":
-      return "Choose who you are acting as in the menu at the top, then submit again.";
+      return "Choose who you are acting as in the menu at the top, then try again.";
     case "USER_SWITCHED":
-      return "The person you are acting as was changed in another window. Reload this page before you submit.";
+      return "The person you are acting as was changed in another window. Reload this page before you try again.";
     case "NOT_SAVED":
       return "Something went wrong and nothing was saved. Try again.";
     case "NO_ANSWER":
-      return "LeaveFlow did not answer. Check My requests before you submit again.";
+      return "LeaveFlow did not answer. Reload My requests and check before you try again.";
+    case "NOT_FOUND":
+      return "This request was not found among your requests.";
+    case "NO_LONGER_PENDING":
+      return "This request was withdrawn, so it can no longer be changed or withdrawn. Reload My requests to see it.";
+    case "OUTDATED_VERSION":
+      return "This request has changed since you opened it. Reload this page to see the current details, then make your change again.";
   }
 }
 
-export function ProblemMessages({ problems }: { problems: ShownProblem[] }) {
+export function ProblemMessages({
+  action,
+  problems,
+}: {
+  action: AttemptedAction;
+  problems: ShownProblem[];
+}) {
   const isUnknown = problems.some((problem) => problem.kind === "NO_ANSWER");
   return (
     <div
       role="alert"
       className="rounded border border-red-700 p-4 dark:border-red-400"
     >
-      <p className="font-semibold">
-        {isUnknown
-          ? "Your request may not have been submitted."
-          : "Your request was not submitted."}
-      </p>
+      <p className="font-semibold">{(isUnknown ? UNKNOWN : REFUSED)[action]}</p>
       <ul className="mt-2 list-disc pl-5">
         {problems.map((problem, index) => (
           <li key={index}>{describe(problem)}</li>

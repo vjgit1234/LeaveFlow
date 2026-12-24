@@ -13,6 +13,7 @@ export interface CheckedDetails {
 }
 
 export interface PendingRequest extends LeavePeriod {
+  id: string;
   leaveType: LeaveType;
   halfDaysUsed: number;
 }
@@ -66,8 +67,8 @@ function overlaps(a: LeavePeriod, b: LeavePeriod): boolean {
 }
 
 /**
- * Checks a new request against every rule and reports all problems together.
- * A rule is skipped when a value that it needs is missing or invalid.
+ * Checks a new or changed request against every rule and reports all problems
+ * together. A rule is skipped when a value that it needs is missing or invalid.
  */
 export function checkRequest(
   details: CheckedDetails,
@@ -75,13 +76,24 @@ export function checkRequest(
     today: CalendarDate;
     /** The same person's Pending requests. */
     pendingRequests: readonly PendingRequest[];
+    /** The request as recorded, when it is being changed. */
+    original?: Pick<PendingRequest, "id" | "leaveType" | "startDate">;
   },
 ): RuleProblem[] {
   const { leaveType, startDate, endDate, dayPart } = details;
-  const { today, pendingRequests } = context;
+  const { today, original } = context;
+  // A changed request is not compared with itself (FR-007, FR-008).
+  const pendingRequests = context.pendingRequests.filter(
+    (other) => other.id !== original?.id,
+  );
   const problems: RuleProblem[] = [];
 
-  if (startDate) {
+  // A change may keep its start date if the leave type stays the same (FR-005).
+  const keepsStart =
+    original !== undefined &&
+    startDate === original.startDate &&
+    leaveType === original.leaveType;
+  if (startDate && !keepsStart) {
     problems.push(...checkStartDate(startDate, leaveType, today));
   }
   if (!startDate || !endDate) {

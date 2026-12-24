@@ -71,7 +71,7 @@ description: "Tasks for submitting a leave request"
 ### Tests for User Story 1 *(mandatory)*
 
 - [X] T014 [P] [US1] Integration tests for submitting in tests/integration/submit-request.test.ts: details recorded once with status Pending; two users keep separate requests; Sick leave from 7 days ago; empty reason stored as null; refused with no user, an unknown user, or a form opened for a different user; a failed save leaves no record and returns no internal details (→ AS-1.1, AS-1.3, AS-1.8, AS-1.9, FR-001, FR-010, FR-013, R2)
-- [ ] T015 [P] [US1] Playwright test of the critical journey in tests/e2e/submit-request.spec.ts: choose a user; see 3 days for Friday to Tuesday, 4 for a holiday week, 4 for 5–9 July 2027 and 0.5 for a half day before submitting; no half-day choice for several dates; submit, including Sick leave from 7 days ago and an empty reason; see type, dates and Pending; each request appears only for its own user; the form asks people not to enter medical details; the result appears within 2 seconds of submitting, measured after one earlier submission so that development-server compilation is not timed. Use dates relative to today for every submitted request; 5–9 July 2027 is only entered to read the days shown, not submitted (→ AS-1.1 to AS-1.10, FR-004, SC-004)
+- [X] T015 [P] [US1] Playwright test of the critical journey in tests/e2e/submit-request.spec.ts: choose a user; see 3 days for Friday to Tuesday, 4 for a holiday week, 4 for 5–9 July 2027 and 0.5 for a half day before submitting; no half-day choice for several dates; submit, including Sick leave from 7 days ago and an empty reason; see type, dates and Pending; each request appears only for its own user; the form asks people not to enter medical details; the result appears within 2 seconds of submitting, measured after one earlier submission so that development-server compilation is not timed. Use dates relative to today for every submitted request; 5–9 July 2027 is only entered to read the days shown, not submitted (→ AS-1.1 to AS-1.10, FR-004, SC-004)
 
 ### Implementation for User Story 1
 
@@ -119,14 +119,14 @@ description: "Tasks for submitting a leave request"
 
 ### Tests for User Story 3 *(mandatory)*
 
-- [ ] T031 [P] [US3] Integration tests in tests/integration/list-own-requests.test.ts: all details shown, newest submission first; other users' requests left out; refused with no user (→ AS-3.1, AS-3.2, FR-001, FR-015)
-- [ ] T032 [P] [US3] Playwright test in tests/e2e/my-requests.spec.ts: the empty list message, then a submitted request with its details (→ AS-3.1, AS-3.3)
+- [X] T031 [P] [US3] Integration tests in tests/integration/list-own-requests.test.ts: all details shown, newest submission first; other users' requests left out; refused with no user (→ AS-3.1, AS-3.2, FR-001, FR-015)
+- [X] T032 [P] [US3] Playwright test in tests/e2e/my-requests.spec.ts: the empty list message, then a submitted request with its details (→ AS-3.1, AS-3.3)
 
 ### Implementation for User Story 3
 
-- [ ] T033 [US3] Add the query for a user's own requests to src/data/leave-requests.ts (→ FR-015)
-- [ ] T034 [US3] Implement the use case in src/application/leave-requests/list-own-requests.ts (→ FR-015)
-- [ ] T035 [US3] Build src/app/requests/page.tsx, usable at phone width (→ AS-3.1, AS-3.3, FR-010)
+- [X] T033 [US3] Add the query for a user's own requests to src/data/leave-requests.ts (→ FR-015)
+- [X] T034 [US3] Implement the use case in src/application/leave-requests/list-own-requests.ts (→ FR-015)
+- [X] T035 [US3] Build src/app/requests/page.tsx, usable at phone width (→ AS-3.1, AS-3.3, FR-010)
 
 **Checkpoint**: Own requests are listed
 
@@ -140,20 +140,20 @@ description: "Tasks for submitting a leave request"
 
 ### Tests for User Story 4 *(mandatory)*
 
-- [ ] T036 [P] [US4] Unit tests for the start date rules when changing in tests/unit/request-rules-change.test.ts: unchanged start and type allowed; new start or new type must satisfy the rules; the request's own days and dates not counted against it (→ AS-4.8, AS-4.9, AS-4.10, FR-005, FR-007, FR-008)
-- [ ] T037 [P] [US4] Integration tests for changing in tests/integration/change-request.test.ts: same request updated and still Pending; refused change leaves the original; another user's request reported as not found; withdrawn request refused; 10 to 12 of 15 days allowed; started request keeps its start date; past Sick to Annual refused; outdated version refused; form opened for a different user refused; the manager cannot change an employee's request; a change and a new submission made at the same time never together exceed the balance or overlap (→ AS-4.1, AS-4.2, AS-4.5, AS-4.7, AS-4.8, AS-4.9, AS-4.10, AS-4.11, AS-5.3, FR-007, FR-008, FR-016, FR-018, FR-021, R2, R8)
-- [ ] T038 [P] [US4] Integration tests for withdrawing in tests/integration/withdraw-request.test.ts: status Withdrawn, record kept, days available again; allowed after the start date; refused a second time, for another user's request, and for the manager on an employee's request (→ AS-4.3, AS-4.5, AS-4.6, AS-4.7, AS-5.3, FR-017, FR-018, FR-020)
-- [ ] T039 [P] [US4] Playwright test in tests/e2e/change-withdraw-request.spec.ts: change a request; save an outdated version from a second window; decline and then confirm a withdrawal; a withdrawn request offers no actions, and opening its edit page shows no form (→ AS-4.1, AS-4.3, AS-4.4, AS-4.7, AS-4.11)
+- [X] T036 [P] [US4] Unit tests for the start date rules when changing in tests/unit/request-rules-change.test.ts: unchanged start and type allowed; new start or new type must satisfy the rules; the request's own days and dates not counted against it (→ AS-4.8, AS-4.9, AS-4.10, FR-005, FR-007, FR-008)
+- [X] T037 [P] [US4] Integration tests for changing in tests/integration/change-request.test.ts: same request updated and still Pending; refused change leaves the original; another user's request reported as not found; withdrawn request refused; 10 to 12 of 15 days allowed; started request keeps its start date; past Sick to Annual refused; outdated version refused; form opened for a different user refused; the manager cannot change an employee's request; a change and a new submission made at the same time never together exceed the balance or overlap (→ AS-4.1, AS-4.2, AS-4.5, AS-4.7, AS-4.8, AS-4.9, AS-4.10, AS-4.11, AS-5.3, FR-007, FR-008, FR-016, FR-018, FR-021, R2, R8)
+- [X] T038 [P] [US4] Integration tests for withdrawing in tests/integration/withdraw-request.test.ts: status Withdrawn, record kept, days available again; allowed after the start date; refused a second time, for another user's request, and for the manager on an employee's request (→ AS-4.3, AS-4.5, AS-4.6, AS-4.7, AS-5.3, FR-017, FR-018, FR-020)
+- [X] T039 [P] [US4] Playwright test in tests/e2e/change-withdraw-request.spec.ts: change a request; save an outdated version from a second window; decline and then confirm a withdrawal; a withdrawn request offers no actions, and opening its edit page shows no form (→ AS-4.1, AS-4.3, AS-4.4, AS-4.7, AS-4.11)
 
 ### Implementation for User Story 4
 
-- [ ] T040 [US4] Support changing in src/domain/leave/request-rules.ts: the start date exception, and leaving out the request itself from overlap and balance (→ FR-005, FR-007, FR-008)
-- [ ] T041 [US4] Add reading one own request, conditional update and conditional withdrawal to src/data/leave-requests.ts, following data-model.md for `LeaveRequest.version` and `LeaveRequest.status` (→ FR-018, FR-021, R10)
-- [ ] T042 [US4] Implement get and change in src/application/leave-requests/change-request.ts, applying the rules and saving inside one transaction (→ FR-016, FR-018, FR-021, R8)
-- [ ] T043 [US4] Implement withdraw in src/application/leave-requests/withdraw-request.ts (→ FR-017, FR-018)
-- [ ] T044 [US4] Add the change and withdraw server actions to src/application/leave-requests/actions.ts (→ R12)
-- [ ] T045 [US4] Build src/app/requests/[id]/edit/page.tsx with the filled-in form, extending src/app/requests/_components/request-form.tsx and src/app/requests/_components/problem-messages.tsx for changes, outdated versions and requests that are not found. For a Withdrawn request, say that it can no longer be changed and show no form (→ AS-4.1, AS-4.2, AS-4.7, AS-4.11)
-- [ ] T046 [US4] Build the withdraw control with its confirmation in src/app/requests/_components/withdraw-control.tsx, and add the change and withdraw actions for Pending requests to src/app/requests/page.tsx (→ AS-4.3, AS-4.4, AS-4.7)
+- [X] T040 [US4] Support changing in src/domain/leave/request-rules.ts: the start date exception, and leaving out the request itself from overlap and balance (→ FR-005, FR-007, FR-008)
+- [X] T041 [US4] Add reading one own request, conditional update and conditional withdrawal to src/data/leave-requests.ts, following data-model.md for `LeaveRequest.version` and `LeaveRequest.status` (→ FR-018, FR-021, R10)
+- [X] T042 [US4] Implement get and change in src/application/leave-requests/change-request.ts, applying the rules and saving inside one transaction (→ FR-016, FR-018, FR-021, R8)
+- [X] T043 [US4] Implement withdraw in src/application/leave-requests/withdraw-request.ts (→ FR-017, FR-018)
+- [X] T044 [US4] Add the change and withdraw server actions to src/application/leave-requests/actions.ts (→ R12)
+- [X] T045 [US4] Build src/app/requests/[id]/edit/page.tsx with the filled-in form, extending src/app/requests/_components/request-form.tsx and src/app/requests/_components/problem-messages.tsx for changes, outdated versions and requests that are not found. For a Withdrawn request, say that it can no longer be changed and show no form (→ AS-4.1, AS-4.2, AS-4.7, AS-4.11)
+- [X] T046 [US4] Build the withdraw control with its confirmation in src/app/requests/_components/withdraw-control.tsx, and add the change and withdraw actions for Pending requests to src/app/requests/page.tsx (→ AS-4.3, AS-4.4, AS-4.7)
 
 **Checkpoint**: Own requests can be changed and withdrawn
 
@@ -167,14 +167,14 @@ description: "Tasks for submitting a leave request"
 
 ### Tests for User Story 5 *(mandatory)*
 
-- [ ] T047 [P] [US5] Integration tests in tests/integration/list-team-requests.test.ts: the three employees' requests listed with all allowed details, including Withdrawn requests; the manager's own requests left out; no reason, or sign of one, in the result; an employee or no user refused (→ AS-5.1, AS-5.2, AS-5.4, FR-019)
-- [ ] T048 [P] [US5] Playwright test in tests/e2e/team-requests.spec.ts: the manager sees requests, the reason text appears nowhere in the page source, and there are no change or withdraw actions; an employee opening the page is refused (→ AS-5.1, AS-5.2, AS-5.4)
+- [X] T047 [P] [US5] Integration tests in tests/integration/list-team-requests.test.ts: the three employees' requests listed with all allowed details, including Withdrawn requests; the manager's own requests left out; no reason, or sign of one, in the result; an employee or no user refused (→ AS-5.1, AS-5.2, AS-5.4, FR-019)
+- [X] T048 [P] [US5] Playwright test in tests/e2e/team-requests.spec.ts: the manager sees requests, the reason text appears nowhere in the page source, and there are no change or withdraw actions; an employee opening the page is refused (→ AS-5.1, AS-5.2, AS-5.4)
 
 ### Implementation for User Story 5
 
-- [ ] T049 [US5] Add the team query, which does not select `LeaveRequest.reason`, to src/data/leave-requests.ts, and the team request view to src/application/leave-requests/views.ts (→ FR-019)
-- [ ] T050 [US5] Implement the use case with its manager check in src/application/leave-requests/list-team-requests.ts (→ FR-019)
-- [ ] T051 [US5] Build src/app/team-requests/page.tsx (→ AS-5.1, AS-5.4)
+- [X] T049 [US5] Add the team query, which does not select `LeaveRequest.reason`, to src/data/leave-requests.ts, and the team request view to src/application/leave-requests/views.ts (→ FR-019)
+- [X] T050 [US5] Implement the use case with its manager check in src/application/leave-requests/list-team-requests.ts (→ FR-019)
+- [X] T051 [US5] Build src/app/team-requests/page.tsx (→ AS-5.1, AS-5.4)
 
 **Checkpoint**: All five stories work
 

@@ -1,3 +1,4 @@
+import type { RequestStatus } from "@/application/leave-requests/views";
 import type { LeaveType } from "@/domain/leave/balances";
 import type { CalendarDate } from "@/domain/leave/calendar-date";
 import type { DayPart, LeavePeriod } from "@/domain/leave/leave-days";
@@ -14,6 +15,11 @@ export const DAY_PART_LABELS: Record<DayPart, string> = {
   FULL: "Full day",
   MORNING: "Morning",
   AFTERNOON: "Afternoon",
+};
+
+export const STATUS_LABELS: Record<RequestStatus, string> = {
+  PENDING: "Pending",
+  WITHDRAWN: "Withdrawn",
 };
 
 const dateFormat = new Intl.DateTimeFormat("en-US", {

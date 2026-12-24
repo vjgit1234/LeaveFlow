@@ -60,20 +60,31 @@ function DaysUsed({
 
 export function RequestForm({
   userId,
+  original: currentOriginal,
   submitAction,
   renderSuccess,
 }: {
   /** The person whom this form was opened for (R2). */
   userId: string;
+  /** The request to change; none for a new request. */
+  original?: OwnRequestView;
   submitAction: (form: FormData) => Promise<RequestResult>;
   renderSuccess: (request: OwnRequestView) => React.ReactNode;
 }) {
   const id = useId();
-  const [leaveType, setLeaveType] = useState("");
-  const [startDate, setStartDate] = useState("");
-  const [endDate, setEndDate] = useState("");
-  const [chosenDayPart, setChosenDayPart] = useState<DayPart | null>(null);
-  const [reason, setReason] = useState("");
+  // Keep the version that these entries were loaded from, even if the page
+  // refreshes behind the form. Otherwise old entries could be saved over a
+  // newer change (FR-021).
+  const [original] = useState(currentOriginal);
+  const [leaveType, setLeaveType] = useState<string>(original?.leaveType ?? "");
+  const [startDate, setStartDate] = useState(original?.startDate ?? "");
+  const [endDate, setEndDate] = useState(original?.endDate ?? "");
+  const [chosenDayPart, setChosenDayPart] = useState<DayPart | null>(
+    original && original.startDate === original.endDate
+      ? original.dayPart
+      : null,
+  );
+  const [reason, setReason] = useState(original?.reason ?? "");
 
   const [result, formAction, isSubmitting] = useActionState(
     async (
@@ -111,8 +122,19 @@ export function RequestForm({
       onSubmit={handleSubmit}
       className="flex flex-col gap-5"
     >
-      {result && <ProblemMessages problems={result.problems} />}
+      {result && (
+        <ProblemMessages
+          action={original ? "CHANGE" : "SUBMIT"}
+          problems={result.problems}
+        />
+      )}
       <input type="hidden" name="formUserId" value={userId} />
+      {original && (
+        <>
+          <input type="hidden" name="requestId" value={original.id} />
+          <input type="hidden" name="version" value={original.version} />
+        </>
+      )}
 
       <div>
         <label htmlFor={`${id}-type`}>Leave type</label>
@@ -206,7 +228,13 @@ export function RequestForm({
         disabled={isSubmitting}
         className="self-start rounded bg-foreground px-5 py-2 text-background disabled:opacity-60"
       >
-        {isSubmitting ? "Submitting…" : "Submit request"}
+        {original
+          ? isSubmitting
+            ? "Saving…"
+            : "Save changes"
+          : isSubmitting
+            ? "Submitting…"
+            : "Submit request"}
       </button>
     </form>
   );

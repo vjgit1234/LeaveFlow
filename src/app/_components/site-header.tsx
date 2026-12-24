@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { getCurrentStandInUser } from "@/application/stand-in-users";
+import { NewRequestLink } from "./new-request-link";
 import { StandInUserMenu } from "./stand-in-user-menu";
 
 async function HeaderContent() {
@@ -16,7 +17,7 @@ async function HeaderContent() {
             <Link href="/requests">My requests</Link>
           </li>
           <li>
-            <Link href="/requests/new">New request</Link>
+            <NewRequestLink />
           </li>
           {user?.role === "MANAGER" && (
             <li>

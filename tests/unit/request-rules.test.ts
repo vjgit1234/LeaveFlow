@@ -24,6 +24,7 @@ function check(
 
 function pending(details: Partial<PendingRequest>): PendingRequest {
   return {
+    id: "other-request",
     leaveType: "ANNUAL",
     startDate: "2027-03-08",
     endDate: "2027-03-08",
