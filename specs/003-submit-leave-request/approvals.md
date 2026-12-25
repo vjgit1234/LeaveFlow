@@ -104,3 +104,67 @@
 | Self-approval | Yes |
 | Supersedes | — |
 | Conditions / comments | None |
+
+### APR-007 — QA limitation
+
+| Field | Value |
+|---|---|
+| Artifact path | `specs/003-submit-leave-request/spec.md` and its implementation in PR #5 |
+| Artifact revision (Git SHA) | dde91502e25ff086ea11c6c02a7ce01439f3aefe |
+| Role exercised | Engineering Manager |
+| Scope | No separate QA Engineer available; QA performed by the implementing Developer as self-validation (§5.2) |
+| Decision | Approved |
+| Date (YYYY-MM-DD) | 2026-12-25 |
+| Recorded by | Vijay Guddati |
+| Self-approval | Yes |
+| Supersedes | — |
+| Conditions / comments | None |
+
+### APR-008 — QA completion
+
+| Field | Value |
+|---|---|
+| Artifact path | `specs/003-submit-leave-request/spec.md` and its implementation in PR #5 |
+| Artifact revision (Git SHA) | dde91502e25ff086ea11c6c02a7ce01439f3aefe |
+| Role exercised | QA Engineer |
+| Independent / Self-validation | Self-validation; not independent QA |
+| Scope | All 46 acceptance scenarios, SC-001 and the phone layout |
+| Evidence | PR #5: scenario-to-test mapping, verification comment and walk-through results; `quickstart.md`. Unit 90, integration 68, end-to-end 9 passed |
+| Defects | DEF-001 and DEF-002, found in the advisory AI review, fixed in `c766603`; none open |
+| Decision | Approved |
+| Date (YYYY-MM-DD) | 2026-12-25 |
+| Recorded by | Vijay Guddati |
+| Self-approval | Yes |
+| Supersedes | — |
+| Conditions / comments | Limitation accepted in APR-007. |
+
+### APR-009 — Business acceptance
+
+| Field | Value |
+|---|---|
+| Artifact path | `specs/003-submit-leave-request/spec.md` and its implementation in PR #5 |
+| Artifact revision (Git SHA) | dde91502e25ff086ea11c6c02a7ce01439f3aefe |
+| Role exercised | Product Owner |
+| Scope | User Stories 1–5, FR-001 to FR-021, SC-001 to SC-004 |
+| Decision | Approved |
+| Date (YYYY-MM-DD) | 2026-12-25 |
+| Recorded by | Vijay Guddati |
+| Self-approval | Yes |
+| Supersedes | — |
+| Conditions / comments | Fictional users and data only; must not be used with real employees or real leave data until sign-in exists. Known limitation accepted: after switching user in one window, the menu in another can show the old name until it is reloaded |
+
+### APR-010 — Merge authorization
+
+| Field | Value |
+|---|---|
+| Artifact path | `specs/003-submit-leave-request/` and its implementation in PR #5 |
+| Artifact revision (Git SHA) | dde91502e25ff086ea11c6c02a7ce01439f3aefe |
+| Role exercised | Technical Lead / Release Approver |
+| Scope | Merge of PR #5 to `main` |
+| Required checks status | `checks` and `e2e` green on `dde91502e25ff086ea11c6c02a7ce01439f3aefe` |
+| Decision | Approved |
+| Date (YYYY-MM-DD) | 2026-12-25 |
+| Recorded by | Vijay Guddati |
+| Self-approval | Yes |
+| Supersedes | — |
+| Conditions / comments | Merge only when `checks` and `e2e` pass on the final PR commit |
