@@ -73,3 +73,18 @@
 | Self-approval | Yes |
 | Supersedes | — |
 | Conditions / comments | None |
+
+### APR-005 — Plan re-approval after quickstart update
+
+| Field | Value |
+|---|---|
+| Artifact path | `specs/003-submit-leave-request/plan.md`, with `research.md`, `data-model.md`, `quickstart.md` and `contracts/leave-requests.md` |
+| Artifact revision (Git SHA) | 22888529073fb6cbbbf8fe47803623ce1f313864 |
+| Role exercised | Technical Lead |
+| Scope | Changes to `quickstart.md` since APR-003: result column, walk-through header, steps 11–12 and recorded results. Other artifacts unchanged |
+| Decision | Approved |
+| Date (YYYY-MM-DD) | 2026-12-25 |  
+| Recorded by | Vijay Guddati |
+| Self-approval | Yes |
+| Supersedes | APR-003 |
+| Conditions / comments | Carry over the R1 condition from APR-003: Fictional users and data only; must not be exposed to real employees before sign-in exists |
