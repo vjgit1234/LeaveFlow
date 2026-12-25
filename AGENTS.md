@@ -64,7 +64,7 @@ One person may hold several roles. The role exercised must be named in every dec
 
 ## Repository state
 
-The application scaffold exists (Class D chore `specs/000-app-scaffold/`). There is no business functionality yet. Governance is in `.specify/memory/constitution.md`. Constitution-aligned Spec Kit templates are in `.specify/templates/overrides/`; they take precedence over the core templates in `.specify/templates/`.
+The application scaffold exists (Class D chore `specs/000-app-scaffold/`). The first feature, submitting a leave request (Class A, `specs/003-submit-leave-request/`), is implemented: people submit, list, change and withdraw their own requests, and the manager views the employees' requests. It uses fictional stand-in users without authentication, so it must not be used with real employees or real leave data until real sign-in exists. Governance is in `.specify/memory/constitution.md`. Constitution-aligned Spec Kit templates are in `.specify/templates/overrides/`; they take precedence over the core templates in `.specify/templates/`.
 
 ### Layout
 
@@ -76,7 +76,7 @@ The application scaffold exists (Class D chore `specs/000-app-scaffold/`). There
 
 ### Commands
 
-Setup: `npm ci` (also generates the Prisma client), then `cp .env.example .env`.
+Setup: `npm ci` (also generates the Prisma client), then `cp .env.example .env` and `npx prisma migrate deploy` (creates the development database, or updates it after new migrations).
 
 | Purpose | Command |
 |---|---|
@@ -86,7 +86,7 @@ Setup: `npm ci` (also generates the Prisma client), then `cp .env.example .env`.
 | Format / check formatting | `npm run format` / `npm run format:check` |
 | Unit tests | `npm run test:unit` |
 | Integration tests (isolated temp SQLite per run) | `npm run test:integration` |
-| End-to-end tests (Playwright) | `npm run test:e2e` |
+| End-to-end tests (Playwright; own temporary database; stop the dev server first) | `npm run test:e2e` |
 | Production build | `npm run build` |
 | Validate Prisma schema | `npm run db:validate` |
 
