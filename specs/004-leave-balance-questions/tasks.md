@@ -76,14 +76,14 @@ description: "Tasks for leave balance questions"
 - [ ] T014 [P] [US1] Integration tests in tests/integration/answer-question-balances.test.ts: no requests, Pending, Withdrawn and half-day requests; two people with different requests; a request submitted between two questions; earlier question passed on for a follow-up; all three types; requests unchanged afterwards; question text absent from log output, also after an error (→ AS-1.1, AS-1.2, AS-1.3, AS-1.4, AS-1.6, AS-1.7, AS-1.8, AS-1.9, FR-003, FR-008, FR-011, SC-001)
 - [ ] T015 [P] [US1] Unit tests for the answer sentence in tests/unit/balance-reply.test.ts: one, several and all types; half day, one day and none left (→ AS-1.4, FR-013)
 - [ ] T016 [US1] Playwright tests for the numbers in tests/e2e/balance-questions.spec.ts: the balance without requests, with a 10-day Pending request, after withdrawing it, and with one morning; different wording; no type named; a second person; "And sick?" (→ AS-1.1, AS-1.2, AS-1.3, AS-1.4, AS-1.5, AS-1.6, AS-1.7, AS-1.8, SC-001)
-- [ ] T017 [US1] Playwright tests for the conversation in tests/e2e/balance-questions.spec.ts: a request submitted in a second window, then "And now?", with the earlier answer unchanged; reload; leaving and coming back; the page-restore event, triggered artificially; switching user; following a link and asking a follow-up; button, notice and person's name on every page; no input without a chosen user; switching in another window (→ AS-1.9, AS-1.10, AS-1.11, AS-1.12, FR-001, FR-002, FR-007, FR-010, FR-012, A-4)
+- [ ] T017 [US1] Playwright tests for the conversation in tests/e2e/balance-questions.spec.ts: a request submitted in a second window, then "And now?", with the earlier answer unchanged; reload; leaving and coming back; the page-restore event, triggered artificially; switching user; following a link and asking a follow-up; button, notice and person's name on every page; no input without a chosen user; switching in another window; switching while a slow answer is awaited, which must never appear for the new person; LeaveFlow not reachable (→ AS-1.9, AS-1.10, AS-1.11, AS-1.12, FR-001, FR-002, FR-007, FR-010, FR-012, FR-014, A-4)
 
 > Only employee-1 may record requests in T016 and T017. Every test withdraws them at the end and withdraws leftovers at the start, and uses `fridayWithoutHolidays` numbers from 14 on, because the later test files share the database and expect the other people to have none.
 
 ### Implementation for User Story 1
 
 - [ ] T018 [US1] Implement the replies in src/app/_components/balance-reply.tsx: the answer sentence, and short texts for every other kind of reply in the contract (→ FR-013)
-- [ ] T019 [US1] Read the Next.js guides on layouts and preserving UI state in node_modules/next/dist/docs/, then implement the box in src/app/_components/balance-question-box.tsx: open and close button; notice; person's name; conversation in order, announced to screen readers; input disabled while waiting; sends the box's user and earlier questions; cleared when the page is left or restored, and when the server reports a switched user. Usable at phone width (→ FR-001, FR-007, FR-010, FR-012, R7, A-3, A-4)
+- [ ] T019 [US1] Read the Next.js guides on layouts and preserving UI state in node_modules/next/dist/docs/, then implement the box in src/app/_components/balance-question-box.tsx: open and close button; notice; person's name; conversation in order, announced to screen readers; input disabled while waiting; sends the box's user and only the 5 most recent earlier questions; ignores an answer that arrives after the person changed; shows a system problem without numbers, and allows asking again, when LeaveFlow cannot be reached or its reply is unusable; cleared when the page is left or restored, and when the server reports a switched user. Usable at phone width (→ FR-001, FR-007, FR-009, FR-010, FR-012, FR-014, R7, A-3, A-4)
 - [ ] T020 [US1] Implement src/app/_components/balance-questions.tsx, which finds the current user on the server, ties the box to that user, and asks to choose a person if there is none. Add it to src/app/layout.tsx outside the `main` element, inside `<Suspense>` (→ FR-001, FR-002, FR-007, R7)
 
 **Checkpoint**: Story 1 works; T014 to T017 pass, and the existing end-to-end tests still pass
@@ -122,7 +122,7 @@ The protection itself is built in Phase 2: only the current user's balances are 
 ### Tests for User Story 3 *(mandatory)*
 
 - [ ] T026 [P] [US3] Integration tests in tests/integration/answer-question-privacy.test.ts, with another person whose balances differ: employee and manager are refused alike; a misleading question, combined with every possible reading, never returns anything but the asking person's own balances (→ AS-3.1, AS-3.2, AS-3.3, FR-006)
-- [ ] T027 [US3] Playwright test in tests/e2e/balance-questions-help.spec.ts: an employee and the manager ask about someone else, are refused, and see only their own balances (→ AS-3.1, AS-3.2)
+- [ ] T027 [US3] Playwright test in tests/e2e/balance-questions-help.spec.ts: employee-1, who has a Pending request, and the manager, who has none, ask about each other, are refused, and see only their own, different balances. The clean-up rules of T016 and T017 apply (→ AS-3.1, AS-3.2)
 
 ### Implementation for User Story 3
 
@@ -136,19 +136,19 @@ The protection itself is built in Phase 2: only the current user's balances are 
 
 ### Checks without the real AI service
 
-- [ ] T029 [P] Run `npm run typecheck`, `npm run lint` and `npm run format:check`, and record the results
-- [ ] T030 [P] Run `npm run test:unit` and `npm run test:integration`, and record the results
-- [ ] T031 [P] Run `npm run db:validate` and `npm audit`, confirm that prisma/ is unchanged, and record the results
-- [ ] T032 Run `npm run test:e2e` with no key set, and record the result (→ Story 1 critical journey)
-- [ ] T033 Run `npm run build` in a clean clone with no `.env` file and no key, and record the result (→ R8)
+- [ ] T029 Create the quality check in tests/evaluation/, an `evaluation` project in vitest.config.ts and the script `eval:questions` in package.json. It reads test-questions.md, runs the list 3 times, applies the pass rules written there, and reports SC-002, SC-003, answer times and token use, with the very first call of a run reported separately. It is not part of CI. Try it against the fake service only (→ R9)
+- [ ] T030 [P] Run `npm run typecheck`, `npm run lint` and `npm run format:check`, and record the results
+- [ ] T031 [P] Run `npm run test:unit` and `npm run test:integration`, and record the results
+- [ ] T032 [P] Run `npm run db:validate` and `npm audit`, confirm that prisma/ is unchanged, and record the results
+- [ ] T033 Run `npm run test:e2e` with no key set, and record the result (→ Story 1 critical journey)
+- [ ] T034 Run `npm run build` in a clean clone with no `.env` file and no key, and record the result (→ R8)
 
 ### Checks with the real AI service
 
-- [ ] T034 Create the quality check in tests/evaluation/, an `evaluation` project in vitest.config.ts and the script `eval:questions` in package.json. It reads test-questions.md, runs the list 3 times, applies the pass rules written there, and reports SC-002, SC-003, answer times and token use. It is not part of CI. Try it against the fake service first (→ R9)
 - [ ] T035 **(human)** Technical Lead: in the Claude Console, create the LeaveFlow workspace, set its monthly spend limit to $5, and confirm this to the agent. Then give the application access to that workspace as described in quickstart.md, without sharing any key (→ APR-005)
 - [ ] T036 Run `npm run eval:questions` and record the results in specs/004-leave-balance-questions/pilot-log.md. If a target is missed, report it and stop for a Technical Lead decision; do not change the question list or the targets (→ SC-002, SC-003, SC-004, AS-1.1, AS-1.5, AS-1.6, AS-1.8, AS-2.1, AS-2.2, AS-3.1, AS-3.2, AS-3.3)
 - [ ] T037 Prepare the manual walk-through in quickstart.md for the Developer by checking each step against the running application
-- [ ] T038 **(human)** Developer: carry out the walk-through in quickstart.md, including the Back button, phone width and answer time (→ AS-1.10, SC-004, A-3)
+- [ ] T038 **(human)** Developer: carry out the walk-through in quickstart.md, including the Back button, phone width and answer time, and record the results in specs/004-leave-balance-questions/pilot-log.md (→ AS-1.10, SC-004, A-3)
 
 ### Delivery
 
@@ -157,6 +157,8 @@ The protection itself is built in Phase 2: only the current user's balances are 
 - [ ] T041 **(human)** Record `Self-review – Developer` (§5.3) in the pull request, including that no question text is stored or logged (→ FR-011)
 - [ ] T042 Update the facts in specs/004-leave-balance-questions/pilot-log.md; the Developer adds effort, ratings and judgments
 
+> If code or configuration changes after T030 to T034, including changes that follow from T036 or T038, run T030 to T034 again and record the new results.
+>
 > Report only tests actually executed and their actual outcomes (§6.3.8). Results go into pilot-log.md and the pull request. quickstart.md stays unchanged, because it is part of the approved plan (APR-003).
 
 ---
@@ -171,7 +173,7 @@ Setup -> Foundational -> US1 -> US2 -> US3 -> Validation
 - **Foundational** blocks every story. T006 needs T001 and T003. T009 before T010; T010 and T011 before T012; T012 before T013.
 - **US1** needs Foundational: T018, then T019, then T020.
 - **US2** and **US3** need the box from US1. US3 follows US2, because both change balance-reply.tsx and T027 checks the help from T024.
-- **Validation**: T029 to T034 need all stories. T035 before T036 to T038. T041 and T042 come last.
+- **Validation**: T029 needs all stories; T030 to T034 need T029. T035 before T036 to T038. T041 and T042 come last.
 - **Delivery**: all three stories go into one pull request.
 
 ### Parallel opportunities
@@ -182,7 +184,7 @@ One agent works in the tree at a time (§6.2). [P] therefore marks tasks that ca
 - Foundational: T005, T006 and T007; T008 and T011
 - US1: T014 with T015
 - US2: T021 with T022
-- Validation: T029, T030 and T031
+- Validation: T030, T031 and T032
 
 ### Within each story
 
