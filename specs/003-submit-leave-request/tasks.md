@@ -9,7 +9,7 @@ description: "Tasks for submitting a leave request"
 
 **Prerequisites**: plan.md (approved), spec.md (approved), research.md, data-model.md, contracts/leave-requests.md, quickstart.md
 
-**Jira Story**: None – reason: no Jira story exists for this feature | **Approved spec SHA**: `958906d0a8e209bf413eb504e431f09d866d570d` (APR-002) | **Approved plan SHA**: `c388853d8c656eb096c5e588d44ca303e0f37250` (APR-003)
+**Jira Story**: None – reason: no Jira story exists for this feature | **Approved spec SHA**: `958906d0a8e209bf413eb504e431f09d866d570d` (APR-002) | **Approved plan SHA**: `22888529073fb6cbbbf8fe47803623ce1f313864` (APR-005, supersedes APR-003)
 
 **Status**: Draft *(Draft | In Review | Approved | Rejected | Superseded — §4.4; "Approved" = accepted by the Developer)*
 
@@ -204,6 +204,34 @@ QA, Product Owner business acceptance and merge authorization follow as human de
 
 ---
 
+## Phase 9: Fixes from the AI Code Review
+
+**Purpose**: Make clear who a request is recorded for. An advisory AI review of the branch on 2026-12-25 found two defects with one cause: only the menu in the header names the current user, and it can be wrong. No change to the approved spec or plan is needed.
+
+- **Finding 1**: Choosing another person in the menu without pressing "Switch" shows "Acting as" with that person, but requests are still recorded for the previous one.
+- **Finding 2**: After switching in one browser window, another window keeps the old name in its header, while its pages and forms belong to the new person. The check in R2 does not catch this, because the form was opened after the switch.
+
+**Gate**: These tasks were added after APR-004. Work on them begins only after the Developer accepts this revision in approvals.md (§4.5).
+
+### Tests
+
+- [ ] T065 [US1] Add Playwright tests in tests/e2e/current-user.spec.ts: (a) choose another person without pressing "Switch", then open the request form through the link: it names the person the request will be recorded for, and the submitted request is in that person's list; (b) switch in one window, then open the form and "My requests" through links in a second window: both name the new person. Run them before T066 and T067 and confirm that they fail (→ FR-001, SC-002, AS-1.3, AS-3.2, R2)
+
+### Implementation
+
+- [ ] T066 [US1] Name the current user on the pages, using the same server-side user that the page's data and `formUserId` come from: "Submitting as [name]" on src/app/requests/new/page.tsx, "Changing as [name]" on src/app/requests/[id]/edit/page.tsx, and "Requests of [name]" on src/app/requests/page.tsx, including when the list is empty. Usable at phone width (→ FR-001, SC-002, R2, A-3)
+- [ ] T067 [US1] Change the menu label in src/app/_components/stand-in-user-menu.tsx from "Acting as" to "Switch to", so that the menu no longer claims who the current user is, and update the label in tests/e2e/leave-request-helpers.ts without changing what the existing tests check (→ FR-001)
+
+### Validation
+
+- [ ] T068 Run the checks in T053 to T060 again on the fixed code, and record the results in the pull request in place of the earlier ones
+- [ ] T069 Record both findings as defects, with the fixing commit, in specs/003-submit-leave-request/pilot-log.md, and update its test counts
+- [ ] T070 **(human)** Repeat walk-through steps 2, 3, 9 and 12 of specs/003-submit-leave-request/quickstart.md on the fixed code, and record the results in the pull request
+
+**Checkpoint**: Every page that shows or records a person's own requests names that person. T063 and T064 follow this phase
+
+---
+
 ## Dependencies & Execution Order
 
 ```text
@@ -217,6 +245,7 @@ Setup -> Foundational -> US1 -> US2 -> US4 -> Validation
 - **US1** needs Foundational. **US2** needs US1.
 - **US3** and **US5** need US1, which creates the requests they list. US5 does not need US3 or US4, but AS-5.3 is verified in US4 (T037, T038), where changing and withdrawing are built.
 - **US4** needs US2 (rules) and US3 (the list that holds its actions).
+- **Phase 9** follows T062: T065, then T066 and T067, then T068 to T070. T063 and T064 come last, so that they cover the fixed code.
 - **Delivery**: all five stories go into one pull request.
 
 ### Parallel opportunities
