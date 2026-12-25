@@ -77,3 +77,18 @@
 | Self-approval | Yes |
 | Supersedes | — |
 | Conditions / comments | None |
+
+### APR-005 — Added condition: spend limit
+
+| Field | Value |
+|---|---|
+| Artifact path | `specs/004-leave-balance-questions/plan.md`, with `research.md` (R1) |
+| Artifact revision (Git SHA) | ae4b07634338e1832025386585087aed2ba85576 |
+| Role exercised | Technical Lead |
+| Scope | Adds one condition to APR-003. All other decisions in APR-003 remain in effect |
+| Decision | Conditionally Approved |
+| Date (YYYY-MM-DD) | 2026-12-25 |
+| Recorded by | Vijay Guddati |
+| Self-approval | Yes |
+| Supersedes | APR-003, for Conditions / comments only |
+| Conditions / comments | A monthly spend limit of $5 must be set on the LeaveFlow workspace in the Claude Console before the first call to the real AI service |
