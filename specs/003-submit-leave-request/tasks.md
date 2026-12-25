@@ -225,7 +225,7 @@ QA, Product Owner business acceptance and merge authorization follow as human de
 ### Validation
 
 - [ ] T068 Run the checks in T053 to T060 again on the fixed code, and record the results in the pull request in place of the earlier ones
-- [ ] T069 Record both findings as defects, with the fixing commit, in specs/003-submit-leave-request/pilot-log.md, and update its test counts
+- [X] T069 Record both findings as defects, with the fixing commit, in specs/003-submit-leave-request/pilot-log.md, and update its test counts
 - [ ] T070 **(human)** Repeat walk-through steps 2, 3, 9 and 12 of specs/003-submit-leave-request/quickstart.md on the fixed code, and record the results in the pull request
 
 **Checkpoint**: Every page that shows or records a person's own requests names that person. T063 and T064 follow this phase

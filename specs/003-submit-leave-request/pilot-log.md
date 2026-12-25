@@ -50,7 +50,7 @@
 | Change classification | APR-001 | Yes | None | |
 | Spec approval (PO) | APR-002 | Yes | None | |
 | Plan approval + Constitution Check (TL) | APR-003, superseded by APR-005 | Yes (APR-003) | 1 (APR-005, 2026-12-25) | `quickstart.md` changed after APR-003 (result column, walk-through header, steps 11–12, recorded results), first in `7b4ed57` on 2026-12-24. Re-approved at `2288852`; the other plan artifacts did not change |
-| Task acceptance (Developer) | APR-004 | Yes | None | First version still had a placeholder; completed before implementation began |
+| Task acceptance (Developer) | APR-004; APR-006 for the added tasks T065–T070 | Yes | None; APR-006 accepts added tasks | First version of APR-004 still had a placeholder; completed before implementation began |
 | QA completion | APR-___ | Yes / No | | |
 | Business acceptance (PO) | APR-___ | Yes / No | | |
 | Merge authorization (TL / Release Approver) | APR-___ | Yes / No | | |
@@ -82,7 +82,8 @@
 
 | ID | Found in | Severity | AI-introduced? (Yes / No / Unknown) | Root cause | Fixed in (commit) |
 |---|---|---|---|---|---|
-| DEF-001 | | | | | |
+| DEF-001 | Code review (advisory AI review, 2026-12-25; not human review) | Important (rated by the AI review) | Yes | Only the header menu named the current user. Choosing a person without pressing "Switch" showed that person, while requests were still recorded for the previous one | `c766603` |
+| DEF-002 | Code review (advisory AI review, 2026-12-25; not human review) | Important (rated by the AI review) | Yes | Same cause as DEF-001. After switching in one browser window, another window kept the old name in its header, while its pages and forms belonged to the new person | `c766603` |
 
 ## 6. AI-Generated Code (§6.4)
 
@@ -105,7 +106,7 @@
 | Critical journeys with Playwright coverage / total | 1 / 1 |
 | Unit tests (count) | 90 |
 | Integration tests (count) | 68 |
-| End-to-end tests (count) | 7 |
+| End-to-end tests (count) | 9 |
 | Flaky or unreliable tests observed | 1 intermittent failure, caused by RW-002 and by a test step that did not wait for a page. Both fixed; 2 full runs passed since |
 | Test limitations accepted (with reference) | SC-001 and the phone layout are checked by hand (plan.md, Test Strategy). Result: see the manual walk-through |
 | Manual walk-through (quickstart.md) | 12 of 12 steps passed, carried out by the Developer on 2026-12-24 at `7b4ed57` in Chrome 143. Submitting a request took 15 seconds (SC-001: under 2 minutes); the phone-width check passed (A-3) |
