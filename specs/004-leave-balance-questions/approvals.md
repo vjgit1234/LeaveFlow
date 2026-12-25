@@ -92,3 +92,19 @@
 | Self-approval | Yes |
 | Supersedes | APR-003, for Conditions / comments only |
 | Conditions / comments | A monthly spend limit of $5 must be set on the LeaveFlow workspace in the Claude Console before the first call to the real AI service |
+
+### APR-006 — Task acceptance
+
+| Field | Value |
+|---|---|
+| Artifact path | `specs/004-leave-balance-questions/tasks.md` |
+| Artifact revision (Git SHA) | 0a03d12a2fcb973e5bb9b57be71a03e86d8c0c48 |
+| Role exercised | Developer |
+| Scope | Tasks T001–T042 |
+| `/speckit-analyze` findings reviewed | Yes; 0 critical, 0 high, 3 medium, 4 low. F1, F2, E1, E2, C1, C2 and C3 all fixed in this revision |
+| Decision | Approved |
+| Date (YYYY-MM-DD) | 2026-12-25 |
+| Recorded by | Vijay Guddati |
+| Self-approval | Yes |
+| Supersedes | — |
+| Conditions / comments | None |
