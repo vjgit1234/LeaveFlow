@@ -8,9 +8,9 @@
 
 **Developer**: Vijay Guddati
 
-**Started**: 2026-12-23 | **Merged to main**: Not yet
+**Started**: 2026-12-23 | **Merged to main**: 2026-12-25 (PR #5, merge commit `6f2d13d`)
 
-**Counts toward the three-feature milestone**: Not yet determined *(Yes only for a Class A feature that meets the Class A Definition of Done and is merged into main — §8.7)*
+**Counts toward the three-feature milestone**: Yes – first of three *(Yes only for a Class A feature that meets the Class A Definition of Done and is merged into main — §8.7)*
 
 <!--
   PILOT LOG — Constitution §11.4, Principle IX.
@@ -38,10 +38,10 @@
 | Tasks + Analyze | 2026-12-23 | 2026-12-23 | Unknown | Unknown | |
 | Implement | 2026-12-23 | 2026-12-24 | Unknown | Unknown | |
 | Validation + self-review | 2026-12-24 | 2026-12-25 | Unknown | Unknown | |
-| Code review | | | | | |
-| QA | | | | | |
-| Business acceptance + merge | | | | | |
-| **Total** | | | | | |
+| Code review | 2026-12-25 | 2026-12-25 | Unknown | Unknown | Self-review – Developer and an advisory AI review; no independent review |
+| QA | 2026-12-25 | 2026-12-25 | Unknown | Unknown | Self-validation; limitation accepted in APR-007 |
+| Business acceptance + merge | 2026-12-25 | 2026-12-25 | Unknown | Unknown | |
+| **Total** | 2026-12-23 | 2026-12-25 | Unknown | Unknown | |
 
 ## 2. Approval Gate Adherence
 
@@ -51,11 +51,11 @@
 | Spec approval (PO) | APR-002 | Yes | None | |
 | Plan approval + Constitution Check (TL) | APR-003, superseded by APR-005 | Yes (APR-003) | 1 (APR-005, 2026-12-25) | `quickstart.md` changed after APR-003 (result column, walk-through header, steps 11–12, recorded results), first in `7b4ed57` on 2026-12-24. Re-approved at `2288852`; the other plan artifacts did not change |
 | Task acceptance (Developer) | APR-004; APR-006 for the added tasks T065–T070 | Yes | None; APR-006 accepts added tasks | First version of APR-004 still had a placeholder; completed before implementation began |
-| QA completion | APR-___ | Yes / No | | |
-| Business acceptance (PO) | APR-___ | Yes / No | | |
-| Merge authorization (TL / Release Approver) | APR-___ | Yes / No | | |
+| QA completion | APR-008, with the QA limitation in APR-007 | Before the merge; same commit as APR-009 and APR-010 (`4fb87a5`) | None | Self-validation, not independent QA |
+| Business acceptance (PO) | APR-009 | Before the merge; same commit as APR-010 (`4fb87a5`) | None | |
+| Merge authorization (TL / Release Approver) | APR-010 | Yes | None | `checks` and `e2e` passed on the final commit `4fb87a5` before the merge |
 
-**Gates skipped, bypassed, or recorded late** (with reason): Unknown
+**Gates skipped, bypassed, or recorded late** (with reason): None bypassed; plan re-approval recorded one day after `quickstart.md` changed (APR-005)
 
 ## 3. Specification Quality
 
@@ -63,7 +63,7 @@
 |---|---|
 | `[NEEDS CLARIFICATION]` markers raised | 20 questions (Q1–Q20) |
 | Markers resolved before spec approval | All |
-| Spec changes after approval (each triggers re-approval — §4.5) | 0 so far |
+| Spec changes after approval (each triggers re-approval — §4.5) | 0 |
 | Requirements found missing or wrong during implementation, review, or QA | Unknown |
 | `/speckit-analyze` findings (critical / high / medium / low) | 0 / 0 / 3 / 4 |
 
@@ -144,11 +144,11 @@ Before merge, could the Developer explain each of these for every material part 
 
 | Metric | Value |
 |---|---|
-| Total human effort (hours) | |
-| Total rework effort (hours) and % of total | |
-| Defects found before merge / after merge | |
-| Defects introduced by AI-generated code | |
-| Gates recorded late or bypassed | |
-| Spec re-approvals | |
-| Acceptance-scenario coverage | |
-| Overall: was the process practical for this feature? (Yes / Partly / No) | |
+| Total human effort (hours) | Unknown |
+| Total rework effort (hours) and % of total | Unknown |
+| Defects found before merge / after merge | 2 / 0 as of 2026-12-25 |
+| Defects introduced by AI-generated code | 2 (DEF-001, DEF-002) |
+| Gates recorded late or bypassed | None bypassed; plan re-approval recorded one day after `quickstart.md` changed (APR-005) |
+| Spec re-approvals | 0 (the plan was re-approved once, in APR-005) |
+| Acceptance-scenario coverage | 46 / 46 |
+| Overall: was the process practical for this feature? (Yes / Partly / No) | Yes |
