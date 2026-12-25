@@ -49,7 +49,7 @@
 |---|---|---|---|---|
 | Change classification | APR-001 | Yes | None | |
 | Spec approval (PO) | APR-002 | Yes | None | |
-| Plan approval + Constitution Check (TL) | APR-003 | Yes | None | |
+| Plan approval + Constitution Check (TL) | APR-003, superseded by APR-005 | Yes (APR-003) | 1 (APR-005, 2026-12-25) | `quickstart.md` changed after APR-003 (result column, walk-through header, steps 11–12, recorded results), first in `7b4ed57` on 2026-12-24. Re-approved at `2288852`; the other plan artifacts did not change |
 | Task acceptance (Developer) | APR-004 | Yes | None | First version still had a placeholder; completed before implementation began |
 | QA completion | APR-___ | Yes / No | | |
 | Business acceptance (PO) | APR-___ | Yes / No | | |
@@ -107,7 +107,8 @@
 | Integration tests (count) | 68 |
 | End-to-end tests (count) | 7 |
 | Flaky or unreliable tests observed | 1 intermittent failure, caused by RW-002 and by a test step that did not wait for a page. Both fixed; 2 full runs passed since |
-| Test limitations accepted (with reference) | SC-001 and the phone layout are checked by hand (plan.md, Test Strategy) |
+| Test limitations accepted (with reference) | SC-001 and the phone layout are checked by hand (plan.md, Test Strategy). Result: see the manual walk-through |
+| Manual walk-through (quickstart.md) | 12 of 12 steps passed, carried out by the Developer on 2026-12-24 at `7b4ed57` in Chrome 143. Submitting a request took 15 seconds (SC-001: under 2 minutes); the phone-width check passed (A-3) |
 
 ## 8. Developer Understanding (§6.4)
 
