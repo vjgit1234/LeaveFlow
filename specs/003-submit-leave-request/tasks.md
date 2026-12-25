@@ -196,7 +196,7 @@ description: "Tasks for submitting a leave request"
 - [X] T061 Confirm that all 46 acceptance scenarios have a passing test and record the scenario-to-test mapping in the pull request
 - [X] T062 Prepare the manual walk-through in specs/003-submit-leave-request/quickstart.md for the Developer, who carries it out, including a phone-width check and the time to submit a request, and records the result (→ SC-001, A-3)
 - [X] T063 **(human)** Record `Self-review – Developer` (§5.3) in the pull request
-- [ ] T064 Update the facts in specs/003-submit-leave-request/pilot-log.md; the Developer adds effort, ratings and judgments
+- [X] T064 Update the facts in specs/003-submit-leave-request/pilot-log.md; the Developer adds effort, ratings and judgments
 
 > Report only tests actually executed and their actual outcomes (§6.3.8).
 
