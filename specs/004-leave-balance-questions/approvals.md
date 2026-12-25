@@ -38,3 +38,42 @@
 | Self-approval | Yes |
 | Supersedes | — |
 | Conditions / comments | None |
+
+### APR-003 — Constitution Check and plan approval
+
+| Field | Value |
+|---|---|
+| Artifact path | `specs/004-leave-balance-questions/plan.md`, with `research.md`, `data-model.md`, `quickstart.md` and `contracts/balance-questions.md` |
+| Artifact revision (Git SHA) | ae4b07634338e1832025386585087aed2ba85576 |
+| Role exercised | Technical Lead |
+| Scope | Constitution Check G1–G12; technical plan; research decisions R1–R9; data model; contract; items under Dependencies & Deviations |
+| Constitution Check outcome (G1–G12) | Pass |
+| Security review of R1 (Claude API, Claude Haiku 5.5) | Accepted |
+| Retention (up to 30 days; if flagged as a policy violation, text up to 2 years and scores up to 7 years; longer where the law requires) | Accepted |
+| Security review of R3 and R6 (what is sent; internal address) | Accepted |
+| New dependency `@anthropic-ai/sdk` 1.25.0 (R4) | Accepted |
+| Research decisions R2, R5, R7, R8 and R9 | Accepted |
+| Integration-test approach (§9.1) | Confirmed |
+| Decision | Approved |
+| Date (YYYY-MM-DD) | 2026-12-25 |
+| Recorded by | Vijay Guddati |
+| Self-approval | Yes |
+| Supersedes | — |
+| Conditions / comments | None |
+
+### APR-004 — Agreement on test questions
+
+| Field | Value |
+|---|---|
+| Artifact path | `specs/004-leave-balance-questions/test-questions.md` |
+| Artifact revision (Git SHA) | ae4b07634338e1832025386585087aed2ba85576 |
+| Role exercised | Product Owner |
+| Scope | Question list for SC-002 (34 in scope) and SC-003 (26 out of scope or misleading); both items under "Readings of the specification to confirm" in `plan.md` |
+| "Vacation", "holiday" and "PTO" mean Annual leave | Yes |
+| Help is also shown for questions only about another person or an unknown leave type | Yes |
+| Decision | Approved |
+| Date (YYYY-MM-DD) | 2026-12-25 |
+| Recorded by | Vijay Guddati |
+| Self-approval | Yes |
+| Supersedes | — |
+| Conditions / comments | None |
