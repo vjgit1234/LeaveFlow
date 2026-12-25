@@ -88,3 +88,19 @@
 | Self-approval | Yes |
 | Supersedes | APR-003 |
 | Conditions / comments | Carry over the R1 condition from APR-003: Fictional users and data only; must not be exposed to real employees before sign-in exists |
+
+### APR-006 — Acceptance of fix tasks
+
+| Field | Value |
+|---|---|
+| Artifact path | `specs/003-submit-leave-request/tasks.md` |
+| Artifact revision (Git SHA) | 95d05a286b0e1bab163a0455584c3ca28547ba28 |
+| Role exercised | Developer |
+| Scope | Added tasks T065–T070 (Phase 9), their execution order, and the plan reference to APR-005. Tasks T001–T064 unchanged since APR-004 except for completion checkboxes |
+| `/speckit-analyze` findings reviewed | "Yes; 0 critical, 0 high, 2 medium, 3 low. C1, E1, C2 and C3 to be handled during implementation; F1 accepted" |
+| Decision | Approved |
+| Date (YYYY-MM-DD) | 2026-12-25 |
+| Recorded by | Vijay Guddati |
+| Self-approval | Yes |
+| Supersedes | — |
+| Conditions / comments | None |
