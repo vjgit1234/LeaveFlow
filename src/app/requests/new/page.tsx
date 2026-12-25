@@ -12,7 +12,7 @@ async function NewRequestForCurrentUser() {
     return <ChooseUserPrompt>Then you can submit a request.</ChooseUserPrompt>;
   }
   // The key discards one person's entries when another is chosen.
-  return <NewRequest key={user.id} userId={user.id} />;
+  return <NewRequest key={user.id} userId={user.id} userName={user.name} />;
 }
 
 export default function NewRequestPage() {

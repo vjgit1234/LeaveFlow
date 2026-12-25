@@ -47,6 +47,7 @@ async function ChangeMyRequest({ id }: { id: string }) {
     <ChangeRequest
       key={`${user.id}-${id}`}
       userId={user.id}
+      userName={user.name}
       request={result.request}
     />
   );

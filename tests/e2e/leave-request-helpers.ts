@@ -52,8 +52,13 @@ export function fridayWithoutHolidays(number: number): string {
   throw new Error("Unreachable");
 }
 
+/** Chooses a person in the menu, without switching to them yet. */
+export async function chooseInMenu(page: Page, userId: string) {
+  await page.getByLabel("Switch to").selectOption(userId);
+}
+
 export async function actAs(page: Page, userId: string) {
-  await page.getByLabel("Acting as").selectOption(userId);
+  await chooseInMenu(page, userId);
   await page.getByRole("button", { name: "Switch" }).click();
   // The server confirms the switch by storing the cookie.
   await expect

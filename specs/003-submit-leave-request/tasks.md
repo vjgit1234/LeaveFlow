@@ -215,12 +215,12 @@ QA, Product Owner business acceptance and merge authorization follow as human de
 
 ### Tests
 
-- [ ] T065 [US1] Add Playwright tests in tests/e2e/current-user.spec.ts: (a) choose another person without pressing "Switch", then open the request form through the link: it names the person the request will be recorded for, and the submitted request is in that person's list; (b) switch in one window, then open the form and "My requests" through links in a second window: both name the new person. Run them before T066 and T067 and confirm that they fail (→ FR-001, SC-002, AS-1.3, AS-3.2, R2)
+- [X] T065 [US1] Add Playwright tests in tests/e2e/current-user.spec.ts: (a) choose another person without pressing "Switch", then open the request form through the link: it names the person the request will be recorded for, and the submitted request is in that person's list; (b) switch in one window, then open the form and "My requests" through links in a second window: both name the new person. Run them before T066 and T067 and confirm that they fail (→ FR-001, SC-002, AS-1.3, AS-3.2, R2)
 
 ### Implementation
 
-- [ ] T066 [US1] Name the current user on the pages, using the same server-side user that the page's data and `formUserId` come from: "Submitting as [name]" on src/app/requests/new/page.tsx, "Changing as [name]" on src/app/requests/[id]/edit/page.tsx, and "Requests of [name]" on src/app/requests/page.tsx, including when the list is empty. Usable at phone width (→ FR-001, SC-002, R2, A-3)
-- [ ] T067 [US1] Change the menu label in src/app/_components/stand-in-user-menu.tsx from "Acting as" to "Switch to", so that the menu no longer claims who the current user is, and update the label in tests/e2e/leave-request-helpers.ts without changing what the existing tests check (→ FR-001)
+- [X] T066 [US1] Name the current user on the pages, using the same server-side user that the page's data and `formUserId` come from: "Submitting as [name]" on src/app/requests/new/page.tsx, "Changing as [name]" on src/app/requests/[id]/edit/page.tsx, and "Requests of [name]" on src/app/requests/page.tsx, including when the list is empty. Usable at phone width (→ FR-001, SC-002, R2, A-3)
+- [X] T067 [US1] Change the menu label in src/app/_components/stand-in-user-menu.tsx from "Acting as" to "Switch to", so that the menu no longer claims who the current user is, and update the label in tests/e2e/leave-request-helpers.ts without changing what the existing tests check (→ FR-001)
 
 ### Validation
 

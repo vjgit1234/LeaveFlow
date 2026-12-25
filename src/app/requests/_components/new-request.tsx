@@ -34,7 +34,13 @@ function Confirmation({
 }
 
 /** The empty form, then the confirmation. */
-export function NewRequest({ userId }: { userId: string }) {
+export function NewRequest({
+  userId,
+  userName,
+}: {
+  userId: string;
+  userName: string;
+}) {
   // Next.js keeps hidden pages alive. This ID is new for each visit through a
   // link, so an earlier confirmation or entry does not reappear.
   const { bfcacheId } = useRouter();
@@ -48,6 +54,7 @@ export function NewRequest({ userId }: { userId: string }) {
     <RequestForm
       key={`${bfcacheId}-${formNumber}`}
       userId={userId}
+      userName={userName}
       submitAction={submitRequestAction}
       renderSuccess={(request) => (
         <Confirmation request={request} onStartAgain={startAgain} />

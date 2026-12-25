@@ -10,9 +10,11 @@ import { RequestForm } from "./request-form";
 /** The filled-in form, then the saved details. */
 export function ChangeRequest({
   userId,
+  userName,
   request,
 }: {
   userId: string;
+  userName: string;
   request: OwnRequestView;
 }) {
   // New for each visit through a link, so the form starts from the current
@@ -23,6 +25,7 @@ export function ChangeRequest({
     <RequestForm
       key={bfcacheId}
       userId={userId}
+      userName={userName}
       original={request}
       submitAction={changeRequestAction}
       renderSuccess={(changed) => (

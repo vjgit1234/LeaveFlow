@@ -19,39 +19,53 @@ async function MyRequests() {
   if (!user || !result.ok) {
     return <ChooseUserPrompt>Then you can see your requests.</ChooseUserPrompt>;
   }
+  // Name the person here, because the menu can differ from the list's owner.
+  const owner = (
+    <p className="mb-6">
+      Requests of <strong>{user.name}</strong>
+    </p>
+  );
   if (result.requests.length === 0) {
-    return <p>You have no leave requests.</p>;
+    return (
+      <>
+        {owner}
+        <p>You have no leave requests.</p>
+      </>
+    );
   }
   return (
-    <ul aria-label="My requests" className="flex flex-col gap-4">
-      {result.requests.map((request) => {
-        const description = `${LEAVE_TYPE_LABELS[request.leaveType]} leave, ${formatPeriod(request)}`;
-        return (
-          <li
-            key={request.id}
-            className="rounded border border-zinc-300 px-4 pt-1 pb-4 dark:border-zinc-700"
-          >
-            <RequestDetails request={request} />
-            {request.status === "PENDING" && (
-              <div className="mt-3 flex flex-wrap gap-4">
-                <Link
-                  href={`/requests/${request.id}/edit`}
-                  aria-label={`Change ${description}`}
-                  className="underline"
-                >
-                  Change
-                </Link>
-                <WithdrawControl
-                  userId={user.id}
-                  requestId={request.id}
-                  description={description}
-                />
-              </div>
-            )}
-          </li>
-        );
-      })}
-    </ul>
+    <>
+      {owner}
+      <ul aria-label="My requests" className="flex flex-col gap-4">
+        {result.requests.map((request) => {
+          const description = `${LEAVE_TYPE_LABELS[request.leaveType]} leave, ${formatPeriod(request)}`;
+          return (
+            <li
+              key={request.id}
+              className="rounded border border-zinc-300 px-4 pt-1 pb-4 dark:border-zinc-700"
+            >
+              <RequestDetails request={request} />
+              {request.status === "PENDING" && (
+                <div className="mt-3 flex flex-wrap gap-4">
+                  <Link
+                    href={`/requests/${request.id}/edit`}
+                    aria-label={`Change ${description}`}
+                    className="underline"
+                  >
+                    Change
+                  </Link>
+                  <WithdrawControl
+                    userId={user.id}
+                    requestId={request.id}
+                    description={description}
+                  />
+                </div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </>
   );
 }
 

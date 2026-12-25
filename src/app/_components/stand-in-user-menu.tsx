@@ -11,7 +11,7 @@ export function StandInUserMenu({
       action={chooseStandInUser}
       className="flex flex-wrap items-center gap-2"
     >
-      <label htmlFor="stand-in-user">Acting as</label>
+      <label htmlFor="stand-in-user">Switch to</label>
       <select
         // Start again with the right choice after switching.
         key={currentUserId}

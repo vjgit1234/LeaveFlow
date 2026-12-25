@@ -60,12 +60,15 @@ function DaysUsed({
 
 export function RequestForm({
   userId,
+  userName,
   original: currentOriginal,
   submitAction,
   renderSuccess,
 }: {
   /** The person whom this form was opened for (R2). */
   userId: string;
+  /** Shown on the form, because the menu can differ from userId. */
+  userName: string;
   /** The request to change; none for a new request. */
   original?: OwnRequestView;
   submitAction: (form: FormData) => Promise<RequestResult>;
@@ -122,6 +125,9 @@ export function RequestForm({
       onSubmit={handleSubmit}
       className="flex flex-col gap-5"
     >
+      <p>
+        {original ? "Changing as" : "Submitting as"} <strong>{userName}</strong>
+      </p>
       {result && (
         <ProblemMessages
           action={original ? "CHANGE" : "SUBMIT"}
