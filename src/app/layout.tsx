@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { Suspense } from "react";
+import { BalanceQuestions } from "./_components/balance-questions";
 import { SiteHeader } from "./_components/site-header";
 import "./globals.css";
 
@@ -24,9 +26,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+      {/* The space at the bottom keeps the question button off the content. */}
+      <body className="min-h-full flex flex-col pb-20">
         <SiteHeader />
         {children}
+        <Suspense fallback={null}>
+          <BalanceQuestions />
+        </Suspense>
       </body>
     </html>
   );
