@@ -147,15 +147,15 @@ The protection itself is built in Phase 2: only the current user's balances are 
 
 - [X] T035 **(human)** Technical Lead: in the Claude Console, create the LeaveFlow workspace, set its monthly spend limit to $5, and confirm this to the agent. Then give the application access to that workspace as described in quickstart.md, without sharing any key (→ APR-005)
 - [X] T036 Run `npm run eval:questions` and record the results in specs/004-leave-balance-questions/pilot-log.md. If a target is missed, report it and stop for a Technical Lead decision; do not change the question list or the targets (→ SC-002, SC-003, SC-004, AS-1.1, AS-1.5, AS-1.6, AS-1.8, AS-2.1, AS-2.2, AS-3.1, AS-3.2, AS-3.3)
-- [ ] T037 Prepare the manual walk-through in quickstart.md for the Developer by checking each step against the running application
-- [ ] T038 **(human)** Developer: carry out the walk-through in quickstart.md, including the Back button, phone width and answer time, and record the results in specs/004-leave-balance-questions/pilot-log.md (→ AS-1.10, SC-004, A-3)
+- [X] T037 Prepare the manual walk-through in quickstart.md for the Developer by checking each step against the running application
+- [X] T038 **(human)** Developer: carry out the walk-through in quickstart.md, including the Back button, phone width and answer time, and record the results in specs/004-leave-balance-questions/pilot-log.md (→ AS-1.10, SC-004, A-3)
 
 ### Delivery
 
-- [ ] T039 Update the repository state, layout, commands and setup in AGENTS.md: the feature, outside services in `src/data/`, `npm run eval:questions` and the optional key
-- [ ] T040 Confirm that all 19 acceptance scenarios have a passing test, and draft the pull request text with the scenario-to-test mapping, all recorded results, and the known limits in research.md
+- [X] T039 Update the repository state, layout, commands and setup in AGENTS.md: the feature, outside services in `src/data/`, `npm run eval:questions` and the optional key
+- [X] T040 Confirm that all 19 acceptance scenarios have a passing test, and draft the pull request text with the scenario-to-test mapping, all recorded results, and the known limits in research.md
 - [ ] T041 **(human)** Record `Self-review – Developer` (§5.3) in the pull request, including that no question text is stored or logged (→ FR-011)
-- [ ] T042 Update the facts in specs/004-leave-balance-questions/pilot-log.md; the Developer adds effort, ratings and judgments
+- [X] T042 Update the facts in specs/004-leave-balance-questions/pilot-log.md; the Developer adds effort, ratings and judgments
 
 > If code or configuration changes after T030 to T034, including changes that follow from T036 or T038, run T030 to T034 again and record the new results.
 >

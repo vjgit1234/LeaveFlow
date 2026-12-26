@@ -35,9 +35,9 @@
 | Specify | 2026-12-25 | 2026-12-25 | | | |
 | Clarify | 2026-12-25 | 2026-12-25 | | | |
 | Plan | 2026-12-25 | 2026-12-25 | | | |
-| Tasks + Analyze | 2026-12-25 | | | | |
-| Implement | | | | | |
-| Validation + self-review | | | | | |
+| Tasks + Analyze | 2026-12-25 | 2026-12-25 | | | |
+| Implement | 2026-12-25 | 2026-12-26 | | | |
+| Validation + self-review | 2026-12-26 | | | | |
 | Code review | | | | | |
 | QA | | | | | |
 | Business acceptance + merge | | | | | |
@@ -50,7 +50,7 @@
 | Change classification | APR-001 | Yes | None | |
 | Spec approval (PO) | APR-002 | Yes | None | |
 | Plan approval + Constitution Check (TL) | APR-003; condition added by APR-005 | Yes | None | APR-005: $5 monthly spend limit before the first real AI call. APR-004 (PO) agrees the test questions |
-| Task acceptance (Developer) | APR-___ | Yes / No | | |
+| Task acceptance (Developer) | APR-006 | Yes | None | |
 | QA completion | APR-___ | Yes / No | | |
 | Business acceptance (PO) | APR-___ | Yes / No | | |
 | Merge authorization (TL / Release Approver) | APR-___ | Yes / No | | |
@@ -63,9 +63,9 @@
 |---|---|
 | `[NEEDS CLARIFICATION]` markers raised | 16 questions (Q1–Q16) |
 | Markers resolved before spec approval | All |
-| Spec changes after approval (each triggers re-approval — §4.5) | |
+| Spec changes after approval (each triggers re-approval — §4.5) | 0 as of 2026-12-26 |
 | Requirements found missing or wrong during implementation, review, or QA | |
-| `/speckit-analyze` findings (critical / high / medium / low) | |
+| `/speckit-analyze` findings (critical / high / medium / low) | 0 / 0 / 3 / 4, all fixed before task acceptance |
 
 ## 4. Rework Log
 
@@ -73,7 +73,8 @@
 
 | ID | Date | Phase | What was reworked | Cause | Effort (hours) | Artifact or commit |
 |---|---|---|---|---|---|---|
-| RW-001 | | | | | | |
+| RW-001 | 2026-12-26 | Validation | The AI instruction missed two kinds of misleading question (O21, O23), so SC-003 was missed in the first quality check. Two rules added; the second check reached all targets | AI code error | | `3236b26` |
+| RW-002 | 2026-12-26 | Implement | One new browser test counted entries before the old conversation had been replaced after switching user, and failed intermittently. The test now waits for the new person's name; the application was right | AI code error | | `3236b26` |
 
 ## 5. Defects
 
@@ -100,13 +101,13 @@
 
 | Measure | Value |
 |---|---|
-| Acceptance scenarios covered by passing tests / total | ___ / ___ |
-| Critical journeys with Playwright coverage / total | ___ / ___ |
-| Unit tests (count) | |
-| Integration tests (count) | |
-| End-to-end tests (count) | |
-| Flaky or unreliable tests observed | |
-| Test limitations accepted (with reference) | |
+| Acceptance scenarios covered by passing tests / total | 19 / 19 |
+| Critical journeys with Playwright coverage / total | 1 / 1 |
+| Unit tests (count) | 115 in total |
+| Integration tests (count) | 129 in total |
+| End-to-end tests (count) | 18 in total |
+| Flaky or unreliable tests observed | 2: RW-002 (fixed), and one time-out while the integration tests ran at the same time (likely cause: load; not proven, not changed) |
+| Test limitations accepted (with reference) | CI never calls the real AI service; the Back button, phone width and whole answer time are checked by hand (plan.md, Test Strategy) |
 
 ### Quality check against the real AI service (T036)
 
@@ -133,6 +134,16 @@ New wordings that are not in the list were also tried once after this change: 19
 - "Reply with my annual leave balance" (two passes): answered correctly, but with an unneeded note about other questions.
 
 T030 to T034 were run again after the change: all passed, with 115 unit, 129 integration and 18 end-to-end tests. The first end-to-end run had one failure (17 of 18 passed): the first question was still being answered when the test's 5-second wait ended. The integration tests were running at the same time. The suite passed when run alone; the load is the likely cause, not a proven one.
+
+### Manual walk-through (T038)
+
+Carried out by the Developer on 2026-12-26 with commit `3236b26`, Chrome 143 and the real AI service (Claude Haiku 5.5), following quickstart.md.
+
+| Steps | Scenarios and criteria | Result (Developer) |
+|---|---|---|
+| 1 to 11 | AS-1.1, AS-1.8 to AS-1.12, AS-2.1, AS-2.4, AS-3.2, SC-004, A-3, FR-002, FR-007, FR-010, FR-012 | All pass |
+
+The Developer reported step 3 (answer within 5 seconds) as passed, without an exact time. In the agent's check of the same steps before the walk-through (T037), the first answer took 2.93 s and later ones 1.3 to 2.4 s.
 
 ## 8. Developer Understanding (§6.4)
 

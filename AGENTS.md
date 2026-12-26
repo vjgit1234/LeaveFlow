@@ -64,19 +64,21 @@ One person may hold several roles. The role exercised must be named in every dec
 
 ## Repository state
 
-The application scaffold exists (Class D chore `specs/000-app-scaffold/`). The first feature, submitting a leave request (Class A, `specs/003-submit-leave-request/`), is implemented: people submit, list, change and withdraw their own requests, and the manager views the employees' requests. It uses fictional stand-in users without authentication, so it must not be used with real employees or real leave data until real sign-in exists. Governance is in `.specify/memory/constitution.md`. Constitution-aligned Spec Kit templates are in `.specify/templates/overrides/`; they take precedence over the core templates in `.specify/templates/`.
+The application scaffold exists (Class D chore `specs/000-app-scaffold/`). The first feature, submitting a leave request (Class A, `specs/003-submit-leave-request/`), is implemented: people submit, list, change and withdraw their own requests, and the manager views the employees' requests. The second feature, leave balance questions (Class A, `specs/004-leave-balance-questions/`), is implemented: a box on every page answers questions about the person's own balance in natural language. An outside AI service (Claude API) only works out what a question is about; LeaveFlow decides the reply and supplies every number. LeaveFlow uses fictional stand-in users without authentication, so it must not be used with real employees or real leave data until real sign-in exists. Governance is in `.specify/memory/constitution.md`. Constitution-aligned Spec Kit templates are in `.specify/templates/overrides/`; they take precedence over the core templates in `.specify/templates/`.
 
 ### Layout
 
 - `src/app/` — presentation (Next.js App Router). Must not import `src/data/` directly.
 - `src/application/` — use cases and server actions; authorization and input validation.
 - `src/domain/` — business rules; framework-independent.
-- `src/data/` — Prisma client and data access. `src/generated/` is the generated Prisma client (not committed).
-- `prisma/` — schema and migrations. `tests/unit/`, `tests/integration/`, `tests/e2e/` — tests.
+- `src/data/` — Prisma client, data access and outside services (the AI service in `question-reader.ts`). `src/generated/` is the generated Prisma client (not committed).
+- `prisma/` — schema and migrations. `tests/unit/`, `tests/integration/`, `tests/e2e/` — tests. They use the fake AI service in `tests/fake-ai-service.mjs`. `tests/evaluation/` — quality check against the real AI service.
 
 ### Commands
 
 Setup: `npm ci` (also generates the Prisma client), then `cp .env.example .env` and `npx prisma migrate deploy` (creates the development database, or updates it after new migrations).
+
+Optional: access to the real AI service, through `ANTHROPIC_API_KEY` in `.env` only (never in code, commits or chat). Without it, balance questions get a "system problem" reply and everything else works. Tests, the build and CI need no key.
 
 | Purpose | Command |
 |---|---|
@@ -87,8 +89,11 @@ Setup: `npm ci` (also generates the Prisma client), then `cp .env.example .env` 
 | Unit tests | `npm run test:unit` |
 | Integration tests (isolated temp SQLite per run) | `npm run test:integration` |
 | End-to-end tests (Playwright; own temporary database; stop the dev server first) | `npm run test:e2e` |
+| Quality check of balance questions (real AI service, small cost; never in CI) | `npm run eval:questions` |
 | Production build | `npm run build` |
 | Validate Prisma schema | `npm run db:validate` |
+
+Run `npm run eval:questions` by hand whenever the AI model, the instruction or the answer format in `src/data/question-reader.ts` changes, and only when the user agrees to the cost. Record the result in the pilot log.
 
 ### Continuous integration
 
