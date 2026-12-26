@@ -19,3 +19,18 @@ export function availableHalfDays(
       STARTING_DAYS[leaveType] * 2,
     );
 }
+
+export interface Balance {
+  leaveType: LeaveType;
+  halfDays: number;
+}
+
+/** The available days of every leave type, always in the same order. */
+export function allBalances(
+  pendingRequests: Parameters<typeof availableHalfDays>[1],
+): Balance[] {
+  return (Object.keys(STARTING_DAYS) as LeaveType[]).map((leaveType) => ({
+    leaveType,
+    halfDays: availableHalfDays(leaveType, pendingRequests),
+  }));
+}

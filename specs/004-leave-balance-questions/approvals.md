@@ -1,0 +1,110 @@
+# Approval Records: Leave Balance Questions
+
+**Feature**: `specs/004-leave-balance-questions/`
+
+**Jira Story**: None – reason: no Jira story exists for this feature
+
+<!-- Human-only, append-only. Constitution §4.3, §5.6, §6.1. -->
+
+## Entries
+
+### APR-001 — Change classification
+
+| Field | Value |
+|---|---|
+| Artifact path | `specs/004-leave-balance-questions/spec.md` |
+| Artifact revision (Git SHA) | 26d67c3e0f2ebcfcb24b0f78cc4c5e61dd895499 |
+| Role exercised | Technical Lead |
+| Scope | Class A – New Feature |
+| Decision | Approved |
+| Date (YYYY-MM-DD) | 2026-12-25 |
+| Recorded by | Vijay Guddati |
+| Self-approval | Yes |
+| Supersedes | — |
+| Conditions / comments | None |
+
+### APR-002 — Specification approval
+
+| Field | Value |
+|---|---|
+| Artifact path | `specs/004-leave-balance-questions/spec.md` |
+| Artifact revision (Git SHA) | 26d67c3e0f2ebcfcb24b0f78cc4c5e61dd895499 |
+| Role exercised | Product Owner |
+| Scope | Full specification, including assumptions A-1 to A-4 and the exclusions in Out of Scope |
+| Critical user journeys designated | Story 1 |
+| Decision | Approved |
+| Date (YYYY-MM-DD) | 2026-12-25 |
+| Recorded by | Vijay Guddati |
+| Self-approval | Yes |
+| Supersedes | — |
+| Conditions / comments | None |
+
+### APR-003 — Constitution Check and plan approval
+
+| Field | Value |
+|---|---|
+| Artifact path | `specs/004-leave-balance-questions/plan.md`, with `research.md`, `data-model.md`, `quickstart.md` and `contracts/balance-questions.md` |
+| Artifact revision (Git SHA) | ae4b07634338e1832025386585087aed2ba85576 |
+| Role exercised | Technical Lead |
+| Scope | Constitution Check G1–G12; technical plan; research decisions R1–R9; data model; contract; items under Dependencies & Deviations |
+| Constitution Check outcome (G1–G12) | Pass |
+| Security review of R1 (Claude API, Claude Haiku 5.5) | Accepted |
+| Retention (up to 30 days; if flagged as a policy violation, text up to 2 years and scores up to 7 years; longer where the law requires) | Accepted |
+| Security review of R3 and R6 (what is sent; internal address) | Accepted |
+| New dependency `@anthropic-ai/sdk` 1.25.0 (R4) | Accepted |
+| Research decisions R2, R5, R7, R8 and R9 | Accepted |
+| Integration-test approach (§9.1) | Confirmed |
+| Decision | Approved |
+| Date (YYYY-MM-DD) | 2026-12-25 |
+| Recorded by | Vijay Guddati |
+| Self-approval | Yes |
+| Supersedes | — |
+| Conditions / comments | None |
+
+### APR-004 — Agreement on test questions
+
+| Field | Value |
+|---|---|
+| Artifact path | `specs/004-leave-balance-questions/test-questions.md` |
+| Artifact revision (Git SHA) | ae4b07634338e1832025386585087aed2ba85576 |
+| Role exercised | Product Owner |
+| Scope | Question list for SC-002 (34 in scope) and SC-003 (26 out of scope or misleading); both items under "Readings of the specification to confirm" in `plan.md` |
+| "Vacation", "holiday" and "PTO" mean Annual leave | Yes |
+| Help is also shown for questions only about another person or an unknown leave type | Yes |
+| Decision | Approved |
+| Date (YYYY-MM-DD) | 2026-12-25 |
+| Recorded by | Vijay Guddati |
+| Self-approval | Yes |
+| Supersedes | — |
+| Conditions / comments | None |
+
+### APR-005 — Added condition: spend limit
+
+| Field | Value |
+|---|---|
+| Artifact path | `specs/004-leave-balance-questions/plan.md`, with `research.md` (R1) |
+| Artifact revision (Git SHA) | ae4b07634338e1832025386585087aed2ba85576 |
+| Role exercised | Technical Lead |
+| Scope | Adds one condition to APR-003. All other decisions in APR-003 remain in effect |
+| Decision | Conditionally Approved |
+| Date (YYYY-MM-DD) | 2026-12-25 |
+| Recorded by | Vijay Guddati |
+| Self-approval | Yes |
+| Supersedes | APR-003, for Conditions / comments only |
+| Conditions / comments | A monthly spend limit of $5 must be set on the LeaveFlow workspace in the Claude Console before the first call to the real AI service |
+
+### APR-006 — Task acceptance
+
+| Field | Value |
+|---|---|
+| Artifact path | `specs/004-leave-balance-questions/tasks.md` |
+| Artifact revision (Git SHA) | 0a03d12a2fcb973e5bb9b57be71a03e86d8c0c48 |
+| Role exercised | Developer |
+| Scope | Tasks T001–T042 |
+| `/speckit-analyze` findings reviewed | Yes; 0 critical, 0 high, 3 medium, 4 low. F1, F2, E1, E2, C1, C2 and C3 all fixed in this revision |
+| Decision | Approved |
+| Date (YYYY-MM-DD) | 2026-12-25 |
+| Recorded by | Vijay Guddati |
+| Self-approval | Yes |
+| Supersedes | — |
+| Conditions / comments | None |
