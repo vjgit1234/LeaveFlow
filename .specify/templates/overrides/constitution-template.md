@@ -276,6 +276,10 @@
 
 [CONTENT: 9.4 Documentation]
 
+### 9.5 Integration architecture
+
+[CONTENT: 9.5 Integration architecture]
+
 ---
 
 ## 10. Spec Kit Governance
