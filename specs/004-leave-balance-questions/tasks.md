@@ -154,7 +154,7 @@ The protection itself is built in Phase 2: only the current user's balances are 
 
 - [X] T039 Update the repository state, layout, commands and setup in AGENTS.md: the feature, outside services in `src/data/`, `npm run eval:questions` and the optional key
 - [X] T040 Confirm that all 19 acceptance scenarios have a passing test, and draft the pull request text with the scenario-to-test mapping, all recorded results, and the known limits in research.md
-- [ ] T041 **(human)** Record `Self-review – Developer` (§5.3) in the pull request, including that no question text is stored or logged (→ FR-011)
+- [X] T041 **(human)** Record `Self-review – Developer` (§5.3) in the pull request, including that no question text is stored or logged (→ FR-011)
 - [X] T042 Update the facts in specs/004-leave-balance-questions/pilot-log.md; the Developer adds effort, ratings and judgments
 
 > If code or configuration changes after T030 to T034, including changes that follow from T036 or T038, run T030 to T034 again and record the new results.
