@@ -52,7 +52,7 @@
 | Plan approval + Constitution Check (TL) | APR-003; condition added by APR-005 | Yes | None | APR-005: $5 monthly spend limit before the first real AI call. APR-004 (PO) agrees the test questions |
 | Task acceptance (Developer) | APR-006 | Yes | None | |
 | QA completion | APR-008; limitation accepted in APR-007 | Yes | None | Self-validation, not independent QA |
-| Business acceptance (PO) | APR-___ | Yes / No | | |
+| Business acceptance (PO) | APR-009 | Yes | None | |
 | Merge authorization (TL / Release Approver) | APR-___ | Yes / No | | |
 
 **Gates skipped, bypassed, or recorded late** (with reason): [None, or list]

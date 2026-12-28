@@ -141,3 +141,18 @@
 | Self-approval | Yes |
 | Supersedes | — |
 | Conditions / comments | Limitation accepted in APR-007. |
+
+### APR-009 — Business acceptance
+
+| Field | Value |
+|---|---|
+| Artifact path | `specs/004-leave-balance-questions/spec.md` and its implementation in PR #7 |
+| Artifact revision (Git SHA) | 29b7f365b2113bfa188a9f031ae0a32b5fc85e60 |
+| Role exercised | Product Owner |
+| Scope | User Stories 1–3, FR-001 to FR-014, SC-001 to SC-004 |
+| Decision | Approved |
+| Date (YYYY-MM-DD) | 2026-12-28 |
+| Recorded by | Vijay Guddati |
+| Self-approval | Yes |
+| Supersedes | — |
+| Conditions / comments | [Fictional users and data only; must not be used with real employees or real leave data until sign-in exists. Known limitations accepted: the AI service can misread a question, but never supplies a number; there is no limit on questions per person; after switching user in one window, another can show the earlier conversation until it is used or reloaded] |
