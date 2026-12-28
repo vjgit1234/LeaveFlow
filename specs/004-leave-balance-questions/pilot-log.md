@@ -8,9 +8,9 @@
 
 **Developer**: Vijay Guddati
 
-**Started**: 2026-12-25 | **Merged to main**: Not yet
+**Started**: 2026-12-25 | **Merged to main**: 2026-12-28 (PR #7, merge commit `ef5b3ef`)
 
-**Counts toward the three-feature milestone**: To be decided at merge *(Yes only for a Class A feature that meets the Class A Definition of Done and is merged into main — §8.7)*
+**Counts toward the three-feature milestone**: Yes – second of three *(Yes only for a Class A feature that meets the Class A Definition of Done and is merged into main — §8.7)*
 
 <!--
   PILOT LOG — Constitution §11.4, Principle IX.
@@ -32,16 +32,16 @@
 
 | Phase | Start | End | Human effort (hours) | AI sessions | Notes |
 |---|---|---|---|---|---|
-| Specify | 2026-12-25 | 2026-12-25 | | | |
-| Clarify | 2026-12-25 | 2026-12-25 | | | |
-| Plan | 2026-12-25 | 2026-12-25 | | | |
-| Tasks + Analyze | 2026-12-25 | 2026-12-25 | | | |
-| Implement | 2026-12-25 | 2026-12-26 | | | |
-| Validation + self-review | 2026-12-26 | | | | |
-| Code review | | | | | |
-| QA | 2026-12-28 | 2026-12-28 | | | Self-validation (APR-007, APR-008) |
-| Business acceptance + merge | | | | | |
-| **Total** | | | | | |
+| Specify | 2026-12-25 | 2026-12-25 | Unknown | Unknown | |
+| Clarify | 2026-12-25 | 2026-12-25 | Unknown | Unknown | |
+| Plan | 2026-12-25 | 2026-12-25 | Unknown | Unknown | |
+| Tasks + Analyze | 2026-12-25 | 2026-12-25 | Unknown | Unknown | |
+| Implement | 2026-12-25 | 2026-12-26 | Unknown | Unknown | |
+| Validation + self-review | 2026-12-26 | 2026-12-28 | Unknown | Unknown | |
+| Code review | 2026-12-28 | 2026-12-28 | Unknown | Unknown | Self-review – Developer and an advisory AI review; no independent review |
+| QA | 2026-12-28 | 2026-12-28 | Unknown | Unknown | Self-validation (APR-007, APR-008) |
+| Business acceptance + merge | 2026-12-28 | 2026-12-28 | Unknown | Unknown | |
+| **Total** | 2026-12-25 | 2026-12-28 | Unknown | Unknown | |
 
 ## 2. Approval Gate Adherence
 
@@ -53,9 +53,9 @@
 | Task acceptance (Developer) | APR-006 | Yes | None | |
 | QA completion | APR-008; limitation accepted in APR-007 | Yes | None | Self-validation, not independent QA |
 | Business acceptance (PO) | APR-009 | Yes | None | |
-| Merge authorization (TL / Release Approver) | APR-010 | Yes | None | Condition: `checks` and `e2e` pass on the final PR commit |
+| Merge authorization (TL / Release Approver) | APR-010 | Yes | None | Condition met: `checks` and `e2e` passed on the final commit `e98f952` before the merge |
 
-**Gates skipped, bypassed, or recorded late** (with reason): [None, or list]
+**Gates skipped, bypassed, or recorded late** (with reason): None
 
 ## 3. Specification Quality
 
@@ -63,8 +63,8 @@
 |---|---|
 | `[NEEDS CLARIFICATION]` markers raised | 16 questions (Q1–Q16) |
 | Markers resolved before spec approval | All |
-| Spec changes after approval (each triggers re-approval — §4.5) | 0 as of 2026-12-26 |
-| Requirements found missing or wrong during implementation, review, or QA | |
+| Spec changes after approval (each triggers re-approval — §4.5) | 0 |
+| Requirements found missing or wrong during implementation, review, or QA | Unknown |
 | `/speckit-analyze` findings (critical / high / medium / low) | 0 / 0 / 3 / 4, all fixed before task acceptance |
 
 ## 4. Rework Log
@@ -73,8 +73,9 @@
 
 | ID | Date | Phase | What was reworked | Cause | Effort (hours) | Artifact or commit |
 |---|---|---|---|---|---|---|
-| RW-001 | 2026-12-26 | Validation | The AI instruction missed two kinds of misleading question (O21, O23), so SC-003 was missed in the first quality check. Two rules added; the second check reached all targets | AI code error | | `3236b26` |
-| RW-002 | 2026-12-26 | Implement | One new browser test counted entries before the old conversation had been replaced after switching user, and failed intermittently. The test now waits for the new person's name; the application was right | AI code error | | `3236b26` |
+| RW-001 | 2026-12-26 | Validation | The AI instruction missed two kinds of misleading question (O21, O23), so SC-003 was missed in the first quality check. Two rules added; the second check reached all targets | AI code error | Unknown | `3236b26` |
+| RW-002 | 2026-12-26 | Implement | One new browser test counted entries before the old conversation had been replaced after switching user, and failed intermittently. The test now waits for the new person's name; the application was right | AI code error | Unknown | `3236b26` |
+| RW-003 | 2026-12-28 | Code review | Fixed DEF-001 to DEF-003, with a test for each, and corrected the description of access to the AI service in `AGENTS.md` and `.env.example` | Review finding | Unknown | `d730f1e` |
 
 ## 5. Defects
 
@@ -82,24 +83,24 @@
 
 | ID | Found in | Severity | AI-introduced? (Yes / No / Unknown) | Root cause | Fixed in (commit) |
 |---|---|---|---|---|---|
-| DEF-001 | AI review (advisory; before the human code review) | | Yes | The question box added an empty or too long question to the conversation when LeaveFlow could not be reached. The server then refused up to five later questions | `d730f1e` |
-| DEF-002 | AI review (advisory; before the human code review) | | Yes | The conversation had no minimum height. On a short screen (740 × 360) it was 0 pixels high, so the reply could not be seen | `d730f1e` |
-| DEF-003 | AI review (advisory; before the human code review) | | Yes | The result of the AI service was parsed before checking whether the service had declined. A question declined partway got the system-problem reply instead of "cannot answer" (R5) | `d730f1e` |
+| DEF-001 | Code review (advisory AI review, 2026-12-28; not human review) | Important (rated by the AI review) | Yes | The question box added an empty or too long question to the conversation when LeaveFlow could not be reached. The server then refused up to five later questions | `d730f1e` |
+| DEF-002 | Code review (advisory AI review, 2026-12-28; not human review) | Important (rated by the AI review) | Yes | The conversation had no minimum height. On a short screen (740 × 360) it was 0 pixels high, so the reply could not be seen | `d730f1e` |
+| DEF-003 | Code review (advisory AI review, 2026-12-28; not human review) | Important (rated by the AI review) | Yes | The result of the AI service was parsed before checking whether the service had declined. A question declined partway got the system-problem reply instead of "cannot answer" (R5) | `d730f1e` |
 
-The severity ratings are left to the Developer. The same review found that `AGENTS.md` and `.env.example` did not mention other access to the AI service on the computer; corrected in `d730f1e`.
+The same review found that `AGENTS.md` and `.env.example` did not mention other access to the AI service on the computer; corrected in `d730f1e`.
 
 ## 6. AI-Generated Code (§6.4)
 
 | Measure | Value |
 |---|---|
-| Share of merged code generated by AI (Developer estimate, %) | |
-| AI proposals rejected | |
-| AI proposals modified before acceptance | |
-| AI-proposed dependencies or patterns rejected | |
+| Share of merged code generated by AI (Developer estimate, %) | Unknown |
+| AI proposals rejected | Unknown |
+| AI proposals modified before acceptance | Unknown |
+| AI-proposed dependencies or patterns rejected | Unknown |
 
 **Notable rejected or modified AI decisions**:
 
-- [Decision — what AI proposed, what was done instead, why]
+- Unknown
 
 ## 7. Testing
 
@@ -197,15 +198,15 @@ The ratings are the Developer's own, given on 2026-12-28 after the AI agent had 
 
 **What worked well**:
 
-- [observation]
+- Unknown
 
 **Friction or wasted effort**:
 
-- [observation]
+- Unknown
 
 **Suggested constitution, template, or skill changes**:
 
-- [suggestion — section affected]
+- Unknown
 
 ## 10. Summary for the Pilot Evaluation
 
@@ -213,11 +214,11 @@ The ratings are the Developer's own, given on 2026-12-28 after the AI agent had 
 
 | Metric | Value |
 |---|---|
-| Total human effort (hours) | |
-| Total rework effort (hours) and % of total | |
-| Defects found before merge / after merge | |
-| Defects introduced by AI-generated code | |
-| Gates recorded late or bypassed | |
-| Spec re-approvals | |
-| Acceptance-scenario coverage | |
-| Overall: was the process practical for this feature? (Yes / Partly / No) | |
+| Total human effort (hours) | Unknown |
+| Total rework effort (hours) and % of total | Unknown |
+| Defects found before merge / after merge | 3 / 0 as of 2026-12-28 |
+| Defects introduced by AI-generated code | 3 (DEF-001 to DEF-003) |
+| Gates recorded late or bypassed | None |
+| Spec re-approvals | 0 |
+| Acceptance-scenario coverage | 19 / 19 |
+| Overall: was the process practical for this feature? (Yes / Partly / No) | Unknown |
