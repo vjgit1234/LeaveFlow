@@ -156,3 +156,19 @@
 | Self-approval | Yes |
 | Supersedes | — |
 | Conditions / comments | [Fictional users and data only; must not be used with real employees or real leave data until sign-in exists. Known limitations accepted: the AI service can misread a question, but never supplies a number; there is no limit on questions per person; after switching user in one window, another can show the earlier conversation until it is used or reloaded] |
+
+### APR-010 — Merge authorization
+
+| Field | Value |
+|---|---|
+| Artifact path | `specs/004-leave-balance-questions/` and its implementation in PR #7 |
+| Artifact revision (Git SHA) | 32c5ebcc2b0b4b90a6ff09c08ca946e66f6bc9f7 |
+| Role exercised | Technical Lead / Release Approver |
+| Scope | Merge of PR #7 to `main` |
+| Required checks status | `checks` and `e2e` green on `32c5ebcc2b0b4b90a6ff09c08ca946e66f6bc9f7` |
+| Decision | Approved |
+| Date (YYYY-MM-DD) | 2026-12-28 |
+| Recorded by | Vijay Guddati |
+| Self-approval | Yes |
+| Supersedes | — |
+| Conditions / comments | Merge only when `checks` and `e2e` pass on the final PR commit |

@@ -53,7 +53,7 @@
 | Task acceptance (Developer) | APR-006 | Yes | None | |
 | QA completion | APR-008; limitation accepted in APR-007 | Yes | None | Self-validation, not independent QA |
 | Business acceptance (PO) | APR-009 | Yes | None | |
-| Merge authorization (TL / Release Approver) | APR-___ | Yes / No | | |
+| Merge authorization (TL / Release Approver) | APR-010 | Yes | None | Condition: `checks` and `e2e` pass on the final PR commit |
 
 **Gates skipped, bypassed, or recorded late** (with reason): [None, or list]
 
