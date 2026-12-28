@@ -27,6 +27,19 @@ export default defineConfig({
           hookTimeout: 60_000,
         },
       },
+      {
+        resolve: { alias },
+        test: {
+          // Calls the real AI service, so only on purpose:
+          // npm run eval:questions
+          name: "evaluation",
+          include:
+            process.env.npm_lifecycle_event === "eval:questions"
+              ? ["tests/evaluation/**/*.eval.ts"]
+              : [],
+          environment: "node",
+        },
+      },
     ],
   },
 });
