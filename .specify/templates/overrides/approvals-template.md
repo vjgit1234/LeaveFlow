@@ -25,7 +25,7 @@
   Decision types and responsible roles (§4.2):
     Change classification ............ Technical Lead (+ Product Owner confirmation if business behavior may be affected)
     Specification approval ........... Product Owner             (spec.md)
-    Constitution Check + plan approval Technical Lead            (plan.md; list gate outcomes G1–G12)
+    Constitution Check + plan approval Technical Lead            (plan.md; list gate outcomes G1–G13)
     Technical deviation / dependency . Technical Lead            (plan.md / research.md item)
     Task acceptance .................. Developer                 (tasks.md)
     QA completion .................... QA Engineer               (label self-validation if implementer — §5.2.5)
@@ -52,7 +52,7 @@
 <!--
   Additional fields for specific decision types (include only where relevant):
   - Specification approval:   Critical user journeys designated: [story IDs]
-  - Plan approval:            Constitution Check outcome per gate (G1–G12: Pass / Fail / Deviation approved);
+  - Plan approval:            Constitution Check outcome per gate (G1–G13: Pass / Fail / Deviation approved);
                               accepted research.md assumptions; accepted Complexity Tracking entries
   - Task acceptance:          /speckit-analyze findings reviewed: [summary or link]
   - QA completion:            Independent / Self-validation; evidence link

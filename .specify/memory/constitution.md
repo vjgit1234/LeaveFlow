@@ -1,10 +1,10 @@
 # LeaveFlow Engineering Constitution
 
-**Version:** 1.1.1  
+**Version:** 1.2.0  
 **Status:** Ratified  
-**Ratification Date:** 2026-12-22  
-**Last Amended:** 2026-12-22  
-**Ratification Record:** `.specify/memory/constitution-approvals.md` — CON-001 (Technical Lead approval), CON-002 (Engineering Manager ratification); ratified revision `71a23900742d4c562506a3f8ef4dbe89d89e7a44`  
+**Ratification Date:** 2026-12-28  
+**Last Amended:** 2026-12-28  
+**Ratification Record:** `.specify/memory/constitution-approvals.md` — CON-003 (Technical Lead approval), CON-004 (Product Owner approval), CON-005 (Engineering Manager ratification); ratified revision `208ac6b92b421707bfd8e15afd8c7ecfb991dcbb`  
 **Project:** LeaveFlow  
 **Repository:** LeaveFlow
 
@@ -29,6 +29,11 @@ The following terms have specific meanings throughout this constitution.
 - **Completed feature:** A Class A feature that satisfies its applicable Definition of Done and has been merged into the main branch.
 - **Self-approval:** An approval recorded by a person who also prepared the artifact or performed the work being approved. It must be explicitly labelled and must never be represented as independent approval.
 - **Technical Owner:** An alias for the Technical Lead.
+- **MCP:** The Model Context Protocol, a standard way for AI applications to use the capabilities of another application.
+- **MCP server:** The part of LeaveFlow that offers its AI-accessible business capabilities through MCP.
+- **Integration channel:** A way into LeaveFlow: the web application, a REST API, or the MCP server.
+- **Agentic Harness:** The part of LeaveFlow that would run its internal chatbot: the agent loop, planning, context, memory, skills, and guardrails.
+- **External AI assistant:** An AI product outside LeaveFlow, such as Claude or ChatGPT, that a person connects to LeaveFlow.
 - **Authorized delivery:** A merge to the main branch for pre-production delivery, authorized by the designated Technical Lead / Release Approver under §12.3.
 
 ---
@@ -722,6 +727,57 @@ Documentation must be maintained in the artifact that owns the relevant informat
 
 Avoid creating duplicate documentation that can diverge from the implementation.
 
+### 9.5 Integration architecture
+
+This section defines how the web application, AI, and other clients use LeaveFlow. It does not authorize any implementation: each part requires an approved specification and plan, and must not be built before an approved requirement needs it (Principle III, §9.2.10).
+
+#### 9.5.1 Shared business logic
+
+1. All integration channels must use the same application layer.
+2. Business rules, validation, authorization, and data access must not be duplicated in, or bypassed by, an integration channel.
+
+#### 9.5.2 Web and other user interfaces
+
+1. The web application must use the application layer through direct server-side calls or a REST API. Moving existing direct calls to REST is not required.
+2. A client that cannot make direct server-side calls, such as a mobile application, must use a REST API.
+3. User interface interactions must not depend on MCP or the Agentic Harness. The internal chatbot is the only exception.
+
+#### 9.5.3 MCP server
+
+1. AI-accessible business capabilities must be offered through the LeaveFlow MCP server, using the MCP tools, resources, and prompts that suit each capability.
+2. The MCP server must be part of the single LeaveFlow application (§9.2.1).
+
+#### 9.5.4 Internal AI
+
+1. An internal chatbot must use the Agentic Harness for orchestration.
+2. The Agentic Harness must use LeaveFlow's business capabilities only through an MCP client connected to the LeaveFlow MCP server.
+
+#### 9.5.5 External AI assistants
+
+1. External AI assistants must connect directly to the LeaveFlow MCP server.
+2. They must not route through or depend on the Agentic Harness. The external AI platform owns its own agent runtime and orchestration.
+
+#### 9.5.6 Security and governance of integration channels
+
+1. Every integration channel must enforce authentication, authorization, business validation, and audit requirements on the server side.
+2. The MCP server and the Agentic Harness must not be delivered before real sign-in is in place. Stand-in users are not authentication.
+3. AI must act for one signed-in person and must never have more access than that person.
+4. An operation through MCP that submits, changes, or withdraws anything must require explicit confirmation by that person. The approved specification must define how confirmation works and which operations need further approval.
+5. The approved specification must define which actions are audited and what an audit record contains.
+
+#### 9.5.7 Leave data and AI providers
+
+1. LeaveFlow may make a person's own leave balances and leave requests available to an outside AI provider only after that person has given consent. The person must be able to withdraw consent.
+2. LeaveFlow must never send the reason for a leave request to an AI provider.
+3. LeaveFlow must not make another person's leave data available to an AI provider, including when a manager asks.
+4. Only fictional data may be used until use with real data has been separately approved.
+5. An approved specification may set stricter rules.
+
+#### 9.5.8 Transition
+
+1. The web application may continue to use stand-in users, without authentication or an audit trail, until the approved features that introduce them are delivered. It must not be used with real employees or real leave data during that time.
+2. The question box delivered in `specs/004-leave-balance-questions/` may continue to call its AI service directly, under its approved specification, until an approved feature replaces it. New AI features must follow this section.
+
 ---
 
 ## 10. Spec Kit Governance
@@ -963,14 +1019,14 @@ Until a production environment exists, development and test defects follow the n
 
 ## 13. Constitution Status
 
-**Version:** 1.1.1  
+**Version:** 1.2.0  
 **Status:** Ratified  
 **Ratification Authority:** Engineering Manager  
 **Technical Approval Authority:** Technical Lead  
-**Ratification Date:** 2026-12-22  
-**Last Amended:** 2026-12-22  
-**Ratification Record:** `.specify/memory/constitution-approvals.md` — CON-001 (Technical Lead approval), CON-002 (Engineering Manager ratification); ratified revision `71a23900742d4c562506a3f8ef4dbe89d89e7a44`
+**Ratification Date:** 2026-12-28  
+**Last Amended:** 2026-12-28  
+**Ratification Record:** `.specify/memory/constitution-approvals.md` — CON-003 (Technical Lead approval), CON-004 (Product Owner approval), CON-005 (Engineering Manager ratification); ratified revision `208ac6b92b421707bfd8e15afd8c7ecfb991dcbb`
 
-This constitution is effective from 2026-12-22, the ratification requirements in §11.2 having been satisfied.
+Version 1.2.0 is effective from 2026-12-28, the ratification requirements in §11.2 having been satisfied. Version 1.1.1 was effective from 2026-12-22 until then.
 
 The ratification applies to the text at the ratified revision above. Subsequent edits limited to these status lines do not change the ratified text; any other change is an amendment under §11.3 and requires its own approval and ratification.

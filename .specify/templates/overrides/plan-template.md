@@ -69,6 +69,7 @@
 | G10 | New dependencies / patterns justified and listed below | Principle III, §9.2.9 | | |
 | G11 | Test strategy covers every acceptance scenario; Playwright for critical journeys | Principle VI | | |
 | G12 | No premature infrastructure or abstraction | §9.2.10 | | |
+| G13 | Integration architecture followed: shared application layer, channel rules, sign-in before MCP, confirmation, consent, limits on leave data sent to AI providers | §9.5 | | |
 
 ## Test Strategy *(mandatory — Principle VI)*
 
