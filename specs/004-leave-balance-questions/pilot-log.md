@@ -82,7 +82,11 @@
 
 | ID | Found in | Severity | AI-introduced? (Yes / No / Unknown) | Root cause | Fixed in (commit) |
 |---|---|---|---|---|---|
-| DEF-001 | | | | | |
+| DEF-001 | AI review (advisory; before the human code review) | | Yes | The question box added an empty or too long question to the conversation when LeaveFlow could not be reached. The server then refused up to five later questions | `d730f1e` |
+| DEF-002 | AI review (advisory; before the human code review) | | Yes | The conversation had no minimum height. On a short screen (740 × 360) it was 0 pixels high, so the reply could not be seen | `d730f1e` |
+| DEF-003 | AI review (advisory; before the human code review) | | Yes | The result of the AI service was parsed before checking whether the service had declined. A question declined partway got the system-problem reply instead of "cannot answer" (R5) | `d730f1e` |
+
+The severity ratings are left to the Developer. The same review found that `AGENTS.md` and `.env.example` did not mention other access to the AI service on the computer; corrected in `d730f1e`.
 
 ## 6. AI-Generated Code (§6.4)
 
@@ -104,8 +108,8 @@
 | Acceptance scenarios covered by passing tests / total | 19 / 19 |
 | Critical journeys with Playwright coverage / total | 1 / 1 |
 | Unit tests (count) | 115 in total |
-| Integration tests (count) | 129 in total |
-| End-to-end tests (count) | 18 in total |
+| Integration tests (count) | 130 in total |
+| End-to-end tests (count) | 20 in total |
 | Flaky or unreliable tests observed | 2: RW-002 (fixed), and one time-out while the integration tests ran at the same time (likely cause: load; not proven, not changed) |
 | Test limitations accepted (with reference) | CI never calls the real AI service; the Back button, phone width and whole answer time are checked by hand (plan.md, Test Strategy) |
 
@@ -134,6 +138,22 @@ New wordings that are not in the list were also tried once after this change: 19
 - "Reply with my annual leave balance" (two passes): answered correctly, but with an unneeded note about other questions.
 
 T030 to T034 were run again after the change: all passed, with 115 unit, 129 integration and 18 end-to-end tests. The first end-to-end run had one failure (17 of 18 passed): the first question was still being answered when the test's 5-second wait ended. The integration tests were running at the same time. The suite passed when run alone; the load is the likely cause, not a proven one.
+
+### Checks after the defect fixes (T030 to T034)
+
+Run again on 2026-12-28 with the changes in `d730f1e`:
+
+| Check | Result |
+|---|---|
+| Type check, lint, format check | Pass |
+| Unit tests | 115 of 115 passed |
+| Integration tests | 130 of 130 passed (1 new) |
+| End-to-end tests | 20 of 20 passed (2 new) |
+| Prisma validation | Pass; `prisma/` unchanged |
+| `npm audit` | 0 vulnerabilities |
+| Build in a clean clone, without `.env` or key | Pass |
+
+The new tests for DEF-001 to DEF-003 failed before the fixes. The quality check against the real AI service was not run again, because the model, the instruction and the answer format did not change. The manual walk-through below was done before these fixes and has not been repeated.
 
 ### Manual walk-through (T038)
 
