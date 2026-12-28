@@ -167,7 +167,7 @@ The Developer reported step 3 (answer within 5 seconds) as passed, without an ex
 
 ### QA walk-through (self-validation)
 
-Carried out by Vijay Guddati on 2026-12-28 with commit `3d14482` and the real AI service (Claude Haiku 5.5), after the fixes for DEF-001 to DEF-003. This is self-validation by the implementing Developer, not independent QA (§5.2). Browser: [to be added by the Developer].
+Carried out by Vijay Guddati on 2026-12-28 with commit `3d14482` and the real AI service (Claude Haiku 5.5), after the fixes for DEF-001 to DEF-003. This is self-validation by the implementing Developer, not independent QA (§5.2). Browser: Chrome 143.
 
 | Steps | Scenarios and criteria | Result (reported by the Developer) |
 |---|---|---|
@@ -185,11 +185,13 @@ Before merge, could the Developer explain each of these for every material part 
 
 | Question | Yes / Partly / No | Notes |
 |---|---|---|
-| What the code does | | |
-| Why this approach was selected | | |
-| How it satisfies the acceptance criteria | | |
-| Which tests were executed | | |
-| What limitations remain | | |
+| What the code does | Yes | |
+| Why this approach was selected | Yes | |
+| How it satisfies the acceptance criteria | Yes | |
+| Which tests were executed | Yes | |
+| What limitations remain | Yes | |
+
+The ratings are the Developer's own, given on 2026-12-28 after the AI agent had explained each topic.
 
 ## 9. Process Observations
 
