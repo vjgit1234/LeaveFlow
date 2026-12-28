@@ -43,3 +43,55 @@
 | Prerequisite | CON-001 |
 | Supersedes | — |
 | Conditions / comments | None |
+
+### CON-003 — Technical Lead approval of amendment v1.2.0
+
+| Field | Value |
+|---|---|
+| Artifact path | `.specify/memory/constitution.md` |
+| Artifact revision (Git SHA) | `208ac6b92b421707bfd8e15afd8c7ecfb991dcbb` |
+| Artifact version | 1.2.0 |
+| Role exercised | Technical Lead |
+| Scope | §9.5 Integration architecture and the related definitions in §0 |
+| Decision | Approved |
+| Date (YYYY-MM-DD) | 2026-12-28 |
+| Recorded by | Vijay Guddati |
+| Self-approval | Yes |
+| Prerequisite | — |
+| Supersedes | — |
+| Conditions / comments | None |
+
+### CON-004 — Product Owner approval of business rules in amendment v1.2.0
+
+| Field | Value |
+|---|---|
+| Artifact path | `.specify/memory/constitution.md` |
+| Artifact revision (Git SHA) | `208ac6b92b421707bfd8e15afd8c7ecfb991dcbb` |
+| Artifact version | 1.2.0 |
+| Role exercised | Product Owner |
+| Scope | §9.5.6 and §9.5.7: confirmation of changes, consent, and leave data shared with AI providers |
+| Decision | Approved |
+| Date (YYYY-MM-DD) | 2026-12-28 |
+| Recorded by | Vijay Guddati |
+| Self-approval | Yes |
+| Prerequisite | — |
+| Supersedes | — |
+| Conditions / comments | None |
+
+### CON-005 — Engineering Manager ratification of v1.2.0
+
+| Field | Value |
+|---|---|
+| Artifact path | `.specify/memory/constitution.md` |
+| Artifact revision (Git SHA) | `208ac6b92b421707bfd8e15afd8c7ecfb991dcbb` |
+| Artifact version | 1.2.0 |
+| Role exercised | Engineering Manager |
+| Scope | Ratification of the amended constitution |
+| Decision | Ratified |
+| Date (YYYY-MM-DD) | 2026-12-28 |
+| Recorded by | Vijay Guddati |
+| Self-approval | Yes |
+| Prerequisite | CON-003, CON-004 |
+| Supersedes | CON-002, as the ratification currently in effect |
+| Conditions / comments | None |
+
