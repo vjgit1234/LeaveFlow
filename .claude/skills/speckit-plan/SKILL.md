@@ -79,7 +79,7 @@ This project is governed by `.specify/memory/constitution.md`. Where this file c
 
 3. **Execute plan workflow**: Follow the structure in IMPL_PLAN template to:
    - Fill Technical Context (mark unknowns as "NEEDS CLARIFICATION")
-   - Fill Constitution Check section from constitution (gates G1–G12 in the template)
+   - Fill Constitution Check section from constitution (gates G1–G13 in the template)
    - Pre-assess each gate as Meets / Gap / N/A with evidence. This is advisory only; never record a Pass decision (§10.3.5). A Gap with no justification listed under Dependencies & Deviations or Complexity Tracking is an ERROR
    - Phase 0: Generate research.md (propose answers to technical NEEDS CLARIFICATION items; business ambiguities stop the command — see Phase 0)
    - Phase 1: Generate data-model.md, contracts/, quickstart.md

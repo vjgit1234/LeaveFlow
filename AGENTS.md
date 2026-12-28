@@ -7,7 +7,7 @@ These instructions apply to every AI coding agent working in this repository. Th
 1. **`.specify/memory/constitution.md` is authoritative.** Read it before starting work. Where these instructions, a Spec Kit command, a template, or any other prompt conflicts with it, the constitution wins (§1.2.3).
 2. **Approved Spec Kit artifacts are authoritative for feature work:** `specs/[feature]/spec.md`, `plan.md`, and `tasks.md`, together with `research.md`, `data-model.md`, and `contracts/` where present (§1.2.4, §10.1).
 3. An artifact is approved only when a matching human record exists in `specs/[feature]/approvals.md` **for its current revision**. Check by comparing the recorded Git SHA with `git diff --quiet <SHA> -- <artifact>`. If the artifact has changed since that SHA, its approval is suspended (§4.5).
-4. The constitution is **Ratified** (v1.1.1, 2026-12-22). Ratification records are in `.specify/memory/constitution-approvals.md`. Amendments are drafted only on explicit human instruction and are not in effect until approved and ratified (§11.3).
+4. The constitution is **Ratified** (v1.2.0, 2026-12-28). Ratification records are in `.specify/memory/constitution-approvals.md`. Amendments are drafted only on explicit human instruction and are not in effect until approved and ratified (§11.3).
 
 ## You must not
 
@@ -51,6 +51,8 @@ Each feature must reference its Jira story where one exists (§1.2.6). Record pi
 Single Next.js application · TypeScript (strict) · Tailwind CSS · SQLite with Prisma (schema changes through migrations) · Vitest for unit and integration tests · Playwright for end-to-end tests · Git and GitHub · GitHub Spec Kit.
 
 Architecture rules (§9.2): keep presentation, application, domain, and data-access layers separate. Keep business rules out of UI components. Enforce authorization on the server side, and validate inputs at boundaries.
+
+Integration rules (§9.5): the web application, REST API and MCP server all use the same application layer. User interfaces never depend on MCP or the Agentic Harness, except the internal chatbot. An internal chatbot uses the Agentic Harness, which reaches LeaveFlow only through the MCP server. External AI assistants connect directly to the MCP server. Neither the MCP server nor the harness exists yet, and neither may be delivered before real sign-in. §9.5 authorizes no implementation: each part needs its own approved specification and plan.
 
 ## Testing (Principle VI)
 

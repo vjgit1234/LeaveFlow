@@ -1,10 +1,10 @@
 # LeaveFlow Engineering Constitution
 
 **Version:** 1.2.0  
-**Status:** Proposed – Pending Ratification  
-**Ratification Date:** Pending  
+**Status:** Ratified  
+**Ratification Date:** 2026-12-28  
 **Last Amended:** 2026-12-28  
-**Ratification Record:** Pending for v1.2.0. The last ratified version is 1.1.1; see `.specify/memory/constitution-approvals.md` (CON-001, CON-002)  
+**Ratification Record:** `.specify/memory/constitution-approvals.md` — CON-003 (Technical Lead approval), CON-004 (Product Owner approval), CON-005 (Engineering Manager ratification); ratified revision `208ac6b92b421707bfd8e15afd8c7ecfb991dcbb`  
 **Project:** LeaveFlow  
 **Repository:** LeaveFlow
 
@@ -1020,11 +1020,13 @@ Until a production environment exists, development and test defects follow the n
 ## 13. Constitution Status
 
 **Version:** 1.2.0  
-**Status:** Proposed – Pending Ratification  
+**Status:** Ratified  
 **Ratification Authority:** Engineering Manager  
 **Technical Approval Authority:** Technical Lead  
-**Ratification Date:** Pending  
+**Ratification Date:** 2026-12-28  
 **Last Amended:** 2026-12-28  
-**Ratification Record:** Pending for v1.2.0. The last ratified version is 1.1.1; see `.specify/memory/constitution-approvals.md` (CON-001, CON-002)
+**Ratification Record:** `.specify/memory/constitution-approvals.md` — CON-003 (Technical Lead approval), CON-004 (Product Owner approval), CON-005 (Engineering Manager ratification); ratified revision `208ac6b92b421707bfd8e15afd8c7ecfb991dcbb`
 
-Version 1.2.0 becomes effective only after the ratification requirements in §11.2 are satisfied. Until then, the ratified version 1.1.1 remains in effect.
+Version 1.2.0 is effective from 2026-12-28, the ratification requirements in §11.2 having been satisfied. Version 1.1.1 was effective from 2026-12-22 until then.
+
+The ratification applies to the text at the ratified revision above. Subsequent edits limited to these status lines do not change the ratified text; any other change is an amendment under §11.3 and requires its own approval and ratification.
