@@ -39,7 +39,7 @@
 | Implement | 2026-12-25 | 2026-12-26 | | | |
 | Validation + self-review | 2026-12-26 | | | | |
 | Code review | | | | | |
-| QA | | | | | |
+| QA | 2026-12-28 | 2026-12-28 | | | Self-validation (APR-007, APR-008) |
 | Business acceptance + merge | | | | | |
 | **Total** | | | | | |
 
@@ -51,7 +51,7 @@
 | Spec approval (PO) | APR-002 | Yes | None | |
 | Plan approval + Constitution Check (TL) | APR-003; condition added by APR-005 | Yes | None | APR-005: $5 monthly spend limit before the first real AI call. APR-004 (PO) agrees the test questions |
 | Task acceptance (Developer) | APR-006 | Yes | None | |
-| QA completion | APR-___ | Yes / No | | |
+| QA completion | APR-008; limitation accepted in APR-007 | Yes | None | Self-validation, not independent QA |
 | Business acceptance (PO) | APR-___ | Yes / No | | |
 | Merge authorization (TL / Release Approver) | APR-___ | Yes / No | | |
 
@@ -153,7 +153,7 @@ Run again on 2026-12-28 with the changes in `d730f1e`:
 | `npm audit` | 0 vulnerabilities |
 | Build in a clean clone, without `.env` or key | Pass |
 
-The new tests for DEF-001 to DEF-003 failed before the fixes. The quality check against the real AI service was not run again, because the model, the instruction and the answer format did not change. The manual walk-through below was done before these fixes and has not been repeated.
+The new tests for DEF-001 to DEF-003 failed before the fixes. The quality check against the real AI service was not run again, because the model, the instruction and the answer format did not change. The manual walk-through (T038) below was done before these fixes; the QA walk-through after it was done with them.
 
 ### Manual walk-through (T038)
 
@@ -164,6 +164,20 @@ Carried out by the Developer on 2026-12-26 with commit `3236b26`, Chrome 143 and
 | 1 to 11 | AS-1.1, AS-1.8 to AS-1.12, AS-2.1, AS-2.4, AS-3.2, SC-004, A-3, FR-002, FR-007, FR-010, FR-012 | All pass |
 
 The Developer reported step 3 (answer within 5 seconds) as passed, without an exact time. In the agent's check of the same steps before the walk-through (T037), the first answer took 2.93 s and later ones 1.3 to 2.4 s.
+
+### QA walk-through (self-validation)
+
+Carried out by Vijay Guddati on 2026-12-28 with commit `3d14482` and the real AI service (Claude Haiku 5.5), after the fixes for DEF-001 to DEF-003. This is self-validation by the implementing Developer, not independent QA (§5.2). Browser: [to be added by the Developer].
+
+| Steps | Scenarios and criteria | Result (reported by the Developer) |
+|---|---|---|
+| 1 to 8 | AS-1.1 to AS-1.6, AS-1.8, AS-1.9, AS-1.12, SC-004 | All pass |
+| 9 to 12 | AS-1.7, AS-1.10, AS-1.11 | All pass |
+| 13 to 18 | AS-2.1 to AS-2.3, AS-3.1 to AS-3.3 | All pass |
+| 19 | A-3 on a short screen (740 × 360), DEF-002 | Pass |
+| 20 | AS-2.4, with the AI service unreachable | Pass |
+
+No new defects were reported. Checked by automated tests only: no numbers when the balances cannot be read either (AS-2.4, FR-014), a question that the AI service declines partway (DEF-003), and refused questions while LeaveFlow cannot be reached (DEF-001).
 
 ## 8. Developer Understanding (§6.4)
 

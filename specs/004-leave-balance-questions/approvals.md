@@ -108,3 +108,36 @@
 | Self-approval | Yes |
 | Supersedes | — |
 | Conditions / comments | None |
+
+### APR-007 — QA limitation
+
+| Field | Value |
+|---|---|
+| Artifact path | `specs/004-leave-balance-questions/spec.md` and its implementation in PR #7 |
+| Artifact revision (Git SHA) | 3d144829b1465fbb7023f39bde196f1efa81169d |
+| Role exercised | Engineering Manager |
+| Scope | No separate QA Engineer available; QA performed by the implementing Developer as self-validation (§5.2) |
+| Decision | Approved |
+| Date (YYYY-MM-DD) | 2026-12-28 |
+| Recorded by | Vijay Guddati |
+| Self-approval | Yes |
+| Supersedes | — |
+| Conditions / comments | None |
+
+### APR-008 — QA completion
+
+| Field | Value |
+|---|---|
+| Artifact path | `specs/004-leave-balance-questions/spec.md` and its implementation in PR #7 |
+| Artifact revision (Git SHA) | 3d144829b1465fbb7023f39bde196f1efa81169d |
+| Role exercised | QA Engineer |
+| Independent / Self-validation | Self-validation; not independent QA |
+| Scope | All 19 acceptance scenarios, SC-004 and the short-screen layout (A-3) |
+| Evidence | `pilot-log.md`, section 7: QA walk-through, 20 of 20 steps passed. Unit 115, integration 130, end-to-end 20 passed. Real AI service check: all targets reached in run 2 |
+| Defects | DEF-001 to DEF-003, found in the advisory AI review, fixed in `d730f1e`; none open |
+| Decision | Approved |
+| Date (YYYY-MM-DD) | 2026-12-28 |
+| Recorded by | Vijay Guddati |
+| Self-approval | Yes |
+| Supersedes | — |
+| Conditions / comments | Limitation accepted in APR-007. |
