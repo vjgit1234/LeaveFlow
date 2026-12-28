@@ -17,7 +17,9 @@ export function readBoxUserId(body: unknown): unknown {
   return (body as { boxUserId?: unknown } | null | undefined)?.boxUserId;
 }
 
-function checkText(text: string): QuestionProblem | null {
+/** Also used by the question box, before it sends anything. */
+export function checkQuestionText(untrimmed: string): QuestionProblem | null {
+  const text = untrimmed.trim();
   if (text === "") {
     return { kind: "EMPTY" };
   }
@@ -45,14 +47,14 @@ export function parseQuestion(body: unknown): ParsedQuestion {
     return invalid;
   }
 
-  const problem = checkText(question.trim());
+  const problem = checkQuestionText(question);
   if (problem) {
     return { ok: false, problem };
   }
 
   const earlier: string[] = [];
   for (const text of earlierQuestions.slice(-MAX_EARLIER_QUESTIONS)) {
-    if (typeof text !== "string" || checkText(text.trim())) {
+    if (typeof text !== "string" || checkQuestionText(text)) {
       return invalid;
     }
     earlier.push(text.trim());

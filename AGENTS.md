@@ -78,7 +78,7 @@ The application scaffold exists (Class D chore `specs/000-app-scaffold/`). The f
 
 Setup: `npm ci` (also generates the Prisma client), then `cp .env.example .env` and `npx prisma migrate deploy` (creates the development database, or updates it after new migrations).
 
-Optional: access to the real AI service, through `ANTHROPIC_API_KEY` in `.env` only (never in code, commits or chat). Without it, balance questions get a "system problem" reply and everything else works. Tests, the build and CI need no key.
+Optional: access to the real AI service, through `ANTHROPIC_API_KEY` in `.env` only (never in code, commits or chat). Without a key, the Anthropic SDK uses other access on the computer if there is any: `ANTHROPIC_AUTH_TOKEN`, or a sign-in made with `ant auth login`. Questions are then still sent out and charged to that account. Without any access, balance questions get a "system problem" reply and everything else works. Tests, the build and CI need no key.
 
 | Purpose | Command |
 |---|---|

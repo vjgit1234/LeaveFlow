@@ -6,7 +6,7 @@ import { createServer } from "node:http";
  * How to answer a question: a reading, or one of the ways to fail.
  * @typedef {object} FakeAnswer
  * @property {unknown} [reading] Returned as the reading, valid or not.
- * @property {"ERROR" | "SILENT" | "STALLED" | "DECLINED" | "CUT_OFF"} [failure]
+ * @property {"ERROR" | "SILENT" | "STALLED" | "DECLINED" | "DECLINED_PARTWAY" | "CUT_OFF"} [failure]
  * @property {number} [delayMs]
  */
 
@@ -74,6 +74,8 @@ export async function startFakeAiService(answer) {
       response.write('{"id":');
     } else if (failure === "DECLINED") {
       response.end(message("", "refusal"));
+    } else if (failure === "DECLINED_PARTWAY") {
+      response.end(message('{"ownBalanceTypes":["AN', "refusal"));
     } else if (failure === "CUT_OFF") {
       response.end(message('{"ownBalanceTypes":["AN', "max_tokens"));
     } else {

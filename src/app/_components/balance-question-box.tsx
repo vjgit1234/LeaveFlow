@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState, type SyntheticEvent } from "react";
 import { flushSync } from "react-dom";
 import type { QuestionReply } from "@/application/balance-questions/answer-question";
+import { checkQuestionText } from "@/application/balance-questions/parse-question";
 import { MAX_EARLIER_QUESTIONS } from "@/domain/leave/balance-questions";
 import { BalanceReply } from "./balance-reply";
 
@@ -72,6 +73,13 @@ function Conversation({ user }: { user: BoxUser }) {
     if (isWaiting) {
       return;
     }
+    // The server checks this too. Checking here keeps a refused question out
+    // of the conversation, also when the server cannot be reached.
+    const problem = checkQuestionText(question);
+    if (problem) {
+      setRefusal(problem);
+      return;
+    }
     const controller = new AbortController();
     waiting.current = controller;
     const timer = setTimeout(() => controller.abort(), WAITING_LIMIT_MS);
@@ -122,7 +130,9 @@ function Conversation({ user }: { user: BoxUser }) {
         aria-label="Conversation"
         // Lets people scroll with the keyboard.
         tabIndex={0}
-        className="flex min-h-0 flex-col gap-4 overflow-y-auto wrap-anywhere"
+        // The minimum height keeps replies readable on a short screen, where
+        // the whole box scrolls instead.
+        className={`flex flex-col gap-4 overflow-y-auto wrap-anywhere ${exchanges.length > 0 ? "min-h-24" : "min-h-0"}`}
       >
         {exchanges.map((exchange, index) => (
           <div key={index}>

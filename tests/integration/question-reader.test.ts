@@ -74,10 +74,15 @@ describe("reading a question with the outside AI service", () => {
     expect((await ai.read(asked)).ownBalanceTypes).toEqual(["ANNUAL", "SICK"]);
   });
 
-  it("treats a declined question as something else", async () => {
-    ai.answerWith({ failure: "DECLINED" });
-    expect(await ai.read(asked)).toEqual(reading({ asksSomethingElse: true }));
-  });
+  it.each(["DECLINED", "DECLINED_PARTWAY"] as const)(
+    "treats a declined question as something else: %s",
+    async (failure) => {
+      ai.answerWith({ failure });
+      expect(await ai.read(asked)).toEqual(
+        reading({ asksSomethingElse: true }),
+      );
+    },
+  );
 
   it.each(FAILURES)("fails without a retry: %s", async (_name, answer) => {
     ai.answerWith(answer);

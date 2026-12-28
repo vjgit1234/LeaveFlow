@@ -118,7 +118,7 @@ export function createQuestionReader(
     // The SDK's own logging could print questions, so it is off (FR-011).
     client ??= new Anthropic({ ...options, maxRetries: 0, logLevel: "off" });
 
-    const message = await client.messages.parse(
+    const message = await client.messages.create(
       {
         model: MODEL,
         max_tokens: 1024,
@@ -138,6 +138,7 @@ export function createQuestionReader(
       output: message.usage.output_tokens,
     });
 
+    // Checked before reading the result, which can then be incomplete.
     if (message.stop_reason === "refusal") {
       // Declined for safety reasons, so it is not about a leave balance.
       return {
@@ -150,7 +151,8 @@ export function createQuestionReader(
     if (message.stop_reason !== "end_turn") {
       throw new Error("The AI service did not finish its reading.");
     }
-    return checkReading(message.parsed_output);
+    const result = message.content.find((block) => block.type === "text");
+    return checkReading(JSON.parse(result?.text ?? "null"));
   };
 }
 

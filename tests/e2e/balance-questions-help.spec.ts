@@ -72,6 +72,55 @@ test("AS-2.3: refuses an empty and a too long question", async ({ page }) => {
   await expect(conversation(page)).toBeEmpty();
 });
 
+test("a refused question does not spoil later ones after a lost connection", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await actAs(page, "employee-2");
+  await openBox(page);
+  const refusal = box(page).getByRole("alert");
+
+  const address = "**/balance-questions";
+  await page.route(address, (route) => route.abort());
+  await ask(page, "   ");
+  await expect(refusal).toHaveText("Type a question first.");
+  await ask(page, "a".repeat(301));
+  await expect(refusal).toContainText("The question has 301 characters.");
+  await expect(conversation(page)).toBeEmpty();
+  await page.unroute(address);
+
+  await askAndExpect(
+    page,
+    "How many annual leave days do I have left?",
+    "You have 15 Annual days left.",
+  );
+});
+
+test("A-3: a reply stays readable on a short screen", async ({ page }) => {
+  // A phone held sideways.
+  await page.setViewportSize({ width: 740, height: 360 });
+  await page.goto("/");
+  await actAs(page, "employee-2");
+  await openBox(page);
+  await askAndExpect(
+    page,
+    "How many annual leave days do I have left?",
+    "You have 15 Annual days left.",
+  );
+
+  const size = await conversation(page).boundingBox();
+  expect(size?.height).toBeGreaterThanOrEqual(90);
+  // The rest can be reached by scrolling the box.
+  await conversation(page).scrollIntoViewIfNeeded();
+  await expect(
+    conversation(page).getByText("You have 15 Annual days left."),
+  ).toBeInViewport({ ratio: 1 });
+  await box(page).getByRole("button", { name: "Ask" }).scrollIntoViewIfNeeded();
+  await expect(box(page).getByRole("button", { name: "Ask" })).toBeInViewport({
+    ratio: 1,
+  });
+});
+
 test("refuses questions about other people, whoever asks", async ({ page }) => {
   await startAsEmployee1(page);
   await submitRequest(page, {
