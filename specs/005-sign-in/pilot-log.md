@@ -76,7 +76,7 @@
 | RW-001 | 2026-12-29 | Implement | Session functions moved to their own file, because the check of the production build could not load Next.js-only imports | AI code error | Unknown | `0113bc5` |
 | RW-002 | 2026-12-29 | Implement | The new Back button test did not wait for the page to change, and failed. The test was corrected; the application was right | AI code error | Unknown | `e779fca` |
 | RW-003 | 2026-12-29 | Validation | A test of feature 004 expected the question box to stay open on a restored page, which T037 now loads again. The expectation was changed | Task gap | Unknown | `0e84f86` |
-| RW-004 | 2026-12-29 | Code review | Fixed DEF-001 to DEF-003, with tests for each | Review finding | Unknown | Not committed yet |
+| RW-004 | 2026-12-29 | Code review | Fixed DEF-001 to DEF-003, with tests for each | Review finding | Unknown | `1460c3d` |
 
 ## 5. Defects
 
@@ -84,9 +84,9 @@
 
 | ID | Found in | Severity | AI-introduced? (Yes / No / Unknown) | Root cause | Fixed in (commit) |
 |---|---|---|---|---|---|
-| DEF-001 | Code review (advisory AI review, 2026-12-29; not human review) | Important (rated by the AI review) | Yes | Windows were only told when nobody was signed in. After another person signed in from a sign-in page that was already open, an older window kept showing the previous person's name, leave data and conversation (FR-007) | Not committed yet |
-| DEF-002 | Code review (advisory AI review, 2026-12-29; not human review) | Important (rated by the AI review) | Yes | Signing in and out compared the browser's `Origin` with the `Host` header. Behind a reverse proxy that replaces `Host`, both would be refused (R5) | Not committed yet |
-| DEF-003 | Code review (advisory AI review, 2026-12-29; not human review) | Minor (rated by the AI review) | Yes | A new sign-in replaced the cookie, but the earlier sign-in stayed valid on the server until its 12 hours were over | Not committed yet |
+| DEF-001 | Code review (advisory AI review, 2026-12-29; not human review) | Important (rated by the AI review) | Yes | Windows were only told when nobody was signed in. After another person signed in from a sign-in page that was already open, an older window kept showing the previous person's name, leave data and conversation (FR-007) | `1460c3d` |
+| DEF-002 | Code review (advisory AI review, 2026-12-29; not human review) | Important (rated by the AI review) | Yes | Signing in and out compared the browser's `Origin` with the `Host` header. Behind a reverse proxy that replaces `Host`, both would be refused (R5) | `1460c3d` |
+| DEF-003 | Code review (advisory AI review, 2026-12-29; not human review) | Minor (rated by the AI review) | Yes | A new sign-in replaced the cookie, but the earlier sign-in stayed valid on the server until its 12 hours were over | `1460c3d` |
 
 ## 6. AI-Generated Code (§6.4)
 
@@ -136,7 +136,7 @@ Deviation from Q2: the account that was not on the list (step 7) was not a test 
 
 **CI** (PR #10, commits ef51709 and 39cda5c): `checks` and `e2e` passed on 2026-12-29.
 
-**Checks after the fixes for DEF-001 to DEF-003**, run by the AI agent on 2026-12-29, before the commit:
+**Checks after the fixes for DEF-001 to DEF-003**, run by the AI agent on 2026-12-29 (commit 1460c3d):
 
 | Check | Result |
 |---|---|
