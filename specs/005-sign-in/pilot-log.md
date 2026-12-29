@@ -77,6 +77,7 @@
 | RW-002 | 2026-12-29 | Implement | The new Back button test did not wait for the page to change, and failed. The test was corrected; the application was right | AI code error | Unknown | `e779fca` |
 | RW-003 | 2026-12-29 | Validation | A test of feature 004 expected the question box to stay open on a restored page, which T037 now loads again. The expectation was changed | Task gap | Unknown | `0e84f86` |
 | RW-004 | 2026-12-29 | Code review | Fixed DEF-001 to DEF-003, with tests for each | Review finding | Unknown | `1460c3d` |
+| RW-005 | 2026-12-29 | Code review | Fixed DEF-004, with a test | Review finding | Unknown | Not committed yet |
 
 ## 5. Defects
 
@@ -87,6 +88,7 @@
 | DEF-001 | Code review (advisory AI review, 2026-12-29; not human review) | Important (rated by the AI review) | Yes | Windows were only told when nobody was signed in. After another person signed in from a sign-in page that was already open, an older window kept showing the previous person's name, leave data and conversation (FR-007) | `1460c3d` |
 | DEF-002 | Code review (advisory AI review, 2026-12-29; not human review) | Important (rated by the AI review) | Yes | Signing in and out compared the browser's `Origin` with the `Host` header. Behind a reverse proxy that replaces `Host`, both would be refused (R5) | `1460c3d` |
 | DEF-003 | Code review (advisory AI review, 2026-12-29; not human review) | Minor (rated by the AI review) | Yes | A new sign-in replaced the cookie, but the earlier sign-in stayed valid on the server until its 12 hours were over | `1460c3d` |
+| DEF-004 | Code review (advisory AI review, 2026-12-29; not human review) | Not rated separately by the AI review | Yes | Following a link loaded the page but not the header, so after a role change the menu still showed the links of the old role (FR-009, AS-2.6). The server already applied the new role | Not committed yet |
 
 ## 6. AI-Generated Code (§6.4)
 
@@ -109,7 +111,7 @@
 | Critical journeys with Playwright coverage / total | 2 / 2 |
 | Unit tests (count) | 158 |
 | Integration tests (count) | 220 |
-| End-to-end tests (count) | 33 |
+| End-to-end tests (count) | 34 |
 | Flaky or unreliable tests observed | |
 | Test limitations accepted (with reference) | |
 
@@ -151,6 +153,8 @@ Deviation from Q2: the account that was not on the list (step 7) was not a test 
 The new tests for the three defects failed before the fixes. The walk-through with the real Google (T048) was done before these fixes and has not been repeated. DEF-002 was tested with made-up request headers, not with a real reverse proxy.
 
 The fix for DEF-001 adds to measure 4 of R6: signed-in windows now also tell each other who is signed in. `research.md` was not changed. The fix for DEF-003 adds no entry to the record of sign-ins, because FR-013 does not name such an event.
+
+**Checks after the fix for DEF-004**, run by the AI agent on 2026-12-29, before the commit: all checks in the table above were run again and passed, with 158 unit, 220 integration and 34 end-to-end tests, and 564 files searched in the build. The new test failed before the fix. The header is now loaded again after each change of page, which adds one request to the server each time.
 
 ## 8. Developer Understanding (§6.4)
 

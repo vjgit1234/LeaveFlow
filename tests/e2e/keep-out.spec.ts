@@ -246,3 +246,25 @@ test("AS-2.5, AS-2.6, AS-2.7: a change of the list works at the next action", as
   await signOut(managerPage);
   await context.close();
 });
+
+test("AS-2.6, FR-009: following a link shows the menu of the new role", async ({
+  page,
+}, { retry }) => {
+  const email = emailFor("mira", retry);
+  addPerson(email, "Mira Fictional", "manager");
+  await page.goto("/");
+  await signInAs(page, email, "Mira Fictional");
+  const menu = page.getByRole("navigation", { name: "Main" });
+  const managerLink = menu.getByRole("link", { name: "Employees' requests" });
+  await expect(managerLink).toBeVisible();
+
+  people("change", "--email", email, "--role", "employee");
+  await menu.getByRole("link", { name: "My requests" }).click();
+  await expect(page.getByText("Requests of Mira Fictional")).toBeVisible();
+  await expect(managerLink).toHaveCount(0);
+
+  // The link to the page that is open already works as well.
+  people("change", "--email", email, "--role", "manager");
+  await menu.getByRole("link", { name: "My requests" }).click();
+  await expect(managerLink).toBeVisible();
+});

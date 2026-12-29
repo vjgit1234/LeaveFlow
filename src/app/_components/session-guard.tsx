@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useRef } from "react";
 
 const CHANNEL = "leaveflow-sign-in";
 
@@ -20,8 +21,22 @@ function openChannel(): BroadcastChannel | null {
  * On every page of a signed-in person. Loads the page again, so that the
  * server checks the sign-in, when nobody or someone else is signed in now in
  * this browser, and when the browser brings back a page that was left (R6).
+ *
+ * Following a link loads the page, but not the header around it. So this also
+ * asks for the header again, because the role or name on the list may have
+ * changed (FR-009). What people have entered in the page stays.
  */
 export function SessionGuard({ personId }: { personId: string }) {
+  const router = useRouter();
+  const pathname = usePathname();
+  const headerPathname = useRef(pathname);
+  useEffect(() => {
+    if (headerPathname.current !== pathname) {
+      headerPathname.current = pathname;
+      router.refresh();
+    }
+  }, [pathname, router]);
+
   useEffect(() => {
     hasShownPerson = true;
     const reload = () => window.location.reload();
