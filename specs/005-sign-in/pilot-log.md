@@ -2,15 +2,15 @@
 
 **Feature**: `specs/005-sign-in/`
 
-**Jira Story**: [JIRA-ID, or "None – reason: ..."]
+**Jira Story**: None – reason: no Jira story exists for this feature
 
-**Change Class**: [A | B | C | D]
+**Change Class**: A
 
-**Developer**: [name]
+**Developer**: Vijay Guddati
 
-**Started**: [YYYY-MM-DD] | **Merged to main**: [YYYY-MM-DD or "Not yet"]
+**Started**: 2026-12-28 | **Merged to main**: Not yet (PR #10)
 
-**Counts toward the three-feature milestone**: [Yes / No] *(Yes only for a Class A feature that meets the Class A Definition of Done and is merged into main — §8.7)*
+**Counts toward the three-feature milestone**: Not yet decided *(Yes only for a Class A feature that meets the Class A Definition of Done and is merged into main — §8.7)*
 
 <!--
   PILOT LOG — Constitution §11.4, Principle IX.
@@ -32,12 +32,12 @@
 
 | Phase | Start | End | Human effort (hours) | AI sessions | Notes |
 |---|---|---|---|---|---|
-| Specify | | | | | |
-| Clarify | | | | | |
-| Plan | | | | | |
-| Tasks + Analyze | | | | | |
-| Implement | | | | | |
-| Validation + self-review | | | | | |
+| Specify | 2026-12-28 | 2026-12-29 | Unknown | Unknown | |
+| Clarify | 2026-12-28 | 2026-12-29 | Unknown | Unknown | |
+| Plan | 2026-12-29 | 2026-12-29 | Unknown | Unknown | |
+| Tasks + Analyze | 2026-12-29 | 2026-12-29 | Unknown | Unknown | |
+| Implement | 2026-12-29 | 2026-12-29 | Unknown | Unknown | |
+| Validation + self-review | 2026-12-29 | 2026-12-29 | Unknown | Unknown | |
 | Code review | | | | | |
 | QA | | | | | |
 | Business acceptance + merge | | | | | |
@@ -47,13 +47,13 @@
 
 | Gate | approvals.md entry | Recorded before the next step began? | Re-approvals needed | Notes |
 |---|---|---|---|---|
-| Change classification | APR-___ | Yes / No | | |
-| Spec approval (PO) | APR-___ | Yes / No | | |
-| Plan approval + Constitution Check (TL) | APR-___ | Yes / No | | |
-| Task acceptance (Developer) | APR-___ | Yes / No | | |
-| QA completion | APR-___ | Yes / No | | |
-| Business acceptance (PO) | APR-___ | Yes / No | | |
-| Merge authorization (TL / Release Approver) | APR-___ | Yes / No | | |
+| Change classification | APR-001 | Yes | None | |
+| Spec approval (PO) | APR-002 | Yes | None | |
+| Plan approval + Constitution Check (TL) | APR-003 | Yes | None | APR-004 (PO) confirms five readings of the specification |
+| Task acceptance (Developer) | APR-005 | Yes | None | |
+| QA completion | Not yet | | | |
+| Business acceptance (PO) | Not yet | | | |
+| Merge authorization (TL / Release Approver) | Not yet | | | |
 
 **Gates skipped, bypassed, or recorded late** (with reason): [None, or list]
 
@@ -61,11 +61,11 @@
 
 | Measure | Value |
 |---|---|
-| `[NEEDS CLARIFICATION]` markers raised | |
-| Markers resolved before spec approval | |
-| Spec changes after approval (each triggers re-approval — §4.5) | |
+| `[NEEDS CLARIFICATION]` markers raised | 14 questions (Q1–Q14) |
+| Markers resolved before spec approval | All |
+| Spec changes after approval (each triggers re-approval — §4.5) | 0 |
 | Requirements found missing or wrong during implementation, review, or QA | |
-| `/speckit-analyze` findings (critical / high / medium / low) | |
+| `/speckit-analyze` findings (critical / high / medium / low) | 0 / 1 / 3 / 1, all fixed before task acceptance |
 
 ## 4. Rework Log
 
@@ -73,7 +73,9 @@
 
 | ID | Date | Phase | What was reworked | Cause | Effort (hours) | Artifact or commit |
 |---|---|---|---|---|---|---|
-| RW-001 | | | | | | |
+| RW-001 | 2026-12-29 | Implement | Session functions moved to their own file, because the check of the production build could not load Next.js-only imports | AI code error | Unknown | `0113bc5` |
+| RW-002 | 2026-12-29 | Implement | The new Back button test did not wait for the page to change, and failed. The test was corrected; the application was right | AI code error | Unknown | `e779fca` |
+| RW-003 | 2026-12-29 | Validation | A test of feature 004 expected the question box to stay open on a restored page, which T037 now loads again. The expectation was changed | Task gap | Unknown | `0e84f86` |
 
 ## 5. Defects
 
@@ -81,7 +83,7 @@
 
 | ID | Found in | Severity | AI-introduced? (Yes / No / Unknown) | Root cause | Fixed in (commit) |
 |---|---|---|---|---|---|
-| DEF-001 | | | | | |
+| None recorded so far | | | | | |
 
 ## 6. AI-Generated Code (§6.4)
 
@@ -101,7 +103,7 @@
 | Measure | Value |
 |---|---|
 | Acceptance scenarios covered by passing tests / total | 23 / 23 |
-| Critical journeys with Playwright coverage / total | ___ / ___ |
+| Critical journeys with Playwright coverage / total | 2 / 2 |
 | Unit tests (count) | 158 |
 | Integration tests (count) | 213 |
 | End-to-end tests (count) | 32 |
@@ -125,9 +127,11 @@
 
 The failed test, "forgets the conversation when the page is left" (feature 004), expected the question box to stay open when the browser restores a page. Since T037 such a page is loaded again, so the test now waits for that, reopens the box and still requires an empty conversation.
 
-**Walk-through with the real Google (T048)**: The Developer carried out all 13 steps of quickstart.md on the production build on 2026-12-29 (commit 0e84f86) and reported "1-13 pass". The exact seconds to sign in and the browser version were not reported.
+**Walk-through with the real Google (T048)**: The Developer carried out all 13 steps of quickstart.md on the production build on 2026-12-29 (commit 0e84f86) and reported "1-13 pass". Browser: Chrome 143. The exact seconds to sign in are unknown.
 
 Deviation from Q2: the account that was not on the list (step 7) was not a test account. It was refused, as expected, and its entry in the local record of sign-ins was deleted afterwards at the Developer's request.
+
+**CI** (PR #10, commits ef51709 and 39cda5c): `checks` and `e2e` passed on 2026-12-29.
 
 ## 8. Developer Understanding (§6.4)
 

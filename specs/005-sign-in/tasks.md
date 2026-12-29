@@ -161,7 +161,7 @@ description: "Tasks for sign-in with Google"
 
 - [X] T049 Draft the pull request text with the scenario-to-test mapping, all recorded results, the changed expectations from T015, and the known limits in research.md
 - [X] T050 **(human)** Record `Self-review – Developer` (§5.3) in the pull request, including the security points in R1 to R5 and R8
-- [ ] T051 Complete the facts in specs/005-sign-in/pilot-log.md; the Developer adds effort, ratings and judgments
+- [X] T051 Complete the facts in specs/005-sign-in/pilot-log.md; the Developer adds effort, ratings and judgments
 
 > If code or configuration changes after T040 to T044, run them again and record the new results.
 >
