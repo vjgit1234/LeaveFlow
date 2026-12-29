@@ -61,3 +61,19 @@ export async function signInWith(
   const parameters = await chooseAtGoogle(url, choice);
   return finishSignIn({ prisma, google, started, parameters, now: NOW });
 }
+
+/** Runs this while a table of the test database is missing. */
+export async function withoutTable<T>(
+  prisma: PrismaClient,
+  table: "Person" | "SignInEvent",
+  action: () => Promise<T>,
+): Promise<T> {
+  await prisma.$executeRawUnsafe(`ALTER TABLE "${table}" RENAME TO "Missing"`);
+  try {
+    return await action();
+  } finally {
+    await prisma.$executeRawUnsafe(
+      `ALTER TABLE "Missing" RENAME TO "${table}"`,
+    );
+  }
+}

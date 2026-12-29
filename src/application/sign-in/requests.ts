@@ -1,7 +1,7 @@
 import { cookies } from "next/headers";
 import { getGoogleSignIn } from "@/data/google";
 import { getPrisma } from "@/data/prisma";
-import { SESSION_COOKIE, sessionCookie, startSession } from "./current-person";
+import { SESSION_COOKIE, sessionCookie, startSession } from "./session";
 import { finishSignIn, type FinishResult } from "./finish-sign-in";
 import { signOut } from "./sign-out";
 import { findStandInPerson } from "./stand-in-sign-in";
@@ -76,6 +76,7 @@ export async function signOutHere(): Promise<void> {
   await signOut({
     prisma: getPrisma(),
     token: cookieStore.get(SESSION_COOKIE)?.value,
+    now: new Date(),
   });
   cookieStore.delete(SESSION_COOKIE);
 }

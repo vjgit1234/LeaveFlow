@@ -3,7 +3,8 @@ import type { GoogleAccount, GoogleSignIn } from "@/data/google";
 import { findListedPerson } from "@/data/people";
 import { normalizeEmail } from "@/domain/sign-in/rules";
 import type { PrismaClient } from "@/generated/prisma/client";
-import { startSession } from "./current-person";
+import { startSession } from "./session";
+import { recordEvent } from "./record";
 import { readStarted } from "./start-sign-in";
 
 export type SignInProblem =
@@ -43,6 +44,17 @@ export async function finishSignIn({
     problem,
     next,
   });
+  /** A refusal stays a refusal if it cannot be recorded. */
+  const record = async (
+    kind: "FAILED" | "EMAIL_NOT_CONFIRMED",
+    email: string | null,
+  ) => {
+    try {
+      await recordEvent(prisma, { kind, email, at: now });
+    } catch (error) {
+      logUnexpectedError("Recording a refused sign-in failed", error);
+    }
+  };
 
   // 2. The person did not cancel.
   if (parameters.get("error") === "access_denied") {
@@ -58,23 +70,31 @@ export async function finishSignIn({
     }
   } catch (error) {
     logUnexpectedError("Google's reply was not accepted", error);
+    await record("FAILED", null);
     return refuse("failed");
   }
 
   // 4. Google confirms the address.
   if (!account.isConfirmed) {
+    await record("EMAIL_NOT_CONFIRMED", account.email);
     return refuse("no-access");
   }
 
-  // 5. and 6. The address is on the list, and the sign-in is saved.
+  // 5. to 7. The address is on the list, and the sign-in is saved and recorded.
   const email = normalizeEmail(account.email);
   try {
     return await prisma.$transaction(async (tx): Promise<FinishResult> => {
       const person = email && (await findListedPerson(tx, { email }));
       if (!person) {
+        await recordEvent(tx, {
+          kind: "NOT_LISTED",
+          email: account.email,
+          at: now,
+        });
         return refuse("no-access");
       }
       const token = await startSession(tx, person, now);
+      await recordEvent(tx, { kind: "SIGNED_IN", email, at: now });
       return { ok: true, token, next };
     });
   } catch (error) {

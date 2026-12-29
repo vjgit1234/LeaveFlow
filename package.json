@@ -16,7 +16,9 @@
     "test:e2e": "playwright test",
     "eval:questions": "vitest run --project evaluation --reporter=default --silent=false",
     "db:validate": "prisma validate",
-    "people": "node --import ./scripts/import-names.mjs scripts/people.mts"
+    "people": "node --import ./scripts/import-names.mjs scripts/people.mts",
+    "sign-ins": "node --import ./scripts/import-names.mjs scripts/sign-ins.mts",
+    "check:build": "node --import ./scripts/import-names.mjs scripts/check-build.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "1.25.0",

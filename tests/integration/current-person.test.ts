@@ -12,7 +12,7 @@ import {
   findPersonByToken,
   sessionCookie,
   startSession,
-} from "@/application/sign-in/current-person";
+} from "@/application/sign-in/session";
 import { findStandInPerson } from "@/application/sign-in/stand-in-sign-in";
 import { createTestDatabase, type TestDatabase } from "./test-database";
 

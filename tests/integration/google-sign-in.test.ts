@@ -8,7 +8,7 @@ import {
   it,
   vi,
 } from "vitest";
-import { findPersonByToken } from "@/application/sign-in/current-person";
+import { findPersonByToken } from "@/application/sign-in/session";
 import { finishSignIn } from "@/application/sign-in/finish-sign-in";
 import { startedCookie } from "@/application/sign-in/start-sign-in";
 import {

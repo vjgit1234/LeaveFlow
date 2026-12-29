@@ -55,7 +55,11 @@ export function createGoogleSignIn(settings: GoogleSettings): GoogleSignIn {
       undefined,
       {
         timeout: TIME_LIMIT_SECONDS,
-        execute: testIssuer ? [client.allowInsecureRequests] : [],
+        execute: [
+          // Also checks the signature of Google's reply.
+          client.enableNonRepudiationChecks,
+          ...(testIssuer ? [client.allowInsecureRequests] : []),
+        ],
       },
     );
   }

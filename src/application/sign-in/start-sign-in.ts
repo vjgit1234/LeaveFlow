@@ -1,7 +1,7 @@
 import { logUnexpectedError } from "@/application/log-unexpected-error";
 import type { GoogleSignIn, SignInSecrets } from "@/data/google";
 import { pageToOpen } from "@/domain/sign-in/rules";
-import { usesHttps } from "./current-person";
+import { usesHttps } from "./session";
 
 export const STARTED_COOKIE = "leaveflow_sign_in";
 
