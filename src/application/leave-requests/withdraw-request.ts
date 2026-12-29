@@ -1,7 +1,7 @@
 import type { Person } from "@/application/people/person";
 import { findOwnRequest, withdrawPendingRequest } from "@/data/leave-requests";
 import type { PrismaClient } from "@/generated/prisma/client";
-import { logUnexpectedError } from "./log-unexpected-error";
+import { logUnexpectedError } from "@/application/log-unexpected-error";
 import { toOwnRequestView, type RequestResult } from "./views";
 
 /** Withdraws the current user's own Pending request and keeps its record. */

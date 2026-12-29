@@ -1,4 +1,4 @@
-import { logUnexpectedError } from "@/application/leave-requests/log-unexpected-error";
+import { logUnexpectedError } from "@/application/log-unexpected-error";
 import type { Person } from "@/application/people/person";
 import { getCurrentPerson } from "@/application/sign-in/current-person";
 import { findPendingRequests } from "@/data/leave-requests";

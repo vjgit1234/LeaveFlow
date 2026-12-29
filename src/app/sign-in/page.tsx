@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { getCurrentPerson } from "@/application/sign-in/current-person";
+import type { SignInProblem } from "@/application/sign-in/finish-sign-in";
 import { listStandInUsers } from "@/application/sign-in/stand-in-sign-in";
 import { pageToOpen } from "@/domain/sign-in/rules";
 
 export const metadata: Metadata = { title: "Sign in – LeaveFlow" };
 
-const MESSAGES: Partial<Record<string, string>> = {
+const MESSAGES: Record<SignInProblem, string> = {
   "no-access":
     "This Google account has no access to LeaveFlow. Try another account, or ask your administrator.",
   cancelled: "You were not signed in. You can try again.",
@@ -18,7 +19,7 @@ const MESSAGES: Partial<Record<string, string>> = {
 
 function messageFor(problem: unknown): string | undefined {
   return typeof problem === "string" && Object.hasOwn(MESSAGES, problem)
-    ? MESSAGES[problem]
+    ? MESSAGES[problem as SignInProblem]
     : undefined;
 }
 
@@ -70,6 +71,12 @@ async function SignIn({
           {message}
         </p>
       )}
+      <form method="post" action="/sign-in/google">
+        <input type="hidden" name="next" value={next} />
+        <button className="w-full rounded bg-foreground px-5 py-2 text-background">
+          Sign in with Google
+        </button>
+      </form>
       <StandInUsers next={next} />
     </>
   );

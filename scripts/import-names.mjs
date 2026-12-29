@@ -19,7 +19,13 @@ registerHooks({
     } else {
       return nextResolve(specifier, context);
     }
-    const hasEnding = existsSync(`${fileURLToPath(url)}.ts`);
-    return nextResolve(hasEnding ? `${url.href}.ts` : url.href, context);
+    if (!existsSync(`${fileURLToPath(url)}.ts`)) {
+      return nextResolve(url.href, context);
+    }
+    // Names the format, so that Node need not guess it and warn about that.
+    return {
+      ...nextResolve(`${url.href}.ts`, context),
+      format: "module-typescript",
+    };
   },
 });

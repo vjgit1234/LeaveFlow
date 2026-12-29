@@ -8,7 +8,7 @@ import type { CalendarDate } from "@/domain/leave/calendar-date";
 import { countHalfDaysUsed } from "@/domain/leave/leave-days";
 import { checkRequest } from "@/domain/leave/request-rules";
 import type { PrismaClient } from "@/generated/prisma/client";
-import { logUnexpectedError } from "./log-unexpected-error";
+import { logUnexpectedError } from "@/application/log-unexpected-error";
 import { parseDetails } from "./parse-details";
 import { toOwnRequestView, type RequestResult } from "./views";
 
