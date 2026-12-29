@@ -100,13 +100,30 @@
 
 | Measure | Value |
 |---|---|
-| Acceptance scenarios covered by passing tests / total | ___ / ___ |
+| Acceptance scenarios covered by passing tests / total | 23 / 23 |
 | Critical journeys with Playwright coverage / total | ___ / ___ |
-| Unit tests (count) | |
-| Integration tests (count) | |
-| End-to-end tests (count) | |
+| Unit tests (count) | 158 |
+| Integration tests (count) | 213 |
+| End-to-end tests (count) | 32 |
 | Flaky or unreliable tests observed | |
 | Test limitations accepted (with reference) | |
+
+**Results of the checks without the real Google (T040–T045, T047)**, run by the AI agent on 2026-12-29:
+
+| Check | Result |
+|---|---|
+| `npm run typecheck`, `npm run lint`, `npm run format:check` | Passed |
+| `npm run test:unit` | 158 passed |
+| `npm run test:integration` (in three shards) | 213 passed |
+| `npm run test:e2e` (fake Google, no Google settings in `.env`) | First run: 31 passed, 1 failed. After the test was changed (see below): 32 passed |
+| `npm run db:validate` | Passed |
+| `npm audit` | 0 vulnerabilities |
+| Migration on a copy of the development database | Applied; all 9 stand-in requests unchanged |
+| `npm ci`, `npm run build`, `npm run check:build` in a clean clone without `.env` (commit d7c6695) | Passed; 560 files searched. The check fails as intended when a stand-in name is planted in the build |
+| Secrets and addresses in the changes | No secret; only `example.com` addresses |
+| Walk-through steps 1, 4, 5, 6, 10, 12 and 13 on the production build, with a session made for the test instead of a Google sign-in | As expected. This does not replace the Developer's walk-through (T048) |
+
+The failed test, "forgets the conversation when the page is left" (feature 004), expected the question box to stay open when the browser restores a page. Since T037 such a page is loaded again, so the test now waits for that, reopens the box and still requires an empty conversation.
 
 ## 8. Developer Understanding (§6.4)
 

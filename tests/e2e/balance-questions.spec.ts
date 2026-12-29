@@ -18,6 +18,7 @@ import {
   signInHeading,
   submitButton,
   submitRequest,
+  untilReady,
 } from "./leave-request-helpers";
 
 // Critical journey: Story 1.
@@ -140,6 +141,10 @@ test("forgets the conversation when the page is left", async ({ page }) => {
       new PageTransitionEvent("pageshow", { persisted: true }),
     ),
   );
+  // The page is loaded again, to check the sign-in (005, R6).
+  await expect(box(page)).toHaveCount(0);
+  await untilReady(page);
+  await openBox(page);
   await expect(conversation(page)).toBeEmpty();
   await expect(questionField(page)).toHaveValue("");
 });

@@ -144,17 +144,17 @@ description: "Tasks for sign-in with Google"
 ### Checks without the real Google
 
 - [X] T039 Update the repository state, layout, commands and setup in AGENTS.md, and the outside services in src/data/README.md. State that real employees and real leave data still need separate approval
-- [ ] T040 [P] Run `npm run typecheck`, `npm run lint` and `npm run format:check`, and record the results
-- [ ] T041 [P] Run `npm run test:unit` and `npm run test:integration`, and record the results
-- [ ] T042 [P] Run `npm run db:validate` and `npm audit`. Apply the migration to a copy of a database with stand-in requests, confirm that they are unchanged, and record the results (→ Q11)
-- [ ] T043 Run `npm run test:e2e` with no Google settings, and record the result (→ Stories 1 and 2 critical journeys)
-- [ ] T044 Run `npm run build` and `npm run check:build` in a clean clone with no `.env` file, and record the results (→ FR-006, R10)
-- [ ] T045 Confirm that all 23 acceptance scenarios have a passing test, and that no secret or real address is in the changes
+- [X] T040 [P] Run `npm run typecheck`, `npm run lint` and `npm run format:check`, and record the results
+- [X] T041 [P] Run `npm run test:unit` and `npm run test:integration`, and record the results
+- [X] T042 [P] Run `npm run db:validate` and `npm audit`. Apply the migration to a copy of a database with stand-in requests, confirm that they are unchanged, and record the results (→ Q11)
+- [X] T043 Run `npm run test:e2e` with no Google settings, and record the result (→ Stories 1 and 2 critical journeys)
+- [X] T044 Run `npm run build` and `npm run check:build` in a clean clone with no `.env` file, and record the results (→ FR-006, R10)
+- [X] T045 Confirm that all 23 acceptance scenarios have a passing test, and that no secret or real address is in the changes
 
 ### Checks with the real Google
 
 - [ ] T046 **(human)** Technical administrator: carry out the Google setup in quickstart.md with test accounts only, and put the settings in `.env` without sharing the secret (→ Q2, R10)
-- [ ] T047 Prepare the walk-through in quickstart.md for the Developer by checking the steps that need no Google account against the production build
+- [X] T047 Prepare the walk-through in quickstart.md for the Developer by checking the steps that need no Google account against the production build
 - [ ] T048 **(human)** Developer: carry out the walk-through in quickstart.md, including the Back button, time to sign in and phone width, and give the results to the agent for specs/005-sign-in/pilot-log.md (→ AS-1.1, AS-2.3, AS-2.4, AS-2.8, AS-3.2, SC-003, SC-004, A-3)
 
 ### Delivery
