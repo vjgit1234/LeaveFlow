@@ -153,14 +153,14 @@ description: "Tasks for sign-in with Google"
 
 ### Checks with the real Google
 
-- [ ] T046 **(human)** Technical administrator: carry out the Google setup in quickstart.md with test accounts only, and put the settings in `.env` without sharing the secret (→ Q2, R10)
+- [X] T046 **(human)** Technical administrator: carry out the Google setup in quickstart.md with test accounts only, and put the settings in `.env` without sharing the secret (→ Q2, R10)
 - [X] T047 Prepare the walk-through in quickstart.md for the Developer by checking the steps that need no Google account against the production build
-- [ ] T048 **(human)** Developer: carry out the walk-through in quickstart.md, including the Back button, time to sign in and phone width, and give the results to the agent for specs/005-sign-in/pilot-log.md (→ AS-1.1, AS-2.3, AS-2.4, AS-2.8, AS-3.2, SC-003, SC-004, A-3)
+- [X] T048 **(human)** Developer: carry out the walk-through in quickstart.md, including the Back button, time to sign in and phone width, and give the results to the agent for specs/005-sign-in/pilot-log.md (→ AS-1.1, AS-2.3, AS-2.4, AS-2.8, AS-3.2, SC-003, SC-004, A-3)
 
 ### Delivery
 
 - [X] T049 Draft the pull request text with the scenario-to-test mapping, all recorded results, the changed expectations from T015, and the known limits in research.md
-- [ ] T050 **(human)** Record `Self-review – Developer` (§5.3) in the pull request, including the security points in R1 to R5 and R8
+- [X] T050 **(human)** Record `Self-review – Developer` (§5.3) in the pull request, including the security points in R1 to R5 and R8
 - [ ] T051 Complete the facts in specs/005-sign-in/pilot-log.md; the Developer adds effort, ratings and judgments
 
 > If code or configuration changes after T040 to T044, run them again and record the new results.
