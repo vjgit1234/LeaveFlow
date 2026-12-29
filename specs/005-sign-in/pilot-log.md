@@ -125,6 +125,10 @@
 
 The failed test, "forgets the conversation when the page is left" (feature 004), expected the question box to stay open when the browser restores a page. Since T037 such a page is loaded again, so the test now waits for that, reopens the box and still requires an empty conversation.
 
+**Walk-through with the real Google (T048)**: The Developer carried out all 13 steps of quickstart.md on the production build on 2026-12-29 (commit 0e84f86) and reported "1-13 pass". The exact seconds to sign in and the browser version were not reported.
+
+Deviation from Q2: the account that was not on the list (step 7) was not a test account. It was refused, as expected, and its entry in the local record of sign-ins was deleted afterwards at the Developer's request.
+
 ## 8. Developer Understanding (§6.4)
 
 Before merge, could the Developer explain each of these for every material part of the implementation?
