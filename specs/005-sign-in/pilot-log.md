@@ -49,7 +49,7 @@
 |---|---|---|---|---|
 | Change classification | APR-001 | Yes | None | |
 | Spec approval (PO) | APR-002 | Yes | None | |
-| Plan approval + Constitution Check (TL) | APR-003 | Yes | None | APR-004 (PO) confirms five readings of the specification |
+| Plan approval + Constitution Check (TL) | APR-003 | Yes | None | APR-004 (PO) confirms six readings of the specification |
 | Task acceptance (Developer) | APR-005 | Yes | None | |
 | QA completion | Not yet | | | |
 | Business acceptance (PO) | Not yet | | | |
