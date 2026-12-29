@@ -143,7 +143,7 @@ description: "Tasks for sign-in with Google"
 
 ### Checks without the real Google
 
-- [ ] T039 Update the repository state, layout, commands and setup in AGENTS.md, and the outside services in src/data/README.md. State that real employees and real leave data still need separate approval
+- [X] T039 Update the repository state, layout, commands and setup in AGENTS.md, and the outside services in src/data/README.md. State that real employees and real leave data still need separate approval
 - [ ] T040 [P] Run `npm run typecheck`, `npm run lint` and `npm run format:check`, and record the results
 - [ ] T041 [P] Run `npm run test:unit` and `npm run test:integration`, and record the results
 - [ ] T042 [P] Run `npm run db:validate` and `npm audit`. Apply the migration to a copy of a database with stand-in requests, confirm that they are unchanged, and record the results (→ Q11)

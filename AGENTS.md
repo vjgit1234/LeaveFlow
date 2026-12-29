@@ -66,21 +66,25 @@ One person may hold several roles. The role exercised must be named in every dec
 
 ## Repository state
 
-The application scaffold exists (Class D chore `specs/000-app-scaffold/`). The first feature, submitting a leave request (Class A, `specs/003-submit-leave-request/`), is implemented: people submit, list, change and withdraw their own requests, and the manager views the employees' requests. The second feature, leave balance questions (Class A, `specs/004-leave-balance-questions/`), is implemented: a box on every page answers questions about the person's own balance in natural language. An outside AI service (Claude API) only works out what a question is about; LeaveFlow decides the reply and supplies every number. LeaveFlow uses fictional stand-in users without authentication, so it must not be used with real employees or real leave data until real sign-in exists. Governance is in `.specify/memory/constitution.md`. Constitution-aligned Spec Kit templates are in `.specify/templates/overrides/`; they take precedence over the core templates in `.specify/templates/`.
+The application scaffold exists (Class D chore `specs/000-app-scaffold/`). The first feature, submitting a leave request (Class A, `specs/003-submit-leave-request/`), is implemented: people submit, list, change and withdraw their own requests, and the manager views the employees' requests. The second feature, leave balance questions (Class A, `specs/004-leave-balance-questions/`), is implemented: a box on every page answers questions about the person's own balance in natural language. An outside AI service (Claude API) only works out what a question is about; LeaveFlow decides the reply and supplies every number. The third feature, sign-in with Google (Class A, `specs/005-sign-in/`), is implemented: only people on a list in LeaveFlow may sign in, each as employee or manager, and the technical administrator maintains the list with commands. The fictional stand-in users exist only outside production, for development and tests. LeaveFlow must still not be used with real employees or real leave data: that needs its own approval. Until then, put only Google accounts made for testing on the list. Governance is in `.specify/memory/constitution.md`. Constitution-aligned Spec Kit templates are in `.specify/templates/overrides/`; they take precedence over the core templates in `.specify/templates/`.
 
 ### Layout
 
 - `src/app/` — presentation (Next.js App Router). Must not import `src/data/` directly.
+- `src/proxy.ts` — sends everyone who is not signed in to the sign-in page. Every use case checks again by itself. `src/instrumentation.ts` — deletes old sign-in entries at startup and daily.
 - `src/application/` — use cases and server actions; authorization and input validation.
 - `src/domain/` — business rules; framework-independent.
-- `src/data/` — Prisma client, data access and outside services (the AI service in `question-reader.ts`). `src/generated/` is the generated Prisma client (not committed).
-- `prisma/` — schema and migrations. `tests/unit/`, `tests/integration/`, `tests/e2e/` — tests. They use the fake AI service in `tests/fake-ai-service.mjs`. `tests/evaluation/` — quality check against the real AI service.
+- `src/data/` — Prisma client, data access and outside services (the AI service in `question-reader.ts`, Google in `google.ts`). `src/generated/` is the generated Prisma client (not committed).
+- `prisma/` — schema and migrations. `tests/unit/`, `tests/integration/`, `tests/e2e/` — tests. They use the fake AI service in `tests/fake-ai-service.mjs` and the fake Google in `tests/fake-google.mjs`. `tests/evaluation/` — quality check against the real AI service.
+- `scripts/` — commands of the technical administrator, and the check of the production build.
 
 ### Commands
 
 Setup: `npm ci` (also generates the Prisma client), then `cp .env.example .env` and `npx prisma migrate deploy` (creates the development database, or updates it after new migrations).
 
 Optional: access to the real AI service, through `ANTHROPIC_API_KEY` in `.env` only (never in code, commits or chat). Without a key, the Anthropic SDK uses other access on the computer if there is any: `ANTHROPIC_AUTH_TOKEN`, or a sign-in made with `ant auth login`. Questions are then still sent out and charged to that account. Without any access, balance questions get a "system problem" reply and everything else works. Tests, the build and CI need no key.
+
+Optional: sign-in with Google, through `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` and `LEAVEFLOW_URL` in `.env` only. `specs/005-sign-in/quickstart.md` explains the setup. Without them, the development server still offers the stand-in users; a production build lets nobody sign in. Tests, the build and CI need no Google settings.
 
 | Purpose | Command |
 |---|---|
@@ -93,6 +97,9 @@ Optional: access to the real AI service, through `ANTHROPIC_API_KEY` in `.env` o
 | End-to-end tests (Playwright; own temporary database; stop the dev server first) | `npm run test:e2e` |
 | Quality check of balance questions (real AI service, small cost; never in CI) | `npm run eval:questions` |
 | Production build | `npm run build` |
+| Confirm that the build has no stand-in users (after the build) | `npm run check:build` |
+| Show or maintain the list of people | `npm run people -- list` (or `add`, `change`, `remove`; without a command it shows the options) |
+| Show the record of sign-ins (last 90 days) | `npm run sign-ins` |
 | Validate Prisma schema | `npm run db:validate` |
 
 Run `npm run eval:questions` by hand whenever the AI model, the instruction or the answer format in `src/data/question-reader.ts` changes, and only when the user agrees to the cost. Record the result in the pilot log.
@@ -101,7 +108,7 @@ Run `npm run eval:questions` by hand whenever the AI model, the instruction or t
 
 `.github/workflows/ci.yml` runs on pull requests to `main` and on pushes to `main`. It has two jobs, intended as the required status checks for `main` (§12.4):
 
-- `checks`: type check, lint, format check, Prisma validation, unit tests, integration tests, build.
+- `checks`: type check, lint, format check, Prisma validation, unit tests, integration tests, build, check of the build.
 - `e2e`: Playwright with bundled Chromium.
 
 Renaming a job requires updating the branch protection settings. Keep third-party actions pinned to a full commit SHA.
