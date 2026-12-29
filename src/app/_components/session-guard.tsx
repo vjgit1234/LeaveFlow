@@ -4,6 +4,11 @@ import { useEffect } from "react";
 
 const CHANNEL = "leaveflow-sign-in";
 
+/** What windows tell each other: who is signed in in this browser now. */
+interface Announcement {
+  personId: string | null;
+}
+
 /** True once this window has shown something to a signed-in person. */
 let hasShownPerson = false;
 
@@ -13,10 +18,10 @@ function openChannel(): BroadcastChannel | null {
 
 /**
  * On every page of a signed-in person. Loads the page again, so that the
- * server checks the sign-in, when nobody is signed in any more in this
- * browser, and when the browser brings back a page that was left (R6).
+ * server checks the sign-in, when nobody or someone else is signed in now in
+ * this browser, and when the browser brings back a page that was left (R6).
  */
-export function SessionGuard() {
+export function SessionGuard({ personId }: { personId: string }) {
   useEffect(() => {
     hasShownPerson = true;
     const reload = () => window.location.reload();
@@ -26,13 +31,22 @@ export function SessionGuard() {
       }
     };
     const channel = openChannel();
-    channel?.addEventListener("message", reload);
+    channel?.addEventListener(
+      "message",
+      ({ data }: MessageEvent<Announcement>) => {
+        if (data.personId !== personId) {
+          reload();
+        }
+      },
+    );
+    // This person may have replaced someone whom other windows still show.
+    channel?.postMessage({ personId } satisfies Announcement);
     window.addEventListener("pageshow", reloadIfRestored);
     return () => {
       channel?.close();
       window.removeEventListener("pageshow", reloadIfRestored);
     };
-  }, []);
+  }, [personId]);
   return null;
 }
 
@@ -49,7 +63,7 @@ export function NobodySignedIn() {
       return;
     }
     const channel = openChannel();
-    channel?.postMessage("nobody signed in");
+    channel?.postMessage({ personId: null } satisfies Announcement);
     channel?.close();
   }, []);
   return null;

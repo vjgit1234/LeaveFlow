@@ -1,4 +1,13 @@
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
+import {
+  afterAll,
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
 import { answerQuestion } from "@/application/balance-questions/answer-question";
 import { submitRequest } from "@/application/leave-requests/submit-request";
 import { isFromAnotherSite } from "@/application/sign-in/requests";
@@ -20,6 +29,9 @@ describe("signing out", () => {
   });
   afterAll(async () => {
     await db?.cleanup();
+  });
+  afterEach(() => {
+    vi.unstubAllEnvs();
   });
   beforeEach(async () => {
     await db.prisma.signInEvent.deleteMany();
@@ -99,5 +111,26 @@ describe("signing out", () => {
     [{ origin: "null" }],
   ])("R5: refuses a request from another website: %j", async (headers) => {
     expect((await signOutAddress(request(headers))).status).toBe(403);
+  });
+
+  // A reverse proxy can replace the Host header with its own.
+  const LEAVEFLOW = "https://leaveflow.example.com";
+
+  it.each([
+    [{ "sec-fetch-site": "same-origin", origin: LEAVEFLOW }],
+    [{ origin: LEAVEFLOW }],
+  ])("R5: accepts LeaveFlow itself behind a proxy: %j", (headers) => {
+    vi.stubEnv("LEAVEFLOW_URL", LEAVEFLOW);
+    expect(isFromAnotherSite(request(headers))).toBe(false);
+  });
+
+  it.each([
+    [{ "sec-fetch-site": "cross-site", origin: LEAVEFLOW }],
+    [{ origin: "https://example.com" }],
+    [{ origin: "http://localhost:3000" }],
+    [{ origin: "null" }],
+  ])("R5: refuses another website behind a proxy: %j", (headers) => {
+    vi.stubEnv("LEAVEFLOW_URL", LEAVEFLOW);
+    expect(isFromAnotherSite(request(headers))).toBe(true);
   });
 });

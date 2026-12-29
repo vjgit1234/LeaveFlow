@@ -76,6 +76,7 @@
 | RW-001 | 2026-12-29 | Implement | Session functions moved to their own file, because the check of the production build could not load Next.js-only imports | AI code error | Unknown | `0113bc5` |
 | RW-002 | 2026-12-29 | Implement | The new Back button test did not wait for the page to change, and failed. The test was corrected; the application was right | AI code error | Unknown | `e779fca` |
 | RW-003 | 2026-12-29 | Validation | A test of feature 004 expected the question box to stay open on a restored page, which T037 now loads again. The expectation was changed | Task gap | Unknown | `0e84f86` |
+| RW-004 | 2026-12-29 | Code review | Fixed DEF-001 to DEF-003, with tests for each | Review finding | Unknown | Not committed yet |
 
 ## 5. Defects
 
@@ -83,7 +84,9 @@
 
 | ID | Found in | Severity | AI-introduced? (Yes / No / Unknown) | Root cause | Fixed in (commit) |
 |---|---|---|---|---|---|
-| None recorded so far | | | | | |
+| DEF-001 | Code review (advisory AI review, 2026-12-29; not human review) | Important (rated by the AI review) | Yes | Windows were only told when nobody was signed in. After another person signed in from a sign-in page that was already open, an older window kept showing the previous person's name, leave data and conversation (FR-007) | Not committed yet |
+| DEF-002 | Code review (advisory AI review, 2026-12-29; not human review) | Important (rated by the AI review) | Yes | Signing in and out compared the browser's `Origin` with the `Host` header. Behind a reverse proxy that replaces `Host`, both would be refused (R5) | Not committed yet |
+| DEF-003 | Code review (advisory AI review, 2026-12-29; not human review) | Minor (rated by the AI review) | Yes | A new sign-in replaced the cookie, but the earlier sign-in stayed valid on the server until its 12 hours were over | Not committed yet |
 
 ## 6. AI-Generated Code (§6.4)
 
@@ -105,8 +108,8 @@
 | Acceptance scenarios covered by passing tests / total | 23 / 23 |
 | Critical journeys with Playwright coverage / total | 2 / 2 |
 | Unit tests (count) | 158 |
-| Integration tests (count) | 213 |
-| End-to-end tests (count) | 32 |
+| Integration tests (count) | 220 |
+| End-to-end tests (count) | 33 |
 | Flaky or unreliable tests observed | |
 | Test limitations accepted (with reference) | |
 
@@ -132,6 +135,22 @@ The failed test, "forgets the conversation when the page is left" (feature 004),
 Deviation from Q2: the account that was not on the list (step 7) was not a test account. It was refused, as expected, and its entry in the local record of sign-ins was deleted afterwards at the Developer's request.
 
 **CI** (PR #10, commits ef51709 and 39cda5c): `checks` and `e2e` passed on 2026-12-29.
+
+**Checks after the fixes for DEF-001 to DEF-003**, run by the AI agent on 2026-12-29, before the commit:
+
+| Check | Result |
+|---|---|
+| `npm run typecheck`, `npm run lint`, `npm run format:check` | Passed |
+| `npm run test:unit` | 158 passed |
+| `npm run test:integration` | 220 passed |
+| `npm run test:e2e` (fake Google) | 33 passed |
+| `npm run db:validate` | Passed |
+| `npm audit` | 0 vulnerabilities |
+| `npm run build`, `npm run check:build` in a separate copy without `.env` | Passed; 560 files searched |
+
+The new tests for the three defects failed before the fixes. The walk-through with the real Google (T048) was done before these fixes and has not been repeated. DEF-002 was tested with made-up request headers, not with a real reverse proxy.
+
+The fix for DEF-001 adds to measure 4 of R6: signed-in windows now also tell each other who is signed in. `research.md` was not changed. The fix for DEF-003 adds no entry to the record of sign-ins, because FR-013 does not name such an event.
 
 ## 8. Developer Understanding (§6.4)
 

@@ -1,7 +1,7 @@
 import { createHash, randomBytes } from "node:crypto";
 import type { Person } from "@/application/people/person";
 import { findListedPerson } from "@/data/people";
-import { createSession, findSession } from "@/data/sessions";
+import { createSession, deleteSession, findSession } from "@/data/sessions";
 import { hasEnded, SIGN_IN_MS, signInEnd } from "@/domain/sign-in/rules";
 import type { Prisma } from "@/generated/prisma/client";
 
@@ -17,12 +17,19 @@ export function usesHttps(): boolean {
   return process.env.LEAVEFLOW_URL?.startsWith("https://") ?? false;
 }
 
-/** Starts a sign-in and returns the code for the cookie. */
+/**
+ * Starts a sign-in and returns the code for the cookie. Ends the sign-in that
+ * this browser had until now, because its cookie is about to be replaced.
+ */
 export async function startSession(
   db: Prisma.TransactionClient,
   person: { id: string; email: string | null },
   now: Date,
+  replacedToken?: string,
 ): Promise<string> {
+  if (replacedToken) {
+    await deleteSession(db, hashToken(replacedToken));
+  }
   const token = randomBytes(32).toString("base64url");
   await createSession(db, {
     tokenHash: hashToken(token),

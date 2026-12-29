@@ -8,7 +8,7 @@ import {
   it,
   vi,
 } from "vitest";
-import { findPersonByToken } from "@/application/sign-in/session";
+import { findPersonByToken, startSession } from "@/application/sign-in/session";
 import { finishSignIn } from "@/application/sign-in/finish-sign-in";
 import { startedCookie } from "@/application/sign-in/start-sign-in";
 import {
@@ -92,6 +92,38 @@ describe("signing in with Google", () => {
         expiresAt: new Date("2027-03-02T00:00:00.000Z"),
       }),
     ]);
+  });
+
+  it("FR-008: ends the sign-in that a new one replaces, and no other", async () => {
+    const erin = await addToList(db.prisma, "erin@example.com", "Erin");
+    const finn = await addToList(db.prisma, "finn@example.com", "Finn");
+    const replaced = await startSession(db.prisma, erin, NOW);
+    const elsewhere = await startSession(db.prisma, erin, NOW);
+    const find = (token: string) =>
+      findPersonByToken({ db: db.prisma, token, now: NOW });
+    const finish = async (account: string) => {
+      const { url, started } = await start(service.google);
+      return finishSignIn({
+        prisma: db.prisma,
+        google: service.google,
+        started,
+        parameters: await chooseAtGoogle(url, { account }),
+        replacedToken: replaced,
+        now: NOW,
+      });
+    };
+
+    // A refused sign-in replaces nothing.
+    expect(await finish("stranger@example.com")).toMatchObject({ ok: false });
+    expect(await find(replaced)).toMatchObject({ id: erin.id });
+
+    const result = await finish("finn@example.com");
+    if (!result.ok) {
+      throw new Error(result.problem);
+    }
+    expect(await find(replaced)).toBeNull();
+    expect(await find(elsewhere)).toMatchObject({ id: erin.id });
+    expect(await find(result.token)).toMatchObject({ id: finn.id });
   });
 
   it("FR-002: ignores capital letters in the address", async () => {

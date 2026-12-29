@@ -23,6 +23,7 @@ export async function finishSignIn({
   google,
   started: startedText,
   parameters,
+  replacedToken,
   now,
 }: {
   prisma: PrismaClient;
@@ -31,6 +32,8 @@ export async function finishSignIn({
   started: string | undefined;
   /** What Google sent through the browser, unchecked. */
   parameters: URLSearchParams;
+  /** The code of the sign-in that this browser has until now, if any. */
+  replacedToken?: string;
   now: Date;
 }): Promise<FinishResult> {
   // 1. This browser started a sign-in, and the reply belongs to it.
@@ -93,7 +96,7 @@ export async function finishSignIn({
         });
         return refuse("no-access");
       }
-      const token = await startSession(tx, person, now);
+      const token = await startSession(tx, person, now, replacedToken);
       await recordEvent(tx, { kind: "SIGNED_IN", email, at: now });
       return { ok: true, token, next };
     });

@@ -11,7 +11,7 @@ async function HeaderContent() {
   }
   return (
     <header className="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-300 px-4 py-3 dark:border-zinc-700">
-      <SessionGuard />
+      <SessionGuard personId={person.id} />
       <nav aria-label="Main">
         <ul className="flex flex-wrap gap-x-4 gap-y-2">
           <li>

@@ -167,6 +167,38 @@ test("AS-3.4: an old window does nothing for the next person", async ({
   await expect(page.getByText("You have no leave requests.")).toBeVisible();
 });
 
+test("FR-007, FR-008: signing in reaches the windows of the person before", async ({
+  page,
+}, { retry }) => {
+  const first = emailFor("sven", retry);
+  const second = emailFor("tara", retry);
+  addPerson(first, "Sven Fictional", "employee");
+  addPerson(second, "Tara Fictional", "employee");
+  // Both windows show the sign-in page before anyone signs in.
+  await page.goto("/requests");
+  const other = await page.context().newPage();
+  await other.goto("/requests");
+  await signInAs(page, first, "Sven Fictional");
+  await expect(page.getByText("Requests of Sven Fictional")).toBeVisible();
+  await openBox(page);
+  await askAndExpect(page, QUESTION, "You have 15 Annual days left.");
+
+  await signInAs(other, second, "Tara Fictional");
+  await expect(page.getByText("Signed in as Tara Fictional")).toBeVisible();
+  await expect(page.getByText("Requests of Tara Fictional")).toBeVisible();
+  expect(await page.content()).not.toContain("Sven Fictional");
+  await openBox(page);
+  await expect(box(page)).not.toContainText("Annual days left.");
+
+  // The sign-in that was replaced has ended on the server as well.
+  const database = new DatabaseSync(databaseUrl().replace("file:", ""));
+  const sessionsOf = (email: string) =>
+    database.prepare('SELECT * FROM "Session" WHERE "email" = ?').all(email);
+  expect(sessionsOf(first)).toHaveLength(0);
+  expect(sessionsOf(second)).toHaveLength(1);
+  database.close();
+});
+
 test("AS-3.5: does nothing after the sign-in has ended by itself", async ({
   page,
 }, { retry }) => {

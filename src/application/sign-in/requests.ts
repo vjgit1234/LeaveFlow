@@ -16,10 +16,14 @@ export function isFromAnotherSite(request: Request): boolean {
     return true;
   }
   const origin = request.headers.get("origin");
-  return (
-    origin !== null &&
-    URL.parse(origin)?.host !== request.headers.get("host")?.toLowerCase()
-  );
+  if (site === "same-origin" || origin === null) {
+    return false;
+  }
+  // The setting comes first: a reverse proxy can replace the Host header.
+  const ownHost =
+    URL.parse(process.env.LEAVEFLOW_URL ?? "")?.host ??
+    request.headers.get("host")?.toLowerCase();
+  return !ownHost || URL.parse(origin)?.host !== ownHost;
 }
 
 /** Returns Google's address, or null if signing in is not possible now. */
@@ -48,6 +52,7 @@ export async function finishGoogleSignIn(
     google: getGoogleSignIn(),
     started,
     parameters,
+    replacedToken: cookieStore.get(SESSION_COOKIE)?.value,
     now: new Date(),
   });
   if (result.ok) {
@@ -62,12 +67,14 @@ export async function signInAsStandInUser(id: unknown): Promise<boolean> {
   if (!user) {
     return false;
   }
+  const cookieStore = await cookies();
   const token = await startSession(
     getPrisma(),
     { id: user.id, email: null },
     new Date(),
+    cookieStore.get(SESSION_COOKIE)?.value,
   );
-  (await cookies()).set(sessionCookie(token));
+  cookieStore.set(sessionCookie(token));
   return true;
 }
 
