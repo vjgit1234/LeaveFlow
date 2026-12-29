@@ -78,3 +78,21 @@
 | Self-approval | Yes |
 | Supersedes | — |
 | Conditions / comments | None |
+
+
+### APR-005 — Task acceptance
+
+| Field | Value |
+|---|---|
+| Artifact path | `specs/005-sign-in/tasks.md` |
+| Artifact revision (Git SHA) | e799213b2e7493dbcd7d08906e10cc7da18754f4 |
+| Role exercised | Developer |
+| Scope | Tasks T001 to T051 |
+| `/speckit-analyze` findings reviewed | Yes: five findings (E1, F1, E2, E3, F2), none critical; all corrected in this revision |
+| Decision | Approved |
+| Date (YYYY-MM-DD) | 2026-12-29 |
+| Recorded by | Vijay Guddati |
+| Self-approval | Yes |
+| Supersedes | — |
+| Conditions / comments | None |
+
