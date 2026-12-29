@@ -57,7 +57,7 @@ test("signs in with Google and shows only the person's own leave", async ({
 
   // AS-1.3; A-4: without a page to return to, the home page opens.
   await signOut(page);
-  await expect(page).toHaveURL("/sign-in");
+  await expect(page).toHaveURL("/sign-in?signed-out=yes");
   await signInAs(page, finn, "Finn Imaginary");
   await expect(page).toHaveURL("/");
   await page.getByRole("link", { name: "My requests", exact: true }).click();

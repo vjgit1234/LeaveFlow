@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { getCurrentPerson } from "@/application/sign-in/current-person";
 import { NewRequestLink } from "./new-request-link";
+import { SessionGuard } from "./session-guard";
 
 async function HeaderContent() {
   const person = await getCurrentPerson();
@@ -10,6 +11,7 @@ async function HeaderContent() {
   }
   return (
     <header className="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-300 px-4 py-3 dark:border-zinc-700">
+      <SessionGuard />
       <nav aria-label="Main">
         <ul className="flex flex-wrap gap-x-4 gap-y-2">
           <li>

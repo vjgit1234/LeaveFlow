@@ -127,13 +127,13 @@ description: "Tasks for sign-in with Google"
 
 ### Tests for User Story 3 *(mandatory)*
 
-- [ ] T035 [P] [US3] Integration tests in tests/integration/sign-out.test.ts: the session no longer works, also with a copied cookie; signing out twice; request from another website refused; a form or question of the first person is refused after another person signed in (→ AS-3.1, AS-3.3, AS-3.4, FR-008, R5)
-- [ ] T036 [US3] Playwright tests in tests/e2e/sign-out.spec.ts: sign out, then Back several times, with no requests and no conversation; the page-restore event, triggered artificially; a second window goes to the sign-in page, and its actions are refused if it could not be told; another person signs in while an old window with a filled-in form is still open; session ended in the database, then submitting; advice about Google after signing out (→ AS-3.1, AS-3.2, AS-3.3, AS-3.4, AS-3.5, SC-004, reading 3)
+- [X] T035 [P] [US3] Integration tests in tests/integration/sign-out.test.ts: the session no longer works, also with a copied cookie; signing out twice; request from another website refused; a form or question of the first person is refused after another person signed in (→ AS-3.1, AS-3.3, AS-3.4, FR-008, R5)
+- [X] T036 [US3] Playwright tests in tests/e2e/sign-out.spec.ts: sign out, then Back several times, with no requests and no conversation; the page-restore event, triggered artificially; a second window goes to the sign-in page, and its actions are refused if it could not be told; another person signs in while an old window with a filled-in form is still open; session ended in the database, then submitting; advice about Google after signing out (→ AS-3.1, AS-3.2, AS-3.3, AS-3.4, AS-3.5, SC-004, reading 3)
 
 ### Implementation for User Story 3
 
-- [ ] T037 [US3] Read the Next.js guide on preserving UI state in node_modules/next/dist/docs/, then implement src/app/_components/session-guard.tsx: reload a restored page, and go to the sign-in page when told by another window. The sign-in page sends that message (→ AS-3.2, AS-3.3, SC-004, R6)
-- [ ] T038 [US3] Send `Clear-Site-Data: "cache"` with the sign-out reply in src/app/sign-out/route.ts, and show the advice about Google in src/app/sign-in/page.tsx after signing out (→ AS-3.2, R6, reading 3)
+- [X] T037 [US3] Read the Next.js guide on preserving UI state in node_modules/next/dist/docs/, then implement src/app/_components/session-guard.tsx: reload a restored page, and go to the sign-in page when told by another window. The sign-in page sends that message (→ AS-3.2, AS-3.3, SC-004, R6)
+- [X] T038 [US3] Send `Clear-Site-Data: "cache"` with the sign-out reply in src/app/sign-out/route.ts, and show the advice about Google in src/app/sign-in/page.tsx after signing out (→ AS-3.2, R6, reading 3)
 
 **Checkpoint**: All stories work
 

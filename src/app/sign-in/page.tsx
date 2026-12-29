@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
+import { NobodySignedIn } from "@/app/_components/session-guard";
 import { getCurrentPerson } from "@/application/sign-in/current-person";
 import type { SignInProblem } from "@/application/sign-in/finish-sign-in";
 import { listStandInUsers } from "@/application/sign-in/stand-in-sign-in";
@@ -55,7 +56,7 @@ async function StandInUsers({ next }: { next: string }) {
 async function SignIn({
   searchParams,
 }: Pick<PageProps<"/sign-in">, "searchParams">) {
-  const { next: wanted, problem } = await searchParams;
+  const { next: wanted, problem, "signed-out": signedOut } = await searchParams;
   if (await getCurrentPerson()) {
     redirect("/");
   }
@@ -63,6 +64,13 @@ async function SignIn({
   const message = messageFor(problem);
   return (
     <>
+      <NobodySignedIn />
+      {signedOut === "yes" && (
+        <p role="status">
+          You are signed out of LeaveFlow, but not of Google. On a shared
+          computer, sign out of your Google account as well.
+        </p>
+      )}
       {message && (
         <p
           role="alert"
