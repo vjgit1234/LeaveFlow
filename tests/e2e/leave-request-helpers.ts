@@ -52,23 +52,50 @@ export function fridayWithoutHolidays(number: number): string {
   throw new Error("Unreachable");
 }
 
-/** Chooses a person in the menu, without switching to them yet. */
-export async function chooseInMenu(page: Page, userId: string) {
-  await page.getByLabel("Switch to").selectOption(userId);
+const STAND_IN_USERS: Record<string, string> = {
+  "employee-1": "Avery Example",
+  "employee-2": "Blake Sample",
+  "employee-3": "Casey Placeholder",
+  "manager-1": "Morgan Specimen",
+};
+
+export const signInHeading = (page: Page) =>
+  page.getByRole("heading", { name: "Sign in to LeaveFlow" });
+
+export const signOutButton = (page: Page) =>
+  page.getByRole("button", { name: "Sign out" });
+
+/** Signs out, if someone is signed in, and waits for the sign-in page. */
+export async function signOut(page: Page) {
+  await expect(signInHeading(page).or(signOutButton(page))).toBeVisible();
+  if (await signOutButton(page).isVisible()) {
+    await signOutButton(page).click();
+  }
+  await expect(signInHeading(page)).toBeVisible();
 }
 
+/** Waits until a newly loaded page reacts to typing and clicking. */
+export async function untilReady(page: Page) {
+  await expect(page.getByText("Loading…")).toHaveCount(0);
+  await page.waitForFunction(() =>
+    [...document.querySelectorAll("button, input, select")].every((element) =>
+      Object.keys(element).some((key) => key.startsWith("__react")),
+    ),
+  );
+}
+
+/** Signs in as a stand-in user, and opens the same page as before. */
 export async function actAs(page: Page, userId: string) {
-  await chooseInMenu(page, userId);
-  await page.getByRole("button", { name: "Switch" }).click();
-  // The server confirms the switch by storing the cookie.
-  await expect
-    .poll(
-      async () =>
-        (await page.context().cookies()).find(
-          (cookie) => cookie.name === "leaveflow_stand_in_user",
-        )?.value,
-    )
-    .toBe(userId);
+  await expect(signInHeading(page).or(signOutButton(page))).toBeVisible();
+  if (await signOutButton(page).isVisible()) {
+    const { pathname } = new URL(page.url());
+    await signOut(page);
+    await page.goto(`/sign-in?${new URLSearchParams({ next: pathname })}`);
+  }
+  const name = STAND_IN_USERS[userId];
+  await page.getByRole("button", { name }).click();
+  await expect(page.getByText(`Signed in as ${name}`)).toBeVisible();
+  await untilReady(page);
 }
 
 export async function enterDates(page: Page, start: string, end: string) {

@@ -1,12 +1,14 @@
 // Starts the application for end-to-end tests with a temporary SQLite
 // database, so that tests never touch the development database, and with a
-// fake AI service, so that they never contact the real one.
+// fake AI service and a fake Google, so that they never contact the real ones.
 // Usage: node tests/e2e/start-server.mjs <port>
 import { execFileSync, spawn } from "node:child_process";
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { startFakeAiService } from "../fake-ai-service.mjs";
+import { startFakeGoogle } from "../fake-google.mjs";
+import { E2E_INFO_FILE } from "./info-file.mjs";
 
 const port = process.argv[2];
 if (!port) {
@@ -14,7 +16,10 @@ if (!port) {
 }
 
 const dir = mkdtempSync(path.join(tmpdir(), "leaveflow-e2e-"));
-process.on("exit", () => rmSync(dir, { recursive: true, force: true }));
+process.on("exit", () => {
+  rmSync(dir, { recursive: true, force: true });
+  rmSync(E2E_INFO_FILE, { force: true });
+});
 
 const reading = (changes) => ({
   reading: {
@@ -56,12 +61,21 @@ const aiService = await startFakeAiService(
     },
 );
 
+const google = await startFakeGoogle();
+const databaseUrl = `file:${path.join(dir, "e2e.db")}`;
+// Lets tests change the list of people and end sign-ins.
+writeFileSync(E2E_INFO_FILE, JSON.stringify({ databaseUrl }));
+
 const env = {
   ...process.env,
   // These take precedence over a local .env file.
   ANTHROPIC_BASE_URL: aiService.url,
   ANTHROPIC_API_KEY: "fake-key-for-tests",
-  DATABASE_URL: `file:${path.join(dir, "e2e.db")}`,
+  DATABASE_URL: databaseUrl,
+  GOOGLE_ISSUER: google.url,
+  GOOGLE_CLIENT_ID: "fake-client",
+  GOOGLE_CLIENT_SECRET: "fake-secret-for-tests",
+  LEAVEFLOW_URL: `http://localhost:${port}`,
 };
 
 execFileSync("npx", ["prisma", "migrate", "deploy"], { env, stdio: "inherit" });

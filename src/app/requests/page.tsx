@@ -1,25 +1,25 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { Suspense } from "react";
-import { ChooseUserPrompt } from "@/app/_components/choose-user-prompt";
 import {
   formatPeriod,
   LEAVE_TYPE_LABELS,
 } from "@/app/_components/leave-format";
+import { requirePerson } from "@/app/_components/require-person";
 import { getMyRequests } from "@/application/leave-requests/queries";
-import { getCurrentStandInUser } from "@/application/stand-in-users";
 import { RequestDetails } from "./_components/request-details";
 import { WithdrawControl } from "./_components/withdraw-control";
 
 export const metadata: Metadata = { title: "My requests – LeaveFlow" };
 
 async function MyRequests() {
-  const user = await getCurrentStandInUser();
+  const user = await requirePerson("/requests");
   const result = await getMyRequests();
-  if (!user || !result.ok) {
-    return <ChooseUserPrompt>Then you can see your requests.</ChooseUserPrompt>;
+  if (!result.ok) {
+    // The sign-in ended just now.
+    redirect("/sign-in?next=/requests");
   }
-  // Name the person here, because the menu can differ from the list's owner.
   const owner = (
     <p className="mb-6">
       Requests of <strong>{user.name}</strong>

@@ -1,26 +1,21 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { ChooseUserPrompt } from "@/app/_components/choose-user-prompt";
 import {
   formatDays,
   formatPeriod,
   LEAVE_TYPE_LABELS,
   STATUS_LABELS,
 } from "@/app/_components/leave-format";
+import { requirePerson } from "@/app/_components/require-person";
 import { getTeamRequests } from "@/application/leave-requests/queries";
 
 export const metadata: Metadata = { title: "Employees' requests – LeaveFlow" };
 
 async function TeamRequests() {
+  await requirePerson("/team-requests");
   const result = await getTeamRequests();
   if (!result.ok) {
-    return result.problem === "NO_USER" ? (
-      <ChooseUserPrompt>
-        Only the manager can see the employees&apos; requests.
-      </ChooseUserPrompt>
-    ) : (
-      <p>Only the manager can see the employees&apos; requests.</p>
-    );
+    return <p>Only the manager can see the employees&apos; requests.</p>;
   }
   if (result.requests.length === 0) {
     return <p>The employees have no leave requests.</p>;

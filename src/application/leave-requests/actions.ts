@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { getCurrentStandInUser } from "@/application/stand-in-users";
+import { getCurrentPerson } from "@/application/sign-in/current-person";
 import { getPrisma } from "@/data/prisma";
 import { todayInUsEastern } from "@/domain/leave/calendar-date";
 import { changeRequest } from "./change-request";
@@ -24,7 +24,7 @@ export async function submitRequestAction(
   return refreshPagesAfter(
     await submitRequest({
       prisma: getPrisma(),
-      user: await getCurrentStandInUser(),
+      user: await getCurrentPerson(),
       form,
       today: todayInUsEastern(new Date()),
     }),
@@ -37,7 +37,7 @@ export async function changeRequestAction(
   return refreshPagesAfter(
     await changeRequest({
       prisma: getPrisma(),
-      user: await getCurrentStandInUser(),
+      user: await getCurrentPerson(),
       form,
       today: todayInUsEastern(new Date()),
     }),
@@ -50,7 +50,7 @@ export async function withdrawRequestAction(
   return refreshPagesAfter(
     await withdrawRequest({
       prisma: getPrisma(),
-      user: await getCurrentStandInUser(),
+      user: await getCurrentPerson(),
       form,
     }),
   );

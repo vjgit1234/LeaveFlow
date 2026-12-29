@@ -44,7 +44,7 @@ export interface TeamRequestView extends LeavePeriod {
 export type RequestProblem =
   | DetailProblem
   | RuleProblem
-  | { kind: "NO_USER" }
+  | { kind: "NOT_SIGNED_IN" }
   | { kind: "USER_SWITCHED" }
   | { kind: "NOT_SAVED" }
   /** Also used for another person's request, to not reveal that it exists. */

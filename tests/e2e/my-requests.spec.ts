@@ -5,6 +5,7 @@ import {
   fridayWithoutHolidays,
   ownRequest,
   shownDate,
+  signInHeading,
   submitRequest,
 } from "./leave-request-helpers";
 
@@ -14,7 +15,7 @@ test("shows an empty list, then a submitted request", async ({
   // People for whom no test that runs before this one records requests.
   const user = ["manager-1", "employee-3", "employee-2"][testInfo.retry];
   await page.goto("/requests");
-  await expect(page.getByText("Then you can see your requests.")).toBeVisible();
+  await expect(signInHeading(page)).toBeVisible();
 
   // AS-3.3
   await actAs(page, user);

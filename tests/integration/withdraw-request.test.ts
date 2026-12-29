@@ -60,7 +60,7 @@ describe("withdrawing a leave request", () => {
     ["AS-4.5: another employee", "employee-2", "employee-2", "NOT_FOUND"],
     ["AS-5.3: the manager", "manager-1", "manager-1", "NOT_FOUND"],
     ["a switched user", "employee-1", "employee-2", "USER_SWITCHED"],
-    ["no user", "employee-99", "employee-1", "NO_USER"],
+    ["no user", "employee-99", "employee-1", "NOT_SIGNED_IN"],
   ])("refuses %s", async (_name, userId, formUserId, kind) => {
     const request = await recordAs(db.prisma, "employee-1");
     const before = await records();

@@ -101,7 +101,10 @@ function Conversation({ user }: { user: BoxUser }) {
     setIsWaiting(false);
     if (reply.kind === "EMPTY" || reply.kind === "TOO_LONG") {
       setRefusal(reply);
-    } else if (reply.kind === "USER_SWITCHED" || reply.kind === "NO_USER") {
+    } else if (
+      reply.kind === "USER_SWITCHED" ||
+      reply.kind === "NOT_SIGNED_IN"
+    ) {
       setExchanges([]);
       setQuestion("");
       setEnd(reply);
@@ -186,14 +189,7 @@ function Conversation({ user }: { user: BoxUser }) {
  * The box on every page. It stays in place when following links, so the
  * conversation continues there (FR-012).
  */
-export function BalanceQuestionBox({
-  user,
-  choosePrompt,
-}: {
-  user: BoxUser | null;
-  /** Shown instead of a conversation when no person is chosen. */
-  choosePrompt: React.ReactNode;
-}) {
+export function BalanceQuestionBox({ user }: { user: BoxUser }) {
   const id = useId();
   const [isOpen, setIsOpen] = useState(false);
   const [conversationNumber, setConversationNumber] = useState(0);
@@ -225,11 +221,7 @@ export function BalanceQuestionBox({
         hidden={!isOpen}
         className={`max-h-[70dvh] w-full flex-col gap-3 overflow-y-auto rounded border border-zinc-400 bg-background p-4 shadow-lg ${isOpen ? "flex" : "hidden"}`}
       >
-        {user ? (
-          <Conversation key={`${user.id} ${conversationNumber}`} user={user} />
-        ) : (
-          choosePrompt
-        )}
+        <Conversation key={`${user.id} ${conversationNumber}`} user={user} />
       </section>
       <button
         type="button"

@@ -80,6 +80,6 @@ describe("listing employees' requests", () => {
       ok: false,
       problem: "NOT_MANAGER",
     });
-    expect(await listAs()).toEqual({ ok: false, problem: "NO_USER" });
+    expect(await listAs()).toEqual({ ok: false, problem: "NOT_SIGNED_IN" });
   });
 });

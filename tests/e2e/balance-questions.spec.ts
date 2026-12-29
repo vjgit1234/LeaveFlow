@@ -15,6 +15,7 @@ import {
   actAs,
   confirmation,
   enterDates,
+  signInHeading,
   submitButton,
   submitRequest,
 } from "./leave-request-helpers";
@@ -54,6 +55,7 @@ test("states the balance as requests come and go", async ({ page }) => {
 
   // AS-1.7
   await actAs(page, "employee-2");
+  await openBox(page);
   await expect(box(page)).toContainText("Balance of Blake Sample");
   await askAndExpect(page, ANNUAL, "You have 15 Annual days left.");
 
@@ -143,6 +145,9 @@ test("forgets the conversation when the page is left", async ({ page }) => {
 });
 
 test("never shows an answer to another person", async ({ page }) => {
+  await page.addInitScript(() => {
+    Reflect.deleteProperty(window, "BroadcastChannel");
+  });
   await page.goto("/");
   await actAs(page, "employee-1");
   await openBox(page);
@@ -150,6 +155,7 @@ test("never shows an answer to another person", async ({ page }) => {
 
   // AS-1.11
   await actAs(page, "employee-2");
+  await openBox(page);
   await expect(box(page)).toContainText("Balance of Blake Sample");
   await expect(conversation(page)).toBeEmpty();
 
@@ -159,19 +165,20 @@ test("never shows an answer to another person", async ({ page }) => {
     box(page).getByRole("button", { name: "Answering…" }),
   ).toBeDisabled();
   await actAs(page, "employee-3");
+  await openBox(page);
   await expect(box(page)).toContainText("Balance of Casey Placeholder");
   // Longer than the answer takes.
   await page.waitForTimeout(3_000);
   await expect(conversation(page)).toBeEmpty();
   await askAndExpect(page, ANNUAL, "You have 15 Annual days left.");
 
-  // Switching in another window.
+  // Switching in another window, which this window does not hear about.
   const secondWindow = await page.context().newPage();
   await secondWindow.goto("/");
   await actAs(secondWindow, "employee-2");
   await ask(page, ANNUAL);
   await expect(box(page)).toContainText(
-    "The person was changed in another window. Reload the page to continue.",
+    "Another person signed in in another window. Reload the page to continue.",
   );
   await expect(box(page)).not.toContainText("Annual days left");
   await expect(questionField(page)).toHaveCount(0);
@@ -185,8 +192,10 @@ test("is on every page, with the notice and the person's name", async ({
 }) => {
   // FR-002
   await page.goto("/");
-  await openBox(page);
-  await expect(box(page)).toContainText("Choose who you are acting as");
+  await expect(signInHeading(page)).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Ask about my balance" }),
+  ).toHaveCount(0);
   await expect(questionField(page)).toHaveCount(0);
 
   // FR-001, FR-007, FR-010

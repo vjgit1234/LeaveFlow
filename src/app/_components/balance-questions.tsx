@@ -1,18 +1,10 @@
-import { getCurrentStandInUser } from "@/application/stand-in-users";
+import { getCurrentPerson } from "@/application/sign-in/current-person";
 import { BalanceQuestionBox } from "./balance-question-box";
-import { ChooseUserPrompt } from "./choose-user-prompt";
 
-/** The question box, for the user chosen in this browser. */
+/** The question box, for the person signed in in this browser. */
 export async function BalanceQuestions() {
-  const user = await getCurrentStandInUser();
+  const person = await getCurrentPerson();
   return (
-    <BalanceQuestionBox
-      user={user && { id: user.id, name: user.name }}
-      choosePrompt={
-        <ChooseUserPrompt>
-          Then you can ask about your balance.
-        </ChooseUserPrompt>
-      }
-    />
+    person && <BalanceQuestionBox user={{ id: person.id, name: person.name }} />
   );
 }

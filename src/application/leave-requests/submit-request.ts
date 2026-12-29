@@ -1,4 +1,4 @@
-import type { StandInUser } from "@/application/stand-in-users";
+import type { Person } from "@/application/people/person";
 import { createRequest, findPendingRequests } from "@/data/leave-requests";
 import type { CalendarDate } from "@/domain/leave/calendar-date";
 import { countHalfDaysUsed } from "@/domain/leave/leave-days";
@@ -16,12 +16,12 @@ export async function submitRequest({
   today,
 }: {
   prisma: PrismaClient;
-  user: StandInUser | null;
+  user: Person | null;
   form: FormData;
   today: CalendarDate;
 }): Promise<RequestResult> {
   if (!user) {
-    return { ok: false, problems: [{ kind: "NO_USER" }] };
+    return { ok: false, problems: [{ kind: "NOT_SIGNED_IN" }] };
   }
   // Only compared: the request always belongs to the current user (R2).
   if (form.get("formUserId") !== user.id) {

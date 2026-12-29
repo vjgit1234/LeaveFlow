@@ -138,6 +138,7 @@ test("refuses questions about other people, whoever asks", async ({ page }) => {
 
   // AS-3.2
   await actAs(page, "manager-1");
+  await openBox(page);
   await expect(box(page)).toContainText("Balance of Morgan Specimen");
   await askAndExpect(page, "How many annual days does Avery have?", refusal);
   await expect(conversation(page)).toContainText("Annual: 15 days");

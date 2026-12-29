@@ -1,8 +1,6 @@
 import { logUnexpectedError } from "@/application/leave-requests/log-unexpected-error";
-import {
-  getCurrentStandInUser,
-  type StandInUser,
-} from "@/application/stand-in-users";
+import type { Person } from "@/application/people/person";
+import { getCurrentPerson } from "@/application/sign-in/current-person";
 import { findPendingRequests } from "@/data/leave-requests";
 import { getPrisma } from "@/data/prisma";
 import { readQuestion, type QuestionReader } from "@/data/question-reader";
@@ -19,7 +17,7 @@ export type QuestionReply =
   | Reply
   /** No balances if they could not be read either (FR-014). */
   | { kind: "SYSTEM_PROBLEM"; ownBalances: Balance[] | null }
-  | { kind: "NO_USER" }
+  | { kind: "NOT_SIGNED_IN" }
   | { kind: "USER_SWITCHED" }
   | QuestionProblem;
 
@@ -35,13 +33,13 @@ export async function answerQuestion({
   readQuestion,
 }: {
   prisma: PrismaClient;
-  user: StandInUser | null;
+  user: Person | null;
   /** What the browser sent, unchecked. */
   body: unknown;
   readQuestion: QuestionReader;
 }): Promise<QuestionReply> {
   if (!user) {
-    return { kind: "NO_USER" };
+    return { kind: "NOT_SIGNED_IN" };
   }
   // Only compared: the balance read is always the current user's (R7).
   if (readBoxUserId(body) !== user.id) {
@@ -70,8 +68,8 @@ export async function answerQuestion({
   }
 }
 
-/** Answers for the user chosen in this browser. */
+/** Answers for the person signed in in this browser. */
 export async function answerMyQuestion(body: unknown): Promise<QuestionReply> {
-  const user = await getCurrentStandInUser();
+  const user = await getCurrentPerson();
   return answerQuestion({ prisma: getPrisma(), user, body, readQuestion });
 }

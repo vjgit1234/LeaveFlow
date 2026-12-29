@@ -112,7 +112,10 @@ describe("submitting a leave request", () => {
         form: requestForm("employee-1"),
         today: TODAY,
       });
-      expect(result).toEqual({ ok: false, problems: [{ kind: "NO_USER" }] });
+      expect(result).toEqual({
+        ok: false,
+        problems: [{ kind: "NOT_SIGNED_IN" }],
+      });
       expect(await db.prisma.leaveRequest.count()).toBe(0);
     },
   );

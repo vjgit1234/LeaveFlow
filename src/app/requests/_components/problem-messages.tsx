@@ -4,6 +4,7 @@ import {
   formatPeriod,
   LEAVE_TYPE_LABELS,
 } from "@/app/_components/leave-format";
+import { SignInLink } from "@/app/_components/sign-in-link";
 import type { RequestProblem } from "@/application/leave-requests/views";
 
 /** NO_ANSWER: the browser got no reply, so the outcome is not known. */
@@ -59,10 +60,10 @@ function describe(problem: ShownProblem): string {
         .join("; ")}.`;
     case "NOT_ENOUGH_BALANCE":
       return `Not enough ${LEAVE_TYPE_LABELS[problem.leaveType]} leave: ${formatDays(problem.requestedHalfDays)} requested, ${formatDays(problem.availableHalfDays)} available.`;
-    case "NO_USER":
-      return "Choose who you are acting as in the menu at the top, then try again.";
+    case "NOT_SIGNED_IN":
+      return "You are not signed in any more.";
     case "USER_SWITCHED":
-      return "The person you are acting as was changed in another window. Reload this page before you try again.";
+      return "Another person signed in in another window. Reload this page before you try again.";
     case "NOT_SAVED":
       return "Something went wrong and nothing was saved. Try again.";
     case "NO_ANSWER":
@@ -92,7 +93,10 @@ export function ProblemMessages({
       <p className="font-semibold">{(isUnknown ? UNKNOWN : REFUSED)[action]}</p>
       <ul className="mt-2 list-disc pl-5">
         {problems.map((problem, index) => (
-          <li key={index}>{describe(problem)}</li>
+          <li key={index}>
+            {describe(problem)}{" "}
+            {problem.kind === "NOT_SIGNED_IN" && <SignInLink />}
+          </li>
         ))}
       </ul>
     </div>

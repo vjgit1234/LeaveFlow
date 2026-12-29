@@ -96,7 +96,7 @@ describe("checking a question before it is answered", () => {
     "FR-002: answers nobody for the user %j",
     async (userId) => {
       expect(await askAs(db.prisma, read, userId, "Annual days?")).toEqual({
-        kind: "NO_USER",
+        kind: "NOT_SIGNED_IN",
       });
       expect(read).not.toHaveBeenCalled();
     },

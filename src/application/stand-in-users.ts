@@ -1,20 +1,11 @@
-import { cookies } from "next/headers";
+import type { Person } from "@/application/people/person";
 
-// Fictional people used instead of sign-in during the pilot. This is NOT
-// authentication: anyone who can open the application can act as any of them.
-// Use with fictional data only (specs/003-submit-leave-request, R1).
+// Fictional people for development and automated tests. This is NOT
+// authentication. Import this file only with import() inside a check that
+// NODE_ENV is not "production": Next.js then leaves it out of the production
+// build, which `npm run check:build` confirms (specs/005-sign-in, R8).
 
-export type StandInRole = "EMPLOYEE" | "MANAGER";
-
-export interface StandInUser {
-  id: string;
-  name: string;
-  role: StandInRole;
-}
-
-export const STAND_IN_USER_COOKIE = "leaveflow_stand_in_user";
-
-export const STAND_IN_USERS: readonly StandInUser[] = [
+export const STAND_IN_USERS: readonly Person[] = [
   { id: "employee-1", name: "Avery Example", role: "EMPLOYEE" },
   { id: "employee-2", name: "Blake Sample", role: "EMPLOYEE" },
   { id: "employee-3", name: "Casey Placeholder", role: "EMPLOYEE" },
@@ -22,14 +13,6 @@ export const STAND_IN_USERS: readonly StandInUser[] = [
 ];
 
 /** Finds a user by ID. The role always comes from the list above. */
-export function findStandInUser(
-  id: string | null | undefined,
-): StandInUser | null {
+export function findStandInUser(id: string | null | undefined): Person | null {
   return STAND_IN_USERS.find((user) => user.id === id) ?? null;
-}
-
-/** The user chosen in this browser, or null when none is chosen. */
-export async function getCurrentStandInUser(): Promise<StandInUser | null> {
-  const cookieStore = await cookies();
-  return findStandInUser(cookieStore.get(STAND_IN_USER_COOKIE)?.value);
 }
