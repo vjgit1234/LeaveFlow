@@ -2,6 +2,7 @@ import type { QuestionReply } from "@/application/balance-questions/answer-quest
 import type { UnansweredPart } from "@/domain/leave/balance-questions";
 import type { Balance } from "@/domain/leave/balances";
 import { formatDays, LEAVE_TYPE_LABELS } from "./leave-format";
+import { SignInLink } from "./sign-in-link";
 
 const REASONS: Record<UnansweredPart, string> = {
   UNKNOWN_LEAVE_TYPE: "LeaveFlow does not have that type of leave.",
@@ -49,10 +50,10 @@ function replyText(reply: QuestionReply): string {
     case "SYSTEM_PROBLEM":
     case "INVALID_REQUEST":
       return "Your question could not be answered because of a system problem. Please try again later.";
-    case "NO_USER":
-      return "No person is chosen any more. Reload the page to continue.";
+    case "NOT_SIGNED_IN":
+      return "You are not signed in any more.";
     case "USER_SWITCHED":
-      return "The person was changed in another window. Reload the page to continue.";
+      return "Another person signed in in another window. Reload the page to continue.";
     case "EMPTY":
       return "Type a question first.";
     case "TOO_LONG":
@@ -91,6 +92,7 @@ export function BalanceReply({ reply }: { reply: QuestionReply }) {
   return (
     <>
       <p>{replyText(reply)}</p>
+      {reply.kind === "NOT_SIGNED_IN" && <SignInLink />}
       {"ownBalances" in reply && reply.ownBalances && (
         <Help ownBalances={reply.ownBalances} />
       )}

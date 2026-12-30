@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { ChooseUserPrompt } from "@/app/_components/choose-user-prompt";
+import { requirePerson } from "@/app/_components/require-person";
 import { getMyRequest } from "@/application/leave-requests/queries";
-import { getCurrentStandInUser } from "@/application/stand-in-users";
 import { ChangeRequest } from "../../_components/change-request";
 
 export const metadata: Metadata = { title: "Change request – LeaveFlow" };
@@ -22,12 +21,7 @@ function NothingToChange({ children }: { children: string }) {
 }
 
 async function ChangeMyRequest({ id }: { id: string }) {
-  const user = await getCurrentStandInUser();
-  if (!user) {
-    return (
-      <ChooseUserPrompt>Then you can change your requests.</ChooseUserPrompt>
-    );
-  }
+  const user = await requirePerson(`/requests/${encodeURIComponent(id)}/edit`);
   const result = await getMyRequest(id);
   if (!result.ok) {
     return (

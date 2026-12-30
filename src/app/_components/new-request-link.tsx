@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect } from "react";
+import { HeaderLink } from "./header-link";
 
 const NEW_REQUEST_EVENT = "leaveflow:new-request";
 
@@ -12,12 +12,12 @@ const NEW_REQUEST_EVENT = "leaveflow:new-request";
  */
 export function NewRequestLink() {
   return (
-    <Link
+    <HeaderLink
       href="/requests/new"
-      onNavigate={() => window.dispatchEvent(new Event(NEW_REQUEST_EVENT))}
+      onUse={() => window.dispatchEvent(new Event(NEW_REQUEST_EVENT))}
     >
       New request
-    </Link>
+    </HeaderLink>
   );
 }
 

@@ -30,7 +30,8 @@ enum LeaveRequestStatus {
 // See specs/003-submit-leave-request/data-model.md for the rules.
 model LeaveRequest {
   id           String             @id @default(uuid())
-  // ID of a stand-in user in src/application/stand-in-users.ts.
+  // ID of a Person, or of a stand-in user in development and tests. Stand-in
+  // users have no row in Person, so this is not a foreign key.
   employeeId   String
   leaveType    LeaveType
   // Calendar dates as YYYY-MM-DD, without a time or time zone.
@@ -46,4 +47,55 @@ model LeaveRequest {
   updatedAt    DateTime           @updatedAt
 
   @@index([employeeId, status])
+}
+
+// See specs/005-sign-in/data-model.md for the rules of the models below.
+enum Role {
+  EMPLOYEE
+  MANAGER
+}
+
+// The list of people who may use LeaveFlow.
+model Person {
+  id        String    @id @default(uuid())
+  // Lower case, without surrounding spaces.
+  email     String    @unique
+  name      String
+  role      Role
+  // Empty while the person is on the list. The row stays after removal, so
+  // that managers still see the name with the requests.
+  removedAt DateTime?
+}
+
+// A sign-in in one browser.
+model Session {
+  // SHA-256 of the code in the cookie. The code itself is never stored.
+  tokenHash String   @id
+  // ID of a Person, or of a stand-in user in development and tests.
+  personId  String
+  // Address used to sign in. Empty for stand-in users.
+  email     String?
+  expiresAt DateTime
+
+  @@index([personId])
+}
+
+enum SignInEventKind {
+  SIGNED_IN
+  NOT_LISTED
+  EMAIL_NOT_CONFIRMED
+  FAILED
+  SIGNED_OUT
+}
+
+// The record of sign-ins. Also covers people who are not on the list, so it
+// has no link to Person.
+model SignInEvent {
+  id    String          @id @default(uuid())
+  kind  SignInEventKind
+  // As reported by Google, if it was.
+  email String?
+  at    DateTime
+
+  @@index([at])
 }

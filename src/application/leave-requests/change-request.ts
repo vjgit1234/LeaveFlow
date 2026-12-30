@@ -1,4 +1,4 @@
-import type { StandInUser } from "@/application/stand-in-users";
+import type { Person } from "@/application/people/person";
 import {
   findOwnRequest,
   findPendingRequests,
@@ -8,7 +8,7 @@ import type { CalendarDate } from "@/domain/leave/calendar-date";
 import { countHalfDaysUsed } from "@/domain/leave/leave-days";
 import { checkRequest } from "@/domain/leave/request-rules";
 import type { PrismaClient } from "@/generated/prisma/client";
-import { logUnexpectedError } from "./log-unexpected-error";
+import { logUnexpectedError } from "@/application/log-unexpected-error";
 import { parseDetails } from "./parse-details";
 import { toOwnRequestView, type RequestResult } from "./views";
 
@@ -19,11 +19,11 @@ export async function getOwnRequest({
   id,
 }: {
   prisma: PrismaClient;
-  user: StandInUser | null;
+  user: Person | null;
   id: string;
 }): Promise<RequestResult> {
   if (!user) {
-    return { ok: false, problems: [{ kind: "NO_USER" }] };
+    return { ok: false, problems: [{ kind: "NOT_SIGNED_IN" }] };
   }
   const request = await findOwnRequest(prisma, user.id, id);
   return request
@@ -42,12 +42,12 @@ export async function changeRequest({
   today,
 }: {
   prisma: PrismaClient;
-  user: StandInUser | null;
+  user: Person | null;
   form: FormData;
   today: CalendarDate;
 }): Promise<RequestResult> {
   if (!user) {
-    return { ok: false, problems: [{ kind: "NO_USER" }] };
+    return { ok: false, problems: [{ kind: "NOT_SIGNED_IN" }] };
   }
   // Only compared: the owner is always the current user (R2).
   if (form.get("formUserId") !== user.id) {

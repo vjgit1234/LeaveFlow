@@ -1,7 +1,6 @@
 import { expect, test } from "@playwright/test";
 import {
   actAs,
-  chooseInMenu,
   confirmation,
   enterDates,
   fridayWithoutHolidays,
@@ -9,11 +8,11 @@ import {
   submitButton,
 } from "./leave-request-helpers";
 
-// The menu can differ from the person that requests are recorded for, so each
-// page names that person itself (FR-001, SC-002). Only employee-1 records
-// requests here, because later tests need the others to have none.
+// Another window can sign someone else in, so each page names the person that
+// it belongs to. Only employee-1 records requests here, because later tests
+// need the others to have none.
 
-test("names the person a request is recorded for, not the one chosen in the menu", async ({
+test("names the person a request is recorded for", async ({
   page,
 }, testInfo) => {
   // The development server compiles pages during this test.
@@ -22,8 +21,6 @@ test("names the person a request is recorded for, not the one chosen in the menu
   await page.goto("/");
   await actAs(page, "employee-1");
 
-  // Chosen, but not switched.
-  await chooseInMenu(page, "employee-2");
   await page.getByRole("link", { name: "New request" }).click();
   await expect(page.getByText("Submitting as Avery Example")).toBeVisible();
 
@@ -42,15 +39,21 @@ test("names the person a request is recorded for, not the one chosen in the menu
   await expect(page.getByText("Changing as Avery Example")).toBeVisible();
 });
 
-test("names the new person in a second window after switching in the first", async ({
+test("names the new person in a second window after another person signs in", async ({
   page,
 }) => {
   test.slow();
   await page.goto("/");
   await actAs(page, "employee-1");
   const secondWindow = await page.context().newPage();
+  // This window does not hear that the first one signs out.
+  await secondWindow.addInitScript(() => {
+    Reflect.deleteProperty(window, "BroadcastChannel");
+  });
   await secondWindow.goto("/");
-  await expect(secondWindow.getByRole("combobox")).toHaveValue("employee-1");
+  await expect(
+    secondWindow.getByText("Signed in as Avery Example"),
+  ).toBeVisible();
 
   await actAs(page, "employee-2");
 

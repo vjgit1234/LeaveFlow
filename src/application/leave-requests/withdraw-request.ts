@@ -1,7 +1,7 @@
-import type { StandInUser } from "@/application/stand-in-users";
+import type { Person } from "@/application/people/person";
 import { findOwnRequest, withdrawPendingRequest } from "@/data/leave-requests";
 import type { PrismaClient } from "@/generated/prisma/client";
-import { logUnexpectedError } from "./log-unexpected-error";
+import { logUnexpectedError } from "@/application/log-unexpected-error";
 import { toOwnRequestView, type RequestResult } from "./views";
 
 /** Withdraws the current user's own Pending request and keeps its record. */
@@ -11,11 +11,11 @@ export async function withdrawRequest({
   form,
 }: {
   prisma: PrismaClient;
-  user: StandInUser | null;
+  user: Person | null;
   form: FormData;
 }): Promise<RequestResult> {
   if (!user) {
-    return { ok: false, problems: [{ kind: "NO_USER" }] };
+    return { ok: false, problems: [{ kind: "NOT_SIGNED_IN" }] };
   }
   // Only compared: the owner is always the current user (R2).
   if (form.get("formUserId") !== user.id) {

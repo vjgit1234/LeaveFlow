@@ -141,7 +141,7 @@ describe("changing a leave request", () => {
     });
     expect(await open()).toEqual({
       ok: false,
-      problems: [{ kind: "NO_USER" }],
+      problems: [{ kind: "NOT_SIGNED_IN" }],
     });
   });
 
@@ -236,7 +236,7 @@ describe("changing a leave request", () => {
     const request = await recordAs(db.prisma, "employee-1");
     await expectRefused(
       () => changeAs(db.prisma, "employee-99", request, { reason: "Changed" }),
-      { kind: "NO_USER" },
+      { kind: "NOT_SIGNED_IN" },
     );
   });
 

@@ -8,6 +8,7 @@ import {
   holidayWeek,
   ownRequest,
   shownDate,
+  signInHeading,
   submitButton,
   submitRequest,
   today,
@@ -19,7 +20,7 @@ const employee = (retry: number) => `employee-${retry + 1}`;
 
 test("shows the days used before submitting", async ({ page }) => {
   await page.goto("/requests/new");
-  await expect(page.getByText("Then you can submit a request.")).toBeVisible();
+  await expect(signInHeading(page)).toBeVisible();
   await expect(submitButton(page)).toHaveCount(0);
 
   await actAs(page, "employee-1");

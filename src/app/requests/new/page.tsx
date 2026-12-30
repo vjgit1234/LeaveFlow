@@ -1,17 +1,13 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { ChooseUserPrompt } from "@/app/_components/choose-user-prompt";
-import { getCurrentStandInUser } from "@/application/stand-in-users";
+import { requirePerson } from "@/app/_components/require-person";
 import { NewRequest } from "../_components/new-request";
 
 export const metadata: Metadata = { title: "New request – LeaveFlow" };
 
 async function NewRequestForCurrentUser() {
-  const user = await getCurrentStandInUser();
-  if (!user) {
-    return <ChooseUserPrompt>Then you can submit a request.</ChooseUserPrompt>;
-  }
-  // The key discards one person's entries when another is chosen.
+  const user = await requirePerson("/requests/new");
+  // The key discards one person's entries when another signs in.
   return <NewRequest key={user.id} userId={user.id} userName={user.name} />;
 }
 

@@ -67,7 +67,7 @@ export function RequestForm({
 }: {
   /** The person whom this form was opened for (R2). */
   userId: string;
-  /** Shown on the form, because the menu can differ from userId. */
+  /** Shown on the form, because another window can sign someone else in. */
   userName: string;
   /** The request to change; none for a new request. */
   original?: OwnRequestView;

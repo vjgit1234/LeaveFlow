@@ -69,6 +69,6 @@ describe("listing own requests", () => {
 
   it("refuses without a user (FR-001)", async () => {
     await recordAs(db.prisma, "employee-1");
-    expect(await listAs()).toEqual({ ok: false, problem: "NO_USER" });
+    expect(await listAs()).toEqual({ ok: false, problem: "NOT_SIGNED_IN" });
   });
 });
