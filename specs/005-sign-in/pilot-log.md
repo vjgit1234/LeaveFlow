@@ -150,11 +150,15 @@ Deviation from Q2: the account that was not on the list (step 7) was not a test 
 | `npm audit` | 0 vulnerabilities |
 | `npm run build`, `npm run check:build` in a separate copy without `.env` | Passed; 560 files searched |
 
-The new tests for the three defects failed before the fixes. The walk-through with the real Google (T048) was done before these fixes and has not been repeated. DEF-002 was tested with made-up request headers, not with a real reverse proxy.
+The new tests for the three defects failed before the fixes. The walk-through with the real Google (T048) was done before these fixes; the affected steps were repeated afterwards (see below). DEF-002 was tested with made-up request headers, not with a real reverse proxy.
 
 The fix for DEF-001 adds to measure 4 of R6: signed-in windows now also tell each other who is signed in. `research.md` was not changed. The fix for DEF-003 adds no entry to the record of sign-ins, because FR-013 does not name such an event.
 
 **Checks after the fix for DEF-004**, run by the AI agent on 2026-12-29 (commit 5af0c67): all checks in the table above were run again and passed, with 158 unit, 220 integration and 34 end-to-end tests, and 564 files searched in the build. The new test failed before the fix. The header is now loaded again after each change of page, which adds one request to the server each time.
+
+**Walk-through with the real Google after the fixes for DEF-001 to DEF-004**: The Developer was asked to repeat steps 2, 5, 6, 7 and 11 of quickstart.md on the production build (commit c046061), and to check two more things: a different person signing in in each of two windows (DEF-001), and the menu after the manager's role was changed and changed back (DEF-004). The Developer reported "all pass" on 2026-12-30. The account that was not on the list (step 7) was a test account this time, as Q2 requires. DEF-002 and DEF-003 were checked by automated tests only.
+
+**CI** (PR #10, commit c046061): `checks` and `e2e` passed.
 
 ## 8. Developer Understanding (§6.4)
 
@@ -162,11 +166,11 @@ Before merge, could the Developer explain each of these for every material part 
 
 | Question | Yes / Partly / No | Notes |
 |---|---|---|
-| What the code does | | |
-| Why this approach was selected | | |
-| How it satisfies the acceptance criteria | | |
-| Which tests were executed | | |
-| What limitations remain | | |
+| What the code does | Yes | |
+| Why this approach was selected | Yes | |
+| How it satisfies the acceptance criteria | Yes | |
+| Which tests were executed | Yes | |
+| What limitations remain | Yes | |
 
 ## 9. Process Observations
 
